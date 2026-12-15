@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UC3 AP Agents: Phase 3</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 16px; color: #1f2328; }
+  h1 { font-size: 22px; } table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+  td, th { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; font-size: 14px; }
+  .ok { color: #1a7f37; font-weight: 600; } .bad { color: #cf222e; font-weight: 600; }
+  .muted { color: #656d76; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Al Bahar AP Agents: deployment check</h1>
+<p class="muted">Phase 3 placeholder. The real screens arrive in Phase 5.</p>
+<table><thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead><tbody id="rows">
+<tr><td colspan="3" class="muted">Asking the API…</td></tr></tbody></table>
+<script>
+(async () => {
+  const rows = document.getElementById('rows');
+  const cell = (t, cls) => { const td = document.createElement('td'); td.textContent = t; if (cls) td.className = cls; return td; };
+  try {
+    const cfg = await (await fetch('/config.json')).json();
+    const res = await (await fetch(cfg.apiUrl + '/health/deep')).json();
+    rows.replaceChildren(...res.checks.map(c => {
+      const tr = document.createElement('tr');
+      tr.append(cell(c.check), cell(c.ok ? 'ok' : 'failed', c.ok ? 'ok' : 'bad'), cell(c.detail));
+      return tr;
+    }));
+  } catch (e) {
+    const tr = document.createElement('tr');
+    tr.append(cell('api'), cell('unreachable', 'bad'), cell(String(e)));
+    rows.replaceChildren(tr);
+  }
+})();
+</script>
+</body>
+</html>

@@ -20,8 +20,11 @@ Design: see the Phase 0 architecture doc (shared separately) and `docs/`.
 | `schemas/` | JSON Schemas: the fixed extraction structure and the ground-truth label format, with examples |
 | `tools/` | Generators and validators (master data, seed SQL, bank file, SQL lint) |
 | `tools/gen/` | Phase 2 document generator: story, layouts, scan/photo effects, bundled fonts |
+| `infra/` | Bicep for every Azure resource; `config.env` holds names only |
+| `scripts/` | Cloud Shell scripts: preflight, deploy, roles, secrets, migrate, status |
+| `services/` | Container images: web, api, mock systems, worker (all jobs) |
 | `tests/` | Automated checks that everything above agrees |
-| `docs/phase1/`, `docs/phase2/` | Design documents per phase (Phase 2 = how the data was generated) |
+| `docs/phase1/` … `docs/phase3/` | Design documents per phase (Phase 2 = how the data was generated; Phase 3 = how to deploy) |
 
 ## Phase status
 
@@ -29,8 +32,9 @@ Design: see the Phase 0 architecture doc (shared separately) and `docs/`.
 | --- | --- |
 | 0 – Design and approvals | Doc written; awaiting AI Team review |
 | 1 – Data design | Delivered |
-| 2 – Synthetic data | **Delivered** (DI model comparison moves to Phase 3, once the Azure resource exists) |
-| 3 – Azure foundation | Next |
+| 2 – Synthetic data | Delivered |
+| 3 – Azure foundation | **Delivered** (0.3.0): Bicep, deploy scripts, placeholder apps, proof job |
+| 4 – Intake + Invoice Agent | Next (includes the Document Intelligence 15-sample comparison) |
 
 ## Quick start
 
@@ -46,11 +50,10 @@ python tools/build_seed_sql.py            # db/seed/S001__master_data.sql
 python tools/make_sample_bank_file.py     # data/samples/bank_file_example.csv
 python tools/gen/build.py                 # Phase 2: 265 documents + labels + history SQL (~6 s)
 python tools/check_sql.py                 # lint the T-SQL migrations and seeds
-python -m pytest -q                       # all checks (52), ~25 s
+python -m pytest -q                       # all checks (113), ~25 s
 ```
 
-Running the SQL for real happens in Phase 3 (Azure SQL). To try it earlier on
-your PC, see `docs/phase1/03_database.md` → "Running the scripts locally".
+`scripts/migrate.sh` runs the SQL in Azure (see `docs/phase3/DEPLOYMENT.md`).
 
 ## Ground rules this repo follows
 
@@ -60,6 +63,10 @@ your PC, see `docs/phase1/03_database.md` → "Running the scripts locally".
    Files marked "ground truth" (e.g. `data/master/payment_terms.json`) are for data generation
    and evaluation only and must never be read by agent code.
 3. No credentials anywhere in this repo. Users are seeded inactive without passwords.
+
+## Deploying
+
+See `docs/phase3/DEPLOYMENT.md` (Azure Cloud Shell, step by step).
 
 ## Updating
 

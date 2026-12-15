@@ -1,5 +1,28 @@
 # Changes
 
+## 0.3.0 (15 Dec 2026): Phase 3, Azure infrastructure
+
+Everything needed to deploy from Azure Cloud Shell, plus small placeholder apps that prove every
+connection. Start with `docs/phase3/DEPLOYMENT.md`.
+
+**Added**
+- `infra/`: Bicep for 6 managed identities, monitoring, storage (4 containers, 2 queues), Event Grid
+  trigger, Azure SQL (Entra-only), Key Vault, container registry, Communication Services Email and
+  Container Apps (4 apps, 4 jobs). `infra/config.env` holds names only.
+- `scripts/`: `preflight.sh`, `deploy.sh` (infra / images / apps / all, `--what-if`), `roles.sh`
+  (`--dry-run`), `set-secrets.sh`, `migrate.sh`, `set-admin-password.sh`, `status.sh` (`--prove`).
+- `services/`: placeholder web page, API with deep health checks, mock systems, and one worker image
+  for every job, including the Phase 3 proof job.
+- `docs/phase3/README.md` (what and why) and `docs/phase3/DEPLOYMENT.md` (step by step).
+- Tests: Bicep compiles without warnings, security settings, the access plan, no secrets in source,
+  shellcheck, and unit tests for the service code (113 tests in total).
+
+**Changed**
+- `requirements-dev.txt`: packages for the service unit tests.
+
+**Moved to later phases**
+- Document Intelligence 15-sample comparison → Phase 4; ap-api's right to start the payment job → Phase 6.
+
 ## 0.2.1 (15 Dec 2026): baseline for the GitHub repository
 
 First release meant to be committed to GitHub. Contains Phases 0–2 plus the decisions made since.

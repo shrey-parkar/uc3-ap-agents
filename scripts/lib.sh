@@ -104,7 +104,7 @@ sql_close_firewall() {
 
 sqlcmd_base() {
   sqlcmd -S "tcp:$(out sqlServerFqdn),1433" -d "$(out sqlDatabase)" \
-    --authentication-method "$SQLCMD_AUTH" -b -I -f 65001 "$@"
+    --authentication-method "$SQLCMD_AUTH" -b -I "$@"
 }
 
 sql_file()  { sqlcmd_base -i "$1"; }

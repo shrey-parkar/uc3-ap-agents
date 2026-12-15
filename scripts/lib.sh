@@ -72,13 +72,13 @@ SQLCMD_AUTH="${UC3_SQLCMD_AUTH:-ActiveDirectoryAzCli}"
 SQL_FW_RULE=""
 
 ensure_sqlcmd() {
-  if command -v sqlcmd >/dev/null && sqlcmd --version 2>&1 | grep -qi 'sqlcmd: v'; then return; fi
+  if command -v sqlcmd >/dev/null && sqlcmd --version 2>&1 | grep -qiE 'sqlcmd: v?[0-9]'; then return; fi
   info "Installing the modern sqlcmd (go-sqlcmd) into ~/.local/bin …"
   mkdir -p "$HOME/.local/bin"
   curl -fsSL https://github.com/microsoft/go-sqlcmd/releases/latest/download/sqlcmd-linux-amd64.tar.bz2 \
     | tar -xj -C "$HOME/.local/bin" sqlcmd
   export PATH="$HOME/.local/bin:$PATH"
-  sqlcmd --version 2>&1 | grep -qi 'sqlcmd: v' || die "Could not install sqlcmd."
+  sqlcmd --version 2>&1 | grep -qiE 'sqlcmd: v?[0-9]' || die "Could not install sqlcmd."
 }
 
 sql_open_firewall() {

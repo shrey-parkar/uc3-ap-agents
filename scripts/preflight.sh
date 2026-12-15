@@ -81,7 +81,7 @@ command -v openssl >/dev/null && ok "openssl" || block "openssl missing"
 if az bicep version --only-show-errors >/dev/null 2>&1; then ok "Bicep ($(az bicep version 2>/dev/null | head -n1))"; else
   info "Installing Bicep …"; az bicep install --only-show-errors >/dev/null 2>&1 && ok "Bicep installed" || block "Could not install Bicep (az bicep install)"
 fi
-if command -v sqlcmd >/dev/null && sqlcmd --version 2>&1 | grep -qi 'sqlcmd: v'; then ok "sqlcmd"; else info "sqlcmd: migrate.sh installs it when needed"; fi
+if command -v sqlcmd >/dev/null && sqlcmd --version 2>&1 | grep -qiE 'sqlcmd: v?[0-9]'; then ok "sqlcmd"; else info "sqlcmd: migrate.sh installs it when needed"; fi
 if [ -z "${UC3_EMAIL_ALLOW_LIST// /}" ]; then
   warn "UC3_EMAIL_ALLOW_LIST is empty in infra/config.env: the email test will be skipped"
 else

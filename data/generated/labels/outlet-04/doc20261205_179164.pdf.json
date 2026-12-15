@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-04/doc20261205_179164.pdf",
+  "sha256": "ed6ce75c15c0ff05e3bb9985b65361dd5449384a7a80860c511d91383056db7e",
+  "outlet_id": "outlet-04",
+  "split": "test",
+  "layout": "L05_credit_note",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "credit_note",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-022",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "credit_note",
+        "supplier": {
+          "name_as_printed": "Oasis Fruits & Juices LLC",
+          "name_ar_as_printed": "الواحة للفواكه والعصائر ذ.م.م",
+          "trn": "100392662719793",
+          "address": "Warehouse 41, Mussafah M-12, Abu Dhabi, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "CN-826",
+          "number_normalised": "CN826",
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": "OFJ-01181",
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-52.70",
+          "vat": "-2.64",
+          "total": "-55.34",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Fresh orange juice 1L",
+            "quantity": "-5",
+            "unit": "btl",
+            "unit_price": "10.54",
+            "amount": "-52.70",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

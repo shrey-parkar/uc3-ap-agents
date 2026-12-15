@@ -1,0 +1,91 @@
+{
+  "file_name": "outlet-05/IMG_3089.heic",
+  "sha256": "08942ad0b05e5ff56ade74685277b4617fea17bccde983e5a5d15237025800c1",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Day to Day Store",
+          "name_ar_as_printed": "متجر داي تو داي",
+          "trn": "100828531413933",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "79-96835",
+          "number_normalised": "7996835",
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "46.77",
+          "vat": "2.34",
+          "total": "49.11",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Gas lighter and matches",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "7.28",
+            "amount": "7.28",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Batteries",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "14.79",
+            "amount": "14.79",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "24.70",
+            "amount": "24.70",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "heic_photo"
+  ],
+  "notes": null
+}

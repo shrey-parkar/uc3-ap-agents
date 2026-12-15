@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-01/doc_RF-3921.pdf",
+  "sha256": "18d2621f00c418604d08635c75f14905703908adf00628766c9527d7af0bd3e9",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L07_refund_slip",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_credit",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_credit",
+        "supplier": {
+          "name_as_printed": "Day to Day Store",
+          "name_ar_as_printed": "متجر داي تو داي",
+          "trn": "100828531413933",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "RF-3921",
+          "number_normalised": "RF3921",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-342.60",
+          "vat": "-17.13",
+          "total": "-359.73",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Refund: Plumbing repair",
+            "quantity": "-1",
+            "unit": null,
+            "unit_price": "342.60",
+            "amount": "-342.60",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

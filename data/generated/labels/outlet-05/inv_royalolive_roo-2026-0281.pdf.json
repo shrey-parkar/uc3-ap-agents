@@ -1,0 +1,84 @@
+{
+  "file_name": "outlet-05/inv_royalolive_roo-2026-0281.pdf",
+  "sha256": "6e64b82e394e0128c7091a7167fb4c0b925c56683b21709d7356d3c87e0c0cb2",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-024",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-31"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Royal Olive Oils Trading LLC",
+          "name_ar_as_printed": "رويال لتجارة زيوت الزيتون ذ.م.م",
+          "trn": "100801101689843",
+          "address": "Warehouse 14, Al Quoz Industrial 3, Dubai, UAE",
+          "bank_iban_on_document": "AE289016256723166042023"
+        },
+        "document": {
+          "number": "ROO-2026-0281",
+          "number_normalised": "ROO20260281",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days, end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "804.49",
+          "vat": "40.22",
+          "total": "844.71",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Extra virgin olive oil 5L",
+            "quantity": "5",
+            "unit": "can",
+            "unit_price": "98.21",
+            "amount": "491.05",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Sunflower oil 18L",
+            "quantity": "3",
+            "unit": "can",
+            "unit_price": "104.48",
+            "amount": "313.44",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

@@ -1,0 +1,127 @@
+{
+  "file_name": "outlet-02/scan_0836.pdf",
+  "sha256": "e73ae30af11c022bb7e6e81f1838e237f9c3924ac24bc0e3bf5867db1254f485",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-022",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Oasis Fruits & Juices LLC",
+          "name_ar_as_printed": "الواحة للفواكه والعصائر ذ.م.م",
+          "trn": "100392662719793",
+          "address": "Warehouse 41, Mussafah M-12, Abu Dhabi, UAE",
+          "bank_iban_on_document": "AE139021118117315089411"
+        },
+        "document": {
+          "number": "SOA-022-2612",
+          "number_normalised": "SOA0222612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "3460.89",
+          "vat": "0.00",
+          "total": "3460.89",
+          "opening_balance": "5846.05",
+          "closing_balance": "3460.89"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-19",
+            "type": "invoice",
+            "reference": "OFJ-01162",
+            "debit": "97.82",
+            "credit": "0.00",
+            "running_balance": "5943.87"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00051",
+            "debit": "0.00",
+            "credit": "5846.05",
+            "running_balance": "97.82"
+          },
+          {
+            "date": "2026-11-30",
+            "type": "invoice",
+            "reference": "OFJ-01171",
+            "debit": "769.14",
+            "credit": "0.00",
+            "running_balance": "866.96"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "OFJ-01178",
+            "debit": "208.16",
+            "credit": "0.00",
+            "running_balance": "1075.12"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "OFJ-01181",
+            "debit": "210.27",
+            "credit": "0.00",
+            "running_balance": "1285.39"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "OFJ-01183",
+            "debit": "524.64",
+            "credit": "0.00",
+            "running_balance": "1810.03"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "OFJ-01189",
+            "debit": "689.31",
+            "credit": "0.00",
+            "running_balance": "2499.34"
+          },
+          {
+            "date": "2026-12-06",
+            "type": "invoice",
+            "reference": "OFJ-01190",
+            "debit": "961.55",
+            "credit": "0.00",
+            "running_balance": "3460.89"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

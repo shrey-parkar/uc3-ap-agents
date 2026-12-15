@@ -1,0 +1,167 @@
+{
+  "file_name": "outlet-04/doc20261210_159986.pdf",
+  "sha256": "0f435c0121d65fcc10db04fe67509027f44a2a71904755cdf00ba30763714775",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-012",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "CoolTech Kitchen Maintenance LLC",
+          "name_ar_as_printed": null,
+          "trn": "100028629109733",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": "AE449012035733700290213"
+        },
+        "document": {
+          "number": "SOA-012-2612",
+          "number_normalised": "SOA0122612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "19525.63",
+          "vat": "0.00",
+          "total": "19525.63",
+          "opening_balance": "685.93",
+          "closing_balance": "19525.63"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-01",
+            "type": "invoice",
+            "reference": "CT-2026-7385",
+            "debit": "4504.43",
+            "credit": "0.00",
+            "running_balance": "5190.36"
+          },
+          {
+            "date": "2026-11-03",
+            "type": "invoice",
+            "reference": "CT-2026-7390",
+            "debit": "3513.48",
+            "credit": "0.00",
+            "running_balance": "8703.84"
+          },
+          {
+            "date": "2026-11-03",
+            "type": "payment",
+            "reference": "PMT-00031",
+            "debit": "0.00",
+            "credit": "2252.22",
+            "running_balance": "6451.62"
+          },
+          {
+            "date": "2026-11-10",
+            "type": "payment",
+            "reference": "PMT-00040",
+            "debit": "0.00",
+            "credit": "1756.74",
+            "running_balance": "4694.88"
+          },
+          {
+            "date": "2026-11-17",
+            "type": "payment",
+            "reference": "PMT-00044",
+            "debit": "0.00",
+            "credit": "685.93",
+            "running_balance": "4008.95"
+          },
+          {
+            "date": "2026-11-18",
+            "type": "invoice",
+            "reference": "CT-2026-7391",
+            "debit": "6121.33",
+            "credit": "0.00",
+            "running_balance": "10130.28"
+          },
+          {
+            "date": "2026-11-21",
+            "type": "invoice",
+            "reference": "CT-2026-7392",
+            "debit": "5424.13",
+            "credit": "0.00",
+            "running_balance": "15554.41"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00061",
+            "debit": "0.00",
+            "credit": "5772.74",
+            "running_balance": "9781.67"
+          },
+          {
+            "date": "2026-11-29",
+            "type": "invoice",
+            "reference": "CT-2026-7394",
+            "debit": "3154.86",
+            "credit": "0.00",
+            "running_balance": "12936.53"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "invoice",
+            "reference": "CT-2026-7401",
+            "debit": "2222.14",
+            "credit": "0.00",
+            "running_balance": "15158.67"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "invoice",
+            "reference": "CT-2026-7404",
+            "debit": "6653.18",
+            "credit": "0.00",
+            "running_balance": "21811.85"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "payment",
+            "reference": "PMT-00068",
+            "debit": "0.00",
+            "credit": "5586.38",
+            "running_balance": "16225.47"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "invoice",
+            "reference": "CT-2026-7413",
+            "debit": "3300.16",
+            "credit": "0.00",
+            "running_balance": "19525.63"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

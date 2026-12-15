@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-01/doc_12-28064.pdf",
+  "sha256": "0186c46cf1643faf8ec2be7a2f353f33cf05d87f216979602b7b47fa76320220",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Lulu Express (fictional branch)",
+          "name_ar_as_printed": "لولو إكسبريس",
+          "trn": "100796813576223",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "12-28064",
+          "number_normalised": "1228064",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "27.71",
+          "vat": "1.39",
+          "total": "29.10",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Tape and markers",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "27.71",
+            "amount": "27.71",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

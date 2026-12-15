@@ -1,0 +1,91 @@
+{
+  "file_name": "outlet-01/DesertSpring_DSW-07442.pdf",
+  "sha256": "9a0b8f2e745d1cd0ab29b1f2be5345b43cfecdd09bfd2424edb8f49b31b0ee65",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L10_plain_letter",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-006",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-24"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Desert Spring Water LLC",
+          "name_ar_as_printed": "ينابيع الصحراء للمياه ذ.م.م",
+          "trn": "100493117961123",
+          "address": "Warehouse 41, Mussafah M-12, Abu Dhabi, UAE",
+          "bank_iban_on_document": "AE119025485231561280783"
+        },
+        "document": {
+          "number": "DSW-07442",
+          "number_normalised": "DSW07442",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 45",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1454.75",
+          "vat": "72.74",
+          "total": "1527.49",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Water 5 gallon",
+            "quantity": "18",
+            "unit": "btl",
+            "unit_price": "8.70",
+            "amount": "156.60",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Sparkling water 330ml x24",
+            "quantity": "13",
+            "unit": "case",
+            "unit_price": "46.41",
+            "amount": "603.33",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Still water 500ml x24",
+            "quantity": "49",
+            "unit": "case",
+            "unit_price": "14.18",
+            "amount": "694.82",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

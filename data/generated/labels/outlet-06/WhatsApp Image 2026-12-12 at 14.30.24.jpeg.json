@@ -1,0 +1,71 @@
+{
+  "file_name": "outlet-06/WhatsApp Image 2026-12-12 at 14.30.24.jpeg",
+  "sha256": "f90531e69161a5f2bda453facde7ee459722c56fb8913348ee6530d9157fb1ea",
+  "outlet_id": "outlet-06",
+  "split": "test",
+  "layout": "L07_refund_slip",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_credit",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_credit",
+        "supplier": {
+          "name_as_printed": "Lulu Express (fictional branch)",
+          "name_ar_as_printed": "لولو إكسبريس",
+          "trn": "100796813576223",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "RF-8210",
+          "number_normalised": "RF8210",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-11.75",
+          "vat": "-0.59",
+          "total": "-12.34",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Refund: Bread rolls urgent",
+            "quantity": "-1",
+            "unit": null,
+            "unit_price": "11.75",
+            "amount": "-11.75",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

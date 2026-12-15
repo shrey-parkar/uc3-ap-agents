@@ -1,0 +1,89 @@
+{
+  "file_name": "outlet-05/IMG_8800.jpg",
+  "sha256": "5b16d9fe79aeaa91aa0338c750c3e789f3fb37b00b7a250bb3870b588664c7f4",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Marina Taxi Services",
+          "name_ar_as_printed": "خدمات تاكسي مارينا",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "33-13497",
+          "number_normalised": "3313497",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "65.34",
+          "vat": "0.00",
+          "total": "65.34",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Bread rolls urgent",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "16.84",
+            "amount": "16.84",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Batteries",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "28.60",
+            "amount": "28.60",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 3,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "19.90",
+            "amount": "19.90",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

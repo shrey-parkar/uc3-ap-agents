@@ -1,0 +1,86 @@
+{
+  "file_name": "outlet-06/document-0612-28.pdf",
+  "sha256": "d4c8b90795510d1d286461426b329aee9a280c1561bc5f65f59f3307ce0250aa",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "City Stationery",
+          "name_ar_as_printed": "قرطاسية المدينة",
+          "trn": "100800242984453",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "43-45529",
+          "number_normalised": "4345529",
+          "date": "2026-12-06",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "359.51",
+          "vat": "17.98",
+          "total": "377.49",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Ice bags",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "52.68",
+            "amount": "52.68",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Plumbing repair",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "288.32",
+            "amount": "288.32",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "18.51",
+            "amount": "18.51",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

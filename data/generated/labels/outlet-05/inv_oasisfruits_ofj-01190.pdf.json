@@ -1,0 +1,100 @@
+{
+  "file_name": "outlet-05/inv_oasisfruits_ofj-01190.pdf",
+  "sha256": "d1d8190bfd9d02354673676e4f405a2f83e61150cb3ecd10d41b7511e599a692",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L03_vat_per_line",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-022",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Oasis Fruits & Juices LLC",
+          "name_ar_as_printed": "الواحة للفواكه والعصائر ذ.م.م",
+          "trn": "100392662719793",
+          "address": "Warehouse 41, Mussafah M-12, Abu Dhabi, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "OFJ-01190",
+          "number_normalised": "OFJ01190",
+          "date": "2026-12-06",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "915.76",
+          "vat": "45.79",
+          "total": "961.55",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Mango fresh",
+            "quantity": "21",
+            "unit": "kg",
+            "unit_price": "10.05",
+            "amount": "211.05",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Fresh orange juice 1L",
+            "quantity": "17",
+            "unit": "btl",
+            "unit_price": "9.44",
+            "amount": "160.48",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Watermelon",
+            "quantity": "51",
+            "unit": "kg",
+            "unit_price": "2.61",
+            "amount": "133.11",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Oranges for juice",
+            "quantity": "72",
+            "unit": "kg",
+            "unit_price": "5.71",
+            "amount": "411.12",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

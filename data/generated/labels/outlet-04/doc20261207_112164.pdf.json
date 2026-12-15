@@ -1,0 +1,91 @@
+{
+  "file_name": "outlet-04/doc20261207_112164.pdf",
+  "sha256": "ff002d77700889374b8cb300fb4d04414528b16ed171cebbe6eb4faaf2ae3116",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L03_vat_per_line",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-017",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-06"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Polar Frozen Foods LLC",
+          "name_ar_as_printed": null,
+          "trn": "100955157644483",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "PFF3059",
+          "number_normalised": "PFF3059",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1935.22",
+          "vat": "96.76",
+          "total": "2031.98",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Frozen peas 2.5kg",
+            "quantity": "12",
+            "unit": "bag",
+            "unit_price": "16.12",
+            "amount": "193.44",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Frozen chicken breast",
+            "quantity": "29",
+            "unit": "kg",
+            "unit_price": "29.72",
+            "amount": "861.88",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "French fries 2.5kg",
+            "quantity": "35",
+            "unit": "bag",
+            "unit_price": "25.14",
+            "amount": "879.90",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

@@ -1,0 +1,91 @@
+{
+  "file_name": "outlet-05/inv_polarfrozen_pff3049.pdf",
+  "sha256": "597cb4e5e2a91ebe1907df7f14665e3f0fe4d2f64bbca60b0a6471177d8aedf1",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L03_vat_per_line",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-017",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-02"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Polar Frozen Foods LLC",
+          "name_ar_as_printed": null,
+          "trn": "100955157644483",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "PFF3049",
+          "number_normalised": "PFF3049",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1583.34",
+          "vat": "79.17",
+          "total": "1662.51",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Frozen chicken breast",
+            "quantity": "39",
+            "unit": "kg",
+            "unit_price": "28.75",
+            "amount": "1121.25",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "French fries 2.5kg",
+            "quantity": "12",
+            "unit": "bag",
+            "unit_price": "21.46",
+            "amount": "257.52",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Frozen peas 2.5kg",
+            "quantity": "9",
+            "unit": "bag",
+            "unit_price": "22.73",
+            "amount": "204.57",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

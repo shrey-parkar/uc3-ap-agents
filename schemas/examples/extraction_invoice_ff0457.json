@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "category": "supplier_invoice",
+  "supplier": {
+    "name_as_printed": "Fresh Farms Vegetables LLC",
+    "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+    "trn": "100089615131033",
+    "address": "Al Quoz Industrial 3, Dubai",
+    "bank_iban_on_document": "AE729016381800645489201"
+  },
+  "document": {
+    "number": "FF-2026-0457",
+    "number_normalised": "FF20260457",
+    "date": "2026-12-08",
+    "currency": "AED",
+    "addressed_to": "Al Bahar – Dubai Marina",
+    "references_invoice_no": null,
+    "payment_terms_as_printed": "30 days from end of month",
+    "statement_period": null
+  },
+  "amounts": {"subtotal": "180.00", "vat": "9.00", "total": "189.00", "opening_balance": null, "closing_balance": null},
+  "lines": [
+    {"line_no": 1, "description": "Tomatoes", "quantity": "10", "unit": "kg", "unit_price": "8.00", "amount": "80.00", "vat_rate": "0.05"},
+    {"line_no": 2, "description": "Sunflower oil", "quantity": "5", "unit": "L", "unit_price": "20.00", "amount": "100.00", "vat_rate": "0.05"}
+  ],
+  "field_confidence": {
+    "supplier.name_as_printed": 0.96, "supplier.trn": 0.93, "document.number": 0.98,
+    "document.date": 0.91, "amounts.subtotal": 0.95, "amounts.vat": 0.94, "amounts.total": 0.95,
+    "lines[1].amount": 0.97, "lines[2].amount": 0.96
+  },
+  "evidence": {
+    "document.number": {"text": "Invoice No: FF-2026-0457", "page": 1},
+    "amounts.total": {"text": "Grand Total AED 189.00", "page": 1}
+  }
+}

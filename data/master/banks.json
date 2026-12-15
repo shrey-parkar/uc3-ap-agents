@@ -1,0 +1,22 @@
+[
+  {
+    "bank_code": "901",
+    "bank_name": "Gulf Union Bank (fictional)",
+    "bic": "GUBKAEAD"
+  },
+  {
+    "bank_code": "902",
+    "bank_name": "Emirates Pearl Bank (fictional)",
+    "bic": "EPBKAEAD"
+  },
+  {
+    "bank_code": "903",
+    "bank_name": "Desert Commercial Bank (fictional)",
+    "bic": "DCBKAEAD"
+  },
+  {
+    "bank_code": "904",
+    "bank_name": "Falcon National Bank (fictional)",
+    "bic": "FNBKAEAD"
+  }
+]

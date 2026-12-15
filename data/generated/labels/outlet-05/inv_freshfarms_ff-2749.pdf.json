@@ -1,0 +1,111 @@
+{
+  "file_name": "outlet-05/inv_freshfarms_ff-2749.pdf",
+  "sha256": "a4262c0dfe5eb8ae6d4437f8053019e790495f54a820859d22ca8af08bbecd63",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2749",
+          "number_normalised": "FF2749",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "738.81",
+          "vat": "36.94",
+          "total": "775.75",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Lettuce iceberg",
+            "quantity": "10",
+            "unit": "pc",
+            "unit_price": "3.87",
+            "amount": "38.70",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Cucumber",
+            "quantity": "16",
+            "unit": "kg",
+            "unit_price": "6.57",
+            "amount": "105.12",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Lemons",
+            "quantity": "21",
+            "unit": "kg",
+            "unit_price": "6.39",
+            "amount": "134.19",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Tomatoes",
+            "quantity": "50",
+            "unit": "kg",
+            "unit_price": "7.23",
+            "amount": "361.50",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 5,
+            "description": "Potatoes",
+            "quantity": "30",
+            "unit": "kg",
+            "unit_price": "3.31",
+            "amount": "99.30",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-05/inv_doc_rf-9370.pdf",
+  "sha256": "e4749c4ef7a3af0c390acd69e2de92772b529f585cfbaf1657236bac173e6599",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L07_refund_slip",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_credit",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_credit",
+        "supplier": {
+          "name_as_printed": "Marina Taxi Services",
+          "name_ar_as_printed": "خدمات تاكسي مارينا",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "RF-9370",
+          "number_normalised": "RF9370",
+          "date": "2026-12-06",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-29.66",
+          "vat": "0.00",
+          "total": "-29.66",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Refund: Cleaning cloths",
+            "quantity": "-1",
+            "unit": null,
+            "unit_price": "29.66",
+            "amount": "-29.66",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

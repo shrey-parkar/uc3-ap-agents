@@ -1,0 +1,13 @@
+{
+  "company_id": "CO-001",
+  "legal_name_en": "Al Bahar Restaurants Group LLC",
+  "legal_name_ar": "مجموعة مطاعم البحر ذ.م.م",
+  "country": "AE",
+  "currency": "AED",
+  "vat_rate": "0.05",
+  "bank_name": "Gulf Union Bank (fictional)",
+  "bank_code": "901",
+  "bic": "GUBKAEAD",
+  "trn": "100454879791053",
+  "iban": "AE339013591000135804912"
+}

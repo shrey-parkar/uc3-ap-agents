@@ -1,0 +1,71 @@
+{
+  "file_name": "outlet-06/document-0612-34.pdf",
+  "sha256": "311cac2b84c7f44b96366a5f15727ce297f62337d041bc80970136d9622b9aca",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Marina Taxi Services",
+          "name_ar_as_printed": "خدمات تاكسي مارينا",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "56-19848",
+          "number_normalised": "5619848",
+          "date": "2026-12-06",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "33.49",
+          "vat": "0.00",
+          "total": "33.49",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Ice bags",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "33.49",
+            "amount": "33.49",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

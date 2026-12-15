@@ -1,0 +1,80 @@
+{
+  "file_name": "outlet-05/IMG_3767.jpg",
+  "sha256": "a7a890201e1bb5a344d8936b4f1ee126d45669a4bfb8654c8714856a8c22df47",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Quick Fix Plumbing",
+          "name_ar_as_printed": "كويك فيكس للسباكة",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "77-35017",
+          "number_normalised": "7735017",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "48.35",
+          "vat": "0.00",
+          "total": "48.35",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Printer paper and pens",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "23.65",
+            "amount": "23.65",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Tape and markers",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "24.70",
+            "amount": "24.70",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

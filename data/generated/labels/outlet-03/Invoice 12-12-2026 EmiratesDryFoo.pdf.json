@@ -1,0 +1,84 @@
+{
+  "file_name": "outlet-03/Invoice 12-12-2026 EmiratesDryFoo.pdf",
+  "sha256": "817b7137306fd33049ad72ba3bc49ac539200beb232a3eb12ace8e0d1193d8d2",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-007",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-02-10"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Emirates Dry Foods Trading LLC",
+          "name_ar_as_printed": "الإمارات لتجارة المواد الغذائية الجافة ذ.م.م",
+          "trn": "100171465378003",
+          "address": "Building 6, Jebel Ali Ind. 1, Dubai, UAE",
+          "bank_iban_on_document": "AE489032736071542139248"
+        },
+        "document": {
+          "number": "EDF4067/26",
+          "number_normalised": "EDF406726",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "60 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1052.12",
+          "vat": "52.61",
+          "total": "1104.73",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Chickpeas 25kg",
+            "quantity": "4",
+            "unit": "bag",
+            "unit_price": "183.15",
+            "amount": "732.60",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Sugar 50kg",
+            "quantity": "2",
+            "unit": "bag",
+            "unit_price": "159.76",
+            "amount": "319.52",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

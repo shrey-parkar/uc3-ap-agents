@@ -1,0 +1,89 @@
+{
+  "file_name": "outlet-04/doc20261204_094570.pdf",
+  "sha256": "2cd29271cd8f21de2f1f191002ddb8757f2bc0c77b6d32a8dc2dde34cdceabc9",
+  "outlet_id": "outlet-04",
+  "split": "test",
+  "layout": "L06_thermal_receipt",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Lulu Express (fictional branch)",
+          "name_ar_as_printed": "لولو إكسبريس",
+          "trn": "100796813576223",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": null,
+          "number_normalised": null,
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "125.59",
+          "vat": "6.28",
+          "total": "131.87",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Light bulbs",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "45.10",
+            "amount": "45.10",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Lemons and mint",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "38.04",
+            "amount": "38.04",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Taxi to supplier",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "42.45",
+            "amount": "42.45",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

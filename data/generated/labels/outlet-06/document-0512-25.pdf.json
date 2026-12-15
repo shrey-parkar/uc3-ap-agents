@@ -1,0 +1,86 @@
+{
+  "file_name": "outlet-06/document-0512-25.pdf",
+  "sha256": "b76bf04a07951dae24e706a6d56a81f51b44070e9407b0582fb7f1d1be62ef54",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Al Safa Hardware",
+          "name_ar_as_printed": "الصفا للأدوات",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": null,
+          "number_normalised": null,
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "61.42",
+          "vat": "0.00",
+          "total": "61.42",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Light bulbs",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "30.71",
+            "amount": "30.71",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "17.34",
+            "amount": "17.34",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 3,
+            "description": "Tape and markers",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "13.37",
+            "amount": "13.37",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

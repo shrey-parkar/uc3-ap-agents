@@ -1,0 +1,71 @@
+{
+  "file_name": "outlet-02/scan_0563.pdf",
+  "sha256": "d76ff00ff8daf252b76093d5d66d399901dd1e1e89471612b839086c0d4d7321",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Al Madina Grocery",
+          "name_ar_as_printed": "بقالة المدينة",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "84-65046",
+          "number_normalised": "8465046",
+          "date": "2026-12-11",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "48.49",
+          "vat": "0.00",
+          "total": "48.49",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Light bulbs",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "48.49",
+            "amount": "48.49",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

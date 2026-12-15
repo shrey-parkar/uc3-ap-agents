@@ -1,0 +1,95 @@
+{
+  "file_name": "outlet-06/doc20261211_134335.pdf",
+  "sha256": "07d643f03b50637bcd59ae8e029602ffd8e3f3e2f1b955cba3597320b2b4c24d",
+  "outlet_id": "outlet-06",
+  "split": "test",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "duplicate_blocked",
+      "expected_flags": [
+        "DUPLICATE_BLOCKED"
+      ],
+      "creditor_id": "CR-002",
+      "duplicate_of": {
+        "file_name": "outlet-04/doc20261211_134335.pdf",
+        "segment_no": 1,
+        "scope": "cross_outlet",
+        "kind": "identical_file"
+      },
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Gulf Meat Trading LLC",
+          "name_ar_as_printed": "الخليج لتجارة اللحوم ذ.م.م",
+          "trn": "100071516163283",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE159026047693668995949"
+        },
+        "document": {
+          "number": "GMT/03205",
+          "number_normalised": "GMT03205",
+          "date": "2026-12-11",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "3572.08",
+          "vat": "178.60",
+          "total": "3750.68",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Beef tenderloin",
+            "quantity": "19",
+            "unit": "kg",
+            "unit_price": "113.38",
+            "amount": "2154.22",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Minced beef",
+            "quantity": "18",
+            "unit": "kg",
+            "unit_price": "40.82",
+            "amount": "734.76",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Lamb chops",
+            "quantity": "9",
+            "unit": "kg",
+            "unit_price": "75.90",
+            "amount": "683.10",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "cross_outlet_duplicate"
+  ],
+  "notes": "identical bytes to outlet-04/doc20261211_134335.pdf"
+}

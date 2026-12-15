@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-06/gulfmeat-1212-2.pdf",
+  "sha256": "8c347cdb53b6947b2fb3b59f784d3795c2f0715af6d559ab540211269a078a9a",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L05_credit_note",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "credit_note",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-002",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "credit_note",
+        "supplier": {
+          "name_as_printed": "Gulf Meat Trading LLC",
+          "name_ar_as_printed": "الخليج لتجارة اللحوم ذ.م.م",
+          "trn": "100071516163283",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "CN-352",
+          "number_normalised": "CN352",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": "GMT/03208",
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-184.74",
+          "vat": "-9.24",
+          "total": "-193.98",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Lamb chops",
+            "quantity": "-3",
+            "unit": "kg",
+            "unit_price": "61.58",
+            "amount": "-184.74",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

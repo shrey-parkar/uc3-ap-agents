@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-05/inv_cooltech_cn-917.pdf",
+  "sha256": "72c9fd49cf7debb56a274f1cc28ba8cff1ed1f7434877caaf9e840c7efaec445",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L05_credit_note",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "credit_note",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-012",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "credit_note",
+        "supplier": {
+          "name_as_printed": "CoolTech Kitchen Maintenance LLC",
+          "name_ar_as_printed": null,
+          "trn": "100028629109733",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "CN-917",
+          "number_normalised": "CN917",
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": "CT-2026-7401",
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-2116.32",
+          "vat": "-105.82",
+          "total": "-2222.14",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Cold room servicing",
+            "quantity": "-1",
+            "unit": "job",
+            "unit_price": "2116.32",
+            "amount": "-2116.32",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

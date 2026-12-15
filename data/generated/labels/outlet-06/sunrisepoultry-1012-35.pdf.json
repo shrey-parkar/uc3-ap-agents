@@ -1,0 +1,247 @@
+{
+  "file_name": "outlet-06/sunrisepoultry-1012-35.pdf",
+  "sha256": "952e31696daaba66982781e6936fd7dc828ffd12e4db33f276b1a3955aa205a0",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-021",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Sunrise Poultry Farms LLC",
+          "name_ar_as_printed": "مزارع الشروق للدواجن ذ.م.م",
+          "trn": "100776428524383",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": "AE309048833588724320448"
+        },
+        "document": {
+          "number": "SOA-021-2612",
+          "number_normalised": "SOA0212612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "27453.26",
+          "vat": "0.00",
+          "total": "27453.26",
+          "opening_balance": "8435.39",
+          "closing_balance": "27453.26"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-03",
+            "type": "payment",
+            "reference": "PMT-00026",
+            "debit": "0.00",
+            "credit": "6586.31",
+            "running_balance": "1849.08"
+          },
+          {
+            "date": "2026-11-09",
+            "type": "invoice",
+            "reference": "SPF5097",
+            "debit": "539.78",
+            "credit": "0.00",
+            "running_balance": "2388.86"
+          },
+          {
+            "date": "2026-11-10",
+            "type": "payment",
+            "reference": "PMT-00037",
+            "debit": "0.00",
+            "credit": "1849.08",
+            "running_balance": "539.78"
+          },
+          {
+            "date": "2026-11-13",
+            "type": "invoice",
+            "reference": "SPF5102",
+            "debit": "358.28",
+            "credit": "0.00",
+            "running_balance": "898.06"
+          },
+          {
+            "date": "2026-11-13",
+            "type": "invoice",
+            "reference": "SPF5103",
+            "debit": "1477.31",
+            "credit": "0.00",
+            "running_balance": "2375.37"
+          },
+          {
+            "date": "2026-11-22",
+            "type": "invoice",
+            "reference": "SPF5110",
+            "debit": "1758.02",
+            "credit": "0.00",
+            "running_balance": "4133.39"
+          },
+          {
+            "date": "2026-11-23",
+            "type": "invoice",
+            "reference": "SPF5119",
+            "debit": "212.52",
+            "credit": "0.00",
+            "running_balance": "4345.91"
+          },
+          {
+            "date": "2026-11-23",
+            "type": "invoice",
+            "reference": "SPF5125",
+            "debit": "897.98",
+            "credit": "0.00",
+            "running_balance": "5243.89"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00059",
+            "debit": "0.00",
+            "credit": "2375.37",
+            "running_balance": "2868.52"
+          },
+          {
+            "date": "2026-11-28",
+            "type": "invoice",
+            "reference": "SPF5130",
+            "debit": "3164.36",
+            "credit": "0.00",
+            "running_balance": "6032.88"
+          },
+          {
+            "date": "2026-11-30",
+            "type": "invoice",
+            "reference": "SPF5139",
+            "debit": "1472.70",
+            "credit": "0.00",
+            "running_balance": "7505.58"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "invoice",
+            "reference": "SPF5145",
+            "debit": "2171.35",
+            "credit": "0.00",
+            "running_balance": "9676.93"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "payment",
+            "reference": "PMT-00071",
+            "debit": "0.00",
+            "credit": "1758.02",
+            "running_balance": "7918.91"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "SPF5147",
+            "debit": "2149.23",
+            "credit": "0.00",
+            "running_balance": "10068.14"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "SPF5154",
+            "debit": "1899.12",
+            "credit": "0.00",
+            "running_balance": "11967.26"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "SPF5160",
+            "debit": "2331.70",
+            "credit": "0.00",
+            "running_balance": "14298.96"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "SPF5161",
+            "debit": "1473.82",
+            "credit": "0.00",
+            "running_balance": "15772.78"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "SPF5163",
+            "debit": "1846.76",
+            "credit": "0.00",
+            "running_balance": "17619.54"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "SPF5164",
+            "debit": "1544.57",
+            "credit": "0.00",
+            "running_balance": "19164.11"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "SPF5168",
+            "debit": "1806.36",
+            "credit": "0.00",
+            "running_balance": "20970.47"
+          },
+          {
+            "date": "2026-12-05",
+            "type": "invoice",
+            "reference": "SPF5172",
+            "debit": "1761.75",
+            "credit": "0.00",
+            "running_balance": "22732.22"
+          },
+          {
+            "date": "2026-12-08",
+            "type": "invoice",
+            "reference": "SPF5179",
+            "debit": "2017.07",
+            "credit": "0.00",
+            "running_balance": "24749.29"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "SPF5185",
+            "debit": "2703.97",
+            "credit": "0.00",
+            "running_balance": "27453.26"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

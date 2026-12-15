@@ -1,0 +1,91 @@
+{
+  "file_name": "outlet-05/inv_blueocean_bo2556-26.pdf",
+  "sha256": "812370908f878e3fe2894cdbabf47223fa362cba481bd5bcc23469b9d76fc5a3",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-003",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-19"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Blue Ocean Seafood LLC",
+          "name_ar_as_printed": null,
+          "trn": "100757511187273",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE829033114122351911769"
+        },
+        "document": {
+          "number": "BO2556/26",
+          "number_normalised": "BO255626",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "15 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "2543.98",
+          "vat": "127.20",
+          "total": "2671.18",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Salmon fillet",
+            "quantity": "7",
+            "unit": "kg",
+            "unit_price": "108.35",
+            "amount": "758.45",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Shrimps 21/25",
+            "quantity": "20",
+            "unit": "kg",
+            "unit_price": "60.33",
+            "amount": "1206.60",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Calamari rings",
+            "quantity": "19",
+            "unit": "kg",
+            "unit_price": "30.47",
+            "amount": "578.93",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

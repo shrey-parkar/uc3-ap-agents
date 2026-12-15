@@ -1,0 +1,81 @@
+{
+  "file_name": "outlet-03/Invoice 07-12-2026.pdf",
+  "sha256": "8779c66298f60c32f00c3cf4e731f87cfd9649d17546cd90d52f0087176aa09a",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "needs_review",
+      "expected_flags": [
+        "UNKNOWN_SUPPLIER"
+      ],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Golden Spoon Catering Supplies",
+          "name_ar_as_printed": null,
+          "trn": "100913745642213",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE959044866264686830370"
+        },
+        "document": {
+          "number": "GSC-9382",
+          "number_normalised": "GSC9382",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "870.77",
+          "vat": "43.54",
+          "total": "914.31",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Hairnets pack",
+            "quantity": "5",
+            "unit": "pack",
+            "unit_price": "12.45",
+            "amount": "62.25",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Gloves nitrile box",
+            "quantity": "29",
+            "unit": "box",
+            "unit_price": "27.88",
+            "amount": "808.52",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "unknown_supplier"
+  ],
+  "notes": null
+}

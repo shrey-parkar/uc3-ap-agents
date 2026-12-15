@@ -1,0 +1,102 @@
+{
+  "file_name": "outlet-06/freshfarms-0212-8.pdf",
+  "sha256": "7cd29438098584bd2f805b7f1185f94172db1eb6e21d36060064a3d27804e6c0",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2660",
+          "number_normalised": "FF2660",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "544.80",
+          "vat": "27.24",
+          "total": "572.04",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Potatoes",
+            "quantity": "41",
+            "unit": "kg",
+            "unit_price": "3.38",
+            "amount": "138.58",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Lemons",
+            "quantity": "20",
+            "unit": "kg",
+            "unit_price": "8.35",
+            "amount": "167.00",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Cucumber",
+            "quantity": "15",
+            "unit": "kg",
+            "unit_price": "6.06",
+            "amount": "90.90",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Bell pepper mix",
+            "quantity": "16",
+            "unit": "kg",
+            "unit_price": "9.27",
+            "amount": "148.32",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

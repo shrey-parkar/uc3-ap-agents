@@ -1,0 +1,17 @@
+{
+  "file_name": "outlet-05/inv_alnoordairy_and-2026-7498 (1).pdf",
+  "sha256": "528620f60f6b74215fda2c56baac10578c6f777da01b8edc03b73c81e4dc4528",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": null,
+  "visual": "digital",
+  "intake_expected": {
+    "result": "duplicate",
+    "reason_code": "duplicate_in_upload"
+  },
+  "segments": [],
+  "seeded_problems": [
+    "within_outlet_duplicate"
+  ],
+  "notes": "identical bytes to outlet-05/inv_alnoordairy_and-2026-7498.pdf"
+}

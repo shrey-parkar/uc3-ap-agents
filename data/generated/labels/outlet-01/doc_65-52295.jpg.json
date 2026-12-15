@@ -1,0 +1,89 @@
+{
+  "file_name": "outlet-01/doc_65-52295.jpg",
+  "sha256": "13ea0e39db7bc1b3c28165f3adf536310ddf31860f3910906aa4e977911a4a0e",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "City Stationery",
+          "name_ar_as_printed": "قرطاسية المدينة",
+          "trn": "100800242984453",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "65-52295",
+          "number_normalised": "6552295",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "222.37",
+          "vat": "11.12",
+          "total": "233.49",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Bread rolls urgent",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "14.34",
+            "amount": "14.34",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Fresh herbs",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "12.79",
+            "amount": "12.79",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Plumbing repair",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "195.24",
+            "amount": "195.24",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

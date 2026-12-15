@@ -1,0 +1,111 @@
+{
+  "file_name": "outlet-05/inv_freshfarms_ff-2644.pdf",
+  "sha256": "70764ab83cfbf2f2ede204c745640efa49d2f1acaa2bfb16f62b5987a6f2c28c",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2644",
+          "number_normalised": "FF2644",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "500.20",
+          "vat": "25.01",
+          "total": "525.21",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Parsley bunch",
+            "quantity": "20",
+            "unit": "bunch",
+            "unit_price": "2.34",
+            "amount": "46.80",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Bell pepper mix",
+            "quantity": "13",
+            "unit": "kg",
+            "unit_price": "13.08",
+            "amount": "170.04",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Lemons",
+            "quantity": "12",
+            "unit": "kg",
+            "unit_price": "6.16",
+            "amount": "73.92",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Lettuce iceberg",
+            "quantity": "40",
+            "unit": "pc",
+            "unit_price": "3.96",
+            "amount": "158.40",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 5,
+            "description": "Potatoes",
+            "quantity": "22",
+            "unit": "kg",
+            "unit_price": "2.32",
+            "amount": "51.04",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

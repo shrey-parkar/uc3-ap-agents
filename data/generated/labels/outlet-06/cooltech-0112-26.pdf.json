@@ -1,0 +1,95 @@
+{
+  "file_name": "outlet-06/cooltech-0112-26.pdf",
+  "sha256": "ce820c193ffd38ba07a4c0544e92457683475a011dcd0bff84bc943e877496b0",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L10_plain_letter",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-012",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "0.50",
+          "due": "2026-12-01"
+        },
+        {
+          "share": "0.50",
+          "due": "2027-01-04"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "CoolTech Kitchen Maintenance LLC",
+          "name_ar_as_printed": null,
+          "trn": "100028629109733",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": "AE449012035733700290213"
+        },
+        "document": {
+          "number": "CT-2026-7404",
+          "number_normalised": "CT20267404",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "50% advance, balance 30 days after completion",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "6336.36",
+          "vat": "316.82",
+          "total": "6653.18",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Compressor replacement parts",
+            "quantity": "1",
+            "unit": "set",
+            "unit_price": "1345.31",
+            "amount": "1345.31",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Cold room servicing",
+            "quantity": "1",
+            "unit": "job",
+            "unit_price": "2549.89",
+            "amount": "2549.89",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Exhaust hood deep clean",
+            "quantity": "1",
+            "unit": "job",
+            "unit_price": "2441.16",
+            "amount": "2441.16",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

@@ -1,0 +1,114 @@
+{
+  "file_name": "outlet-01/FreshFarms_FF-2718.jpg",
+  "sha256": "b224ae48472a9a9955e7b04522826313996fcc0604306e0f760f7989cd7b3f7d",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2718",
+          "number_normalised": "FF2718",
+          "date": "2026-12-09",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "593.86",
+          "vat": "29.69",
+          "total": "623.55",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Lettuce iceberg",
+            "quantity": "32",
+            "unit": "pc",
+            "unit_price": "4.26",
+            "amount": "136.32",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Cucumber",
+            "quantity": "13",
+            "unit": "kg",
+            "unit_price": "4.85",
+            "amount": "63.05",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Lemons",
+            "quantity": "21",
+            "unit": "kg",
+            "unit_price": "6.78",
+            "amount": "142.38",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Onions red",
+            "quantity": "27",
+            "unit": "kg",
+            "unit_price": "4.22",
+            "amount": "113.94",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 5,
+            "description": "Potatoes",
+            "quantity": "41",
+            "unit": "kg",
+            "unit_price": "3.37",
+            "amount": "138.17",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

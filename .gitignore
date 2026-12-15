@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.env
+*.env
+local.settings.json
+.DS_Store
+Thumbs.db
+# Phase 2 documents are large (~31 MB) and fully reproducible: keep labels, manifest and the
+# generator in git; rebuild the files with `python tools/gen/build.py`
+data/generated/uploads/

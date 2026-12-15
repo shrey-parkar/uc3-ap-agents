@@ -1,0 +1,82 @@
+{
+  "file_name": "outlet-04/doc20261209_151264.pdf",
+  "sha256": "ffdb8ef3c7092b2a52640143daa90e42c0ccd4b8b489fba3b71d6c222637cbd7",
+  "outlet_id": "outlet-04",
+  "split": "test",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-025",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-16"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Al Fajr Bread Factory LLC",
+          "name_ar_as_printed": "مصنع الفجر للخبز ذ.م.م",
+          "trn": "100653088477893",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE479040984376962870320"
+        },
+        "document": {
+          "number": "AFB843",
+          "number_normalised": "AFB843",
+          "date": "2026-12-09",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "7 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "500.36",
+          "vat": "25.02",
+          "total": "525.38",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Samoon bread",
+            "quantity": "53",
+            "unit": "pack",
+            "unit_price": "5.44",
+            "amount": "288.32",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Arabic bread large",
+            "quantity": "36",
+            "unit": "pack",
+            "unit_price": "5.89",
+            "amount": "212.04",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

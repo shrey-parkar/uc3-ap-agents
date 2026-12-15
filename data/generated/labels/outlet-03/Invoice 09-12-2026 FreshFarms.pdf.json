@@ -1,0 +1,75 @@
+{
+  "file_name": "outlet-03/Invoice 09-12-2026 FreshFarms.pdf",
+  "sha256": "76817c3c577517eb4021d65ad8ad2e748b33c1fad08fd82c7aa6b894497b8946",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2722",
+          "number_normalised": "FF2722",
+          "date": "2026-12-09",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "170.64",
+          "vat": "8.53",
+          "total": "179.17",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Potatoes",
+            "quantity": "54",
+            "unit": "kg",
+            "unit_price": "3.16",
+            "amount": "170.64",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

@@ -1,0 +1,100 @@
+{
+  "file_name": "outlet-02/scan_0382.pdf",
+  "sha256": "6a341729207e6cf751f222efaca9e603fdae8b1ab5fe1025463a50c5ff96bee4",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-003",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-26"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Blue Ocean Seafood LLC",
+          "name_ar_as_printed": null,
+          "trn": "100757511187273",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE829033114122351911769"
+        },
+        "document": {
+          "number": "BO2573/26",
+          "number_normalised": "BO257326",
+          "date": "2026-12-11",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "15 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "3981.17",
+          "vat": "199.06",
+          "total": "4180.23",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Salmon fillet",
+            "quantity": "5",
+            "unit": "kg",
+            "unit_price": "86.94",
+            "amount": "434.70",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Calamari rings",
+            "quantity": "16",
+            "unit": "kg",
+            "unit_price": "32.89",
+            "amount": "526.24",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Shrimps 21/25",
+            "quantity": "20",
+            "unit": "kg",
+            "unit_price": "65.16",
+            "amount": "1303.20",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Hammour fillet",
+            "quantity": "19",
+            "unit": "kg",
+            "unit_price": "90.37",
+            "amount": "1717.03",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-04/doc20261209_193647.pdf",
+  "sha256": "c7ceeec67f3360a54172fb9ac326579f623dd91f855504ee2b02234a9ad14ceb",
+  "outlet_id": "outlet-04",
+  "split": "test",
+  "layout": "L05_credit_note",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "credit_note",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-017",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "credit_note",
+        "supplier": {
+          "name_as_printed": "Polar Frozen Foods LLC",
+          "name_ar_as_printed": null,
+          "trn": "100955157644483",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "CN-581",
+          "number_normalised": "CN581",
+          "date": "2026-12-09",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": "PFF3059",
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-427.38",
+          "vat": "-21.37",
+          "total": "-448.75",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "French fries 2.5kg",
+            "quantity": "-17",
+            "unit": "bag",
+            "unit_price": "25.14",
+            "amount": "-427.38",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

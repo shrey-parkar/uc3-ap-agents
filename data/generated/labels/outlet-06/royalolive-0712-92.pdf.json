@@ -1,0 +1,70 @@
+{
+  "file_name": "outlet-06/royalolive-0712-92.pdf",
+  "sha256": "77762e6505b54a220fc9c1eaddfa5cffcf862bbfebcb06a56b453b0d665b0851",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L05_credit_note",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "credit_note",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-024",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "credit_note",
+        "supplier": {
+          "name_as_printed": "Royal Olive Oils Trading LLC",
+          "name_ar_as_printed": "رويال لتجارة زيوت الزيتون ذ.م.م",
+          "trn": "100801101689843",
+          "address": "Warehouse 14, Al Quoz Industrial 3, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "CN-228",
+          "number_normalised": "CN228",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": "ROO-2026-0290",
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-89.09",
+          "vat": "-4.45",
+          "total": "-93.54",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Extra virgin olive oil 5L",
+            "quantity": "-1",
+            "unit": "can",
+            "unit_price": "89.09",
+            "amount": "-89.09",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "unapplied_credit_note"
+  ],
+  "notes": null
+}

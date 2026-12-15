@@ -1,0 +1,77 @@
+{
+  "file_name": "outlet-05/inv_doc_57-62857.pdf",
+  "sha256": "9d6bf523bbdb44be7ab2acab8acdd3f01bc7c4c045c3b89e391e8e0ee88d82f3",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Marina Taxi Services",
+          "name_ar_as_printed": "خدمات تاكسي مارينا",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "57-62857",
+          "number_normalised": "5762857",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "46.94",
+          "vat": "0.00",
+          "total": "46.94",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Printer paper and pens",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "33.63",
+            "amount": "33.63",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "13.31",
+            "amount": "13.31",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

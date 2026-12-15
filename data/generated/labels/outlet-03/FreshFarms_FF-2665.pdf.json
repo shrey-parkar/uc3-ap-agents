@@ -1,0 +1,77 @@
+{
+  "file_name": "outlet-03/FreshFarms_FF-2665.pdf",
+  "sha256": "a9e86b904e52a070df1906f8365807ad053d5253a318c3731c918801566d8ee1",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "duplicate_blocked",
+      "expected_flags": [
+        "DUPLICATE_BLOCKED"
+      ],
+      "creditor_id": "CR-001",
+      "duplicate_of": {
+        "file_name": "outlet-01/FreshFarms_FF-2665.pdf",
+        "segment_no": 1,
+        "scope": "cross_outlet",
+        "kind": "identical_file"
+      },
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2665",
+          "number_normalised": "FF2665",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "85.41",
+          "vat": "4.27",
+          "total": "89.68",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Bell pepper mix",
+            "quantity": "9",
+            "unit": "kg",
+            "unit_price": "9.49",
+            "amount": "85.41",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "cross_outlet_duplicate"
+  ],
+  "notes": "identical bytes to outlet-01/FreshFarms_FF-2665.pdf"
+}

@@ -1,0 +1,49 @@
+{
+  "seed": 20261213,
+  "files": 265,
+  "split": {
+    "build": 212,
+    "test": 53
+  },
+  "by_visual": {
+    "digital": 177,
+    "none": 12,
+    "phone_photo": 40,
+    "scanned": 36
+  },
+  "by_layout": {
+    "L01_bilingual_classic": 42,
+    "L02_modern_en": 48,
+    "L03_vat_per_line": 22,
+    "L04_arabic_first": 25,
+    "L05_credit_note": 12,
+    "L06_thermal_receipt": 56,
+    "L07_refund_slip": 9,
+    "L08_statement": 12,
+    "L09_sales_report": 12,
+    "L10_plain_letter": 14
+  },
+  "segments": 256,
+  "problems": {
+    "arabic_only_name": 2,
+    "bank_details_mismatch": 2,
+    "cross_outlet_duplicate": 2,
+    "invoiced_not_received": 2,
+    "missing_invoice": 2,
+    "petty_cash_duplicate": 2,
+    "price_difference": 2,
+    "received_not_invoiced": 2,
+    "rescanned_duplicate": 2,
+    "supplier_name_variant": 2,
+    "total_mismatch": 2,
+    "unapplied_credit_note": 2,
+    "unknown_supplier": 2,
+    "vat_mismatch": 2,
+    "within_pdf_duplicate": 2,
+    "wrong_outlet": 2
+  },
+  "history_invoices": 222,
+  "history_payments": 73,
+  "grns": 369,
+  "total_bytes": 31147126
+}

@@ -1,0 +1,90 @@
+{
+  "file_name": "outlet-06/document-0812-23.pdf",
+  "sha256": "79a312f1f8d77a4388c176c9d626228f67325194da73794599ed8767a338b794",
+  "outlet_id": "outlet-06",
+  "split": "test",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "needs_review",
+      "expected_flags": [
+        "UNKNOWN_SUPPLIER"
+      ],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Golden Spoon Catering Supplies",
+          "name_ar_as_printed": null,
+          "trn": "100913745642213",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE959044866264686830370"
+        },
+        "document": {
+          "number": "GSC-4697",
+          "number_normalised": "GSC4697",
+          "date": "2026-12-08",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1218.46",
+          "vat": "60.92",
+          "total": "1279.38",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Kitchen utensils set",
+            "quantity": "3",
+            "unit": "set",
+            "unit_price": "210.86",
+            "amount": "632.58",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Hairnets pack",
+            "quantity": "20",
+            "unit": "pack",
+            "unit_price": "15.14",
+            "amount": "302.80",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Gloves nitrile box",
+            "quantity": "14",
+            "unit": "box",
+            "unit_price": "20.22",
+            "amount": "283.08",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "unknown_supplier"
+  ],
+  "notes": null
+}

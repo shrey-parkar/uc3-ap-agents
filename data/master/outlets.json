@@ -1,0 +1,56 @@
+[
+  {
+    "outlet_id": "outlet-01",
+    "code": "MAR",
+    "name_en": "Al Bahar – Dubai Marina",
+    "name_ar": "البحر – دبي مارينا",
+    "emirate": "Dubai",
+    "area": "Dubai Marina",
+    "petty_cash_float_aed": "3000.00"
+  },
+  {
+    "outlet_id": "outlet-02",
+    "code": "DTN",
+    "name_en": "Al Bahar – Downtown",
+    "name_ar": "البحر – وسط المدينة",
+    "emirate": "Dubai",
+    "area": "Downtown Dubai",
+    "petty_cash_float_aed": "3000.00"
+  },
+  {
+    "outlet_id": "outlet-03",
+    "code": "MLL",
+    "name_en": "Al Bahar – City Mall",
+    "name_ar": "البحر – سيتي مول",
+    "emirate": "Dubai",
+    "area": "Al Barsha",
+    "petty_cash_float_aed": "2500.00"
+  },
+  {
+    "outlet_id": "outlet-04",
+    "code": "AUH",
+    "name_en": "Al Bahar – Abu Dhabi Corniche",
+    "name_ar": "البحر – كورنيش أبوظبي",
+    "emirate": "Abu Dhabi",
+    "area": "Corniche",
+    "petty_cash_float_aed": "3000.00"
+  },
+  {
+    "outlet_id": "outlet-05",
+    "code": "JBR",
+    "name_en": "Al Bahar – JBR Walk",
+    "name_ar": "البحر – ممشى جي بي آر",
+    "emirate": "Dubai",
+    "area": "JBR",
+    "petty_cash_float_aed": "2500.00"
+  },
+  {
+    "outlet_id": "outlet-06",
+    "code": "SHJ",
+    "name_en": "Al Bahar – Sharjah Al Majaz",
+    "name_ar": "البحر – الشارقة المجاز",
+    "emirate": "Sharjah",
+    "area": "Al Majaz",
+    "petty_cash_float_aed": "2000.00"
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "file_name": "outlet-02/scan_0259.pdf",
+  "sha256": "5aaf3a6c3e7f455ebdebbafb3a6b7e23b5041a1de4e843424c219d6f648df87a",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-024",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Royal Olive Oils Trading LLC",
+          "name_ar_as_printed": "رويال لتجارة زيوت الزيتون ذ.م.م",
+          "trn": "100801101689843",
+          "address": "Warehouse 14, Al Quoz Industrial 3, Dubai, UAE",
+          "bank_iban_on_document": "AE289016256723166042023"
+        },
+        "document": {
+          "number": "SOA-024-2612",
+          "number_normalised": "SOA0242612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "4021.12",
+          "vat": "0.00",
+          "total": "4021.12",
+          "opening_balance": "2351.14",
+          "closing_balance": "4021.12"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-18",
+            "type": "invoice",
+            "reference": "ROO-2026-0266",
+            "debit": "844.50",
+            "credit": "0.00",
+            "running_balance": "3195.64"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00054",
+            "debit": "0.00",
+            "credit": "2351.14",
+            "running_balance": "844.50"
+          },
+          {
+            "date": "2026-11-30",
+            "type": "invoice",
+            "reference": "ROO-2026-0274",
+            "debit": "854.52",
+            "credit": "0.00",
+            "running_balance": "1699.02"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "ROO-2026-0281",
+            "debit": "844.71",
+            "credit": "0.00",
+            "running_balance": "2543.73"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "ROO-2026-0290",
+            "debit": "1680.63",
+            "credit": "0.00",
+            "running_balance": "4224.36"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "credit_note",
+            "reference": "CN-857",
+            "debit": "0.00",
+            "credit": "109.70",
+            "running_balance": "4114.66"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "credit_note",
+            "reference": "CN-228",
+            "debit": "0.00",
+            "credit": "93.54",
+            "running_balance": "4021.12"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

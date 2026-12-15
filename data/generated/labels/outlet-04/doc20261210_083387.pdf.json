@@ -1,0 +1,400 @@
+{
+  "file_name": "outlet-04/doc20261210_083387.pdf",
+  "sha256": "fc019cc689d6d7d0768946a8bb11991b5f9d18845416a569677c092bb2f2132b",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1,
+        2
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-025",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Al Fajr Bread Factory LLC",
+          "name_ar_as_printed": "مصنع الفجر للخبز ذ.م.م",
+          "trn": "100653088477893",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE479040984376962870320"
+        },
+        "document": {
+          "number": "SOA-025-2612",
+          "number_normalised": "SOA0252612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "15555.63",
+          "vat": "0.00",
+          "total": "15555.63",
+          "opening_balance": "1274.56",
+          "closing_balance": "15555.63"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-03",
+            "type": "invoice",
+            "reference": "AFB689",
+            "debit": "864.38",
+            "credit": "0.00",
+            "running_balance": "2138.94"
+          },
+          {
+            "date": "2026-11-03",
+            "type": "payment",
+            "reference": "PMT-00028",
+            "debit": "0.00",
+            "credit": "1274.56",
+            "running_balance": "864.38"
+          },
+          {
+            "date": "2026-11-04",
+            "type": "invoice",
+            "reference": "AFB696",
+            "debit": "129.78",
+            "credit": "0.00",
+            "running_balance": "994.16"
+          },
+          {
+            "date": "2026-11-04",
+            "type": "invoice",
+            "reference": "AFB699",
+            "debit": "445.77",
+            "credit": "0.00",
+            "running_balance": "1439.93"
+          },
+          {
+            "date": "2026-11-08",
+            "type": "invoice",
+            "reference": "AFB700",
+            "debit": "439.14",
+            "credit": "0.00",
+            "running_balance": "1879.07"
+          },
+          {
+            "date": "2026-11-09",
+            "type": "invoice",
+            "reference": "AFB705",
+            "debit": "460.95",
+            "credit": "0.00",
+            "running_balance": "2340.02"
+          },
+          {
+            "date": "2026-11-10",
+            "type": "payment",
+            "reference": "PMT-00039",
+            "debit": "0.00",
+            "credit": "2340.02",
+            "running_balance": "0.00"
+          },
+          {
+            "date": "2026-11-12",
+            "type": "invoice",
+            "reference": "AFB709",
+            "debit": "461.76",
+            "credit": "0.00",
+            "running_balance": "461.76"
+          },
+          {
+            "date": "2026-11-17",
+            "type": "payment",
+            "reference": "PMT-00050",
+            "debit": "0.00",
+            "credit": "461.76",
+            "running_balance": "0.00"
+          },
+          {
+            "date": "2026-11-19",
+            "type": "invoice",
+            "reference": "AFB716",
+            "debit": "803.37",
+            "credit": "0.00",
+            "running_balance": "803.37"
+          },
+          {
+            "date": "2026-11-19",
+            "type": "invoice",
+            "reference": "AFB718",
+            "debit": "275.18",
+            "credit": "0.00",
+            "running_balance": "1078.55"
+          },
+          {
+            "date": "2026-11-23",
+            "type": "invoice",
+            "reference": "AFB719",
+            "debit": "322.38",
+            "credit": "0.00",
+            "running_balance": "1400.93"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00062",
+            "debit": "0.00",
+            "credit": "1400.93",
+            "running_balance": "0.00"
+          },
+          {
+            "date": "2026-11-25",
+            "type": "invoice",
+            "reference": "AFB722",
+            "debit": "429.41",
+            "credit": "0.00",
+            "running_balance": "429.41"
+          },
+          {
+            "date": "2026-11-27",
+            "type": "invoice",
+            "reference": "AFB724",
+            "debit": "637.75",
+            "credit": "0.00",
+            "running_balance": "1067.16"
+          },
+          {
+            "date": "2026-11-27",
+            "type": "invoice",
+            "reference": "AFB733",
+            "debit": "781.58",
+            "credit": "0.00",
+            "running_balance": "1848.74"
+          },
+          {
+            "date": "2026-11-28",
+            "type": "invoice",
+            "reference": "AFB738",
+            "debit": "596.46",
+            "credit": "0.00",
+            "running_balance": "2445.20"
+          },
+          {
+            "date": "2026-11-28",
+            "type": "invoice",
+            "reference": "AFB743",
+            "debit": "194.92",
+            "credit": "0.00",
+            "running_balance": "2640.12"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "invoice",
+            "reference": "AFB745",
+            "debit": "743.57",
+            "credit": "0.00",
+            "running_balance": "3383.69"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "payment",
+            "reference": "PMT-00072",
+            "debit": "0.00",
+            "credit": "2640.12",
+            "running_balance": "743.57"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "AFB750",
+            "debit": "664.86",
+            "credit": "0.00",
+            "running_balance": "1408.43"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "AFB753",
+            "debit": "876.63",
+            "credit": "0.00",
+            "running_balance": "2285.06"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "AFB757",
+            "debit": "901.64",
+            "credit": "0.00",
+            "running_balance": "3186.70"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "AFB763",
+            "debit": "251.37",
+            "credit": "0.00",
+            "running_balance": "3438.07"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "AFB769",
+            "debit": "326.25",
+            "credit": "0.00",
+            "running_balance": "3764.32"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "AFB770",
+            "debit": "566.76",
+            "credit": "0.00",
+            "running_balance": "4331.08"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "AFB775",
+            "debit": "859.72",
+            "credit": "0.00",
+            "running_balance": "5190.80"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "AFB782",
+            "debit": "577.89",
+            "credit": "0.00",
+            "running_balance": "5768.69"
+          },
+          {
+            "date": "2026-12-05",
+            "type": "invoice",
+            "reference": "AFB791",
+            "debit": "892.80",
+            "credit": "0.00",
+            "running_balance": "6661.49"
+          },
+          {
+            "date": "2026-12-05",
+            "type": "invoice",
+            "reference": "AFB800",
+            "debit": "431.68",
+            "credit": "0.00",
+            "running_balance": "7093.17"
+          },
+          {
+            "date": "2026-12-06",
+            "type": "invoice",
+            "reference": "AFB807",
+            "debit": "928.08",
+            "credit": "0.00",
+            "running_balance": "8021.25"
+          },
+          {
+            "date": "2026-12-06",
+            "type": "invoice",
+            "reference": "AFB810",
+            "debit": "535.16",
+            "credit": "0.00",
+            "running_balance": "8556.41"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "invoice",
+            "reference": "AFB817",
+            "debit": "665.34",
+            "credit": "0.00",
+            "running_balance": "9221.75"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "invoice",
+            "reference": "AFB821",
+            "debit": "484.81",
+            "credit": "0.00",
+            "running_balance": "9706.56"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "invoice",
+            "reference": "AFB826",
+            "debit": "1036.59",
+            "credit": "0.00",
+            "running_balance": "10743.15"
+          },
+          {
+            "date": "2026-12-08",
+            "type": "invoice",
+            "reference": "AFB828",
+            "debit": "864.49",
+            "credit": "0.00",
+            "running_balance": "11607.64"
+          },
+          {
+            "date": "2026-12-08",
+            "type": "invoice",
+            "reference": "AFB833",
+            "debit": "731.17",
+            "credit": "0.00",
+            "running_balance": "12338.81"
+          },
+          {
+            "date": "2026-12-09",
+            "type": "invoice",
+            "reference": "AFB838",
+            "debit": "886.98",
+            "credit": "0.00",
+            "running_balance": "13225.79"
+          },
+          {
+            "date": "2026-12-09",
+            "type": "invoice",
+            "reference": "AFB843",
+            "debit": "525.38",
+            "credit": "0.00",
+            "running_balance": "13751.17"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "AFB846",
+            "debit": "440.11",
+            "credit": "0.00",
+            "running_balance": "14191.28"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "AFB848",
+            "debit": "476.88",
+            "credit": "0.00",
+            "running_balance": "14668.16"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "AFB856",
+            "debit": "887.47",
+            "credit": "0.00",
+            "running_balance": "15555.63"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

@@ -1,0 +1,82 @@
+{
+  "file_name": "outlet-04/doc20261207_159229.pdf",
+  "sha256": "25c2e155103d2b7f4c679aa35d7d5bbb0a80057bc33c3c6b36e93c84a76e3288",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L10_plain_letter",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-012",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "0.50",
+          "due": "2026-12-07"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "CoolTech Kitchen Maintenance LLC",
+          "name_ar_as_printed": null,
+          "trn": "100028629109733",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": "AE449012035733700290213"
+        },
+        "document": {
+          "number": "CT-2026-7413",
+          "number_normalised": "CT20267413",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "50% advance, balance 30 days after completion",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "3143.01",
+          "vat": "157.15",
+          "total": "3300.16",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Exhaust hood deep clean",
+            "quantity": "1",
+            "unit": "job",
+            "unit_price": "1745.46",
+            "amount": "1745.46",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Compressor replacement parts",
+            "quantity": "1",
+            "unit": "set",
+            "unit_price": "1397.55",
+            "amount": "1397.55",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

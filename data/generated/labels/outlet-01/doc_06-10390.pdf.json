@@ -1,0 +1,86 @@
+{
+  "file_name": "outlet-01/doc_06-10390.pdf",
+  "sha256": "1e043575173bf1d9f5346d0c656c688556bc83b4c661f52bbed8356973b395cd",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Quick Fix Plumbing",
+          "name_ar_as_printed": "كويك فيكس للسباكة",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "06-10390",
+          "number_normalised": "0610390",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "87.12",
+          "vat": "0.00",
+          "total": "87.12",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Gas lighter and matches",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "11.53",
+            "amount": "11.53",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Bread rolls urgent",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "30.73",
+            "amount": "30.73",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 3,
+            "description": "Lemons and mint",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "44.86",
+            "amount": "44.86",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

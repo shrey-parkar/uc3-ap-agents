@@ -1,0 +1,100 @@
+{
+  "file_name": "outlet-01/GoldenCrust_GC4527.pdf",
+  "sha256": "0c6caa80d6dc30bc58ea7cf6cc22793d6c37fd21e1d19d7d1b3b95c84e3220da",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L03_vat_per_line",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-005",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-10"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Golden Crust Bakery LLC",
+          "name_ar_as_printed": "مخبز جولدن كرست ذ.م.م",
+          "trn": "100315080592343",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "GC4527",
+          "number_normalised": "GC4527",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1101.29",
+          "vat": "55.06",
+          "total": "1156.35",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Croissant butter",
+            "quantity": "87",
+            "unit": "pc",
+            "unit_price": "3.17",
+            "amount": "275.79",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Burger buns",
+            "quantity": "25",
+            "unit": "pack",
+            "unit_price": "12.44",
+            "amount": "311.00",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Baguette",
+            "quantity": "60",
+            "unit": "pc",
+            "unit_price": "4.98",
+            "amount": "298.80",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Sourdough loaf",
+            "quantity": "15",
+            "unit": "pc",
+            "unit_price": "14.38",
+            "amount": "215.70",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

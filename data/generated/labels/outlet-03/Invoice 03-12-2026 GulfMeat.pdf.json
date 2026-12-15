@@ -1,0 +1,84 @@
+{
+  "file_name": "outlet-03/Invoice 03-12-2026 GulfMeat.pdf",
+  "sha256": "9c2b621212a66d38184d55baeda5c14306d92b92d63bd45d50f3bccc4ae753b6",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-002",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-02"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Gulf Meat Trading LLC",
+          "name_ar_as_printed": "الخليج لتجارة اللحوم ذ.م.م",
+          "trn": "100071516163283",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE159026047693668995949"
+        },
+        "document": {
+          "number": "GMT/03180",
+          "number_normalised": "GMT03180",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "2050.39",
+          "vat": "102.52",
+          "total": "2152.91",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Lamb leg bone-in",
+            "quantity": "17",
+            "unit": "kg",
+            "unit_price": "43.46",
+            "amount": "738.82",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Lamb chops",
+            "quantity": "19",
+            "unit": "kg",
+            "unit_price": "69.03",
+            "amount": "1311.57",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

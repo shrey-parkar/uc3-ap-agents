@@ -1,0 +1,312 @@
+{
+  "file_name": "outlet-05/inv_freshfarms_soa-001-2612.pdf",
+  "sha256": "6bf2b7ec878a6259c0476737a551539daa5217cd855b8f267a95175a33b11d40",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1,
+        2
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "SOA-001-2612",
+          "number_normalised": "SOA0012612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "11401.83",
+          "vat": "0.00",
+          "total": "11401.83",
+          "opening_balance": "5807.82",
+          "closing_balance": "11401.83"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-02",
+            "type": "invoice",
+            "reference": "FF-2601",
+            "debit": "55.28",
+            "credit": "0.00",
+            "running_balance": "5863.10"
+          },
+          {
+            "date": "2026-11-04",
+            "type": "invoice",
+            "reference": "FF-2604",
+            "debit": "273.78",
+            "credit": "0.00",
+            "running_balance": "6136.88"
+          },
+          {
+            "date": "2026-11-10",
+            "type": "invoice",
+            "reference": "FF-2610",
+            "debit": "49.39",
+            "credit": "0.00",
+            "running_balance": "6186.27"
+          },
+          {
+            "date": "2026-11-12",
+            "type": "invoice",
+            "reference": "FF-2616",
+            "debit": "383.46",
+            "credit": "0.00",
+            "running_balance": "6569.73"
+          },
+          {
+            "date": "2026-11-12",
+            "type": "invoice",
+            "reference": "FF-2624",
+            "debit": "363.94",
+            "credit": "0.00",
+            "running_balance": "6933.67"
+          },
+          {
+            "date": "2026-11-14",
+            "type": "invoice",
+            "reference": "FF-2627",
+            "debit": "75.52",
+            "credit": "0.00",
+            "running_balance": "7009.19"
+          },
+          {
+            "date": "2026-11-17",
+            "type": "invoice",
+            "reference": "FF-2636",
+            "debit": "437.27",
+            "credit": "0.00",
+            "running_balance": "7446.46"
+          },
+          {
+            "date": "2026-11-22",
+            "type": "invoice",
+            "reference": "FF-2640",
+            "debit": "193.38",
+            "credit": "0.00",
+            "running_balance": "7639.84"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00052",
+            "debit": "0.00",
+            "credit": "5807.82",
+            "running_balance": "1832.02"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "invoice",
+            "reference": "FF-2644",
+            "debit": "525.21",
+            "credit": "0.00",
+            "running_balance": "2357.23"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "FF-2647",
+            "debit": "519.95",
+            "credit": "0.00",
+            "running_balance": "2877.18"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "FF-2651",
+            "debit": "407.57",
+            "credit": "0.00",
+            "running_balance": "3284.75"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "FF-2655",
+            "debit": "502.92",
+            "credit": "0.00",
+            "running_balance": "3787.67"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "FF-2660",
+            "debit": "572.04",
+            "credit": "0.00",
+            "running_balance": "4359.71"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "FF-2665",
+            "debit": "89.68",
+            "credit": "0.00",
+            "running_balance": "4449.39"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "FF-2674",
+            "debit": "661.65",
+            "credit": "0.00",
+            "running_balance": "5111.04"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "FF-2683",
+            "debit": "621.00",
+            "credit": "0.00",
+            "running_balance": "5732.04"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "FF-2684",
+            "debit": "321.87",
+            "credit": "0.00",
+            "running_balance": "6053.91"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "FF-2758",
+            "debit": "316.35",
+            "credit": "0.00",
+            "running_balance": "6370.26"
+          },
+          {
+            "date": "2026-12-05",
+            "type": "invoice",
+            "reference": "FF-2691",
+            "debit": "332.26",
+            "credit": "0.00",
+            "running_balance": "6702.52"
+          },
+          {
+            "date": "2026-12-05",
+            "type": "invoice",
+            "reference": "FF-2695",
+            "debit": "647.63",
+            "credit": "0.00",
+            "running_balance": "7350.15"
+          },
+          {
+            "date": "2026-12-06",
+            "type": "invoice",
+            "reference": "FF-2697",
+            "debit": "414.69",
+            "credit": "0.00",
+            "running_balance": "7764.84"
+          },
+          {
+            "date": "2026-12-06",
+            "type": "invoice",
+            "reference": "FF-2706",
+            "debit": "207.27",
+            "credit": "0.00",
+            "running_balance": "7972.11"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "invoice",
+            "reference": "FF-2710",
+            "debit": "733.67",
+            "credit": "0.00",
+            "running_balance": "8705.78"
+          },
+          {
+            "date": "2026-12-08",
+            "type": "invoice",
+            "reference": "FF-2711",
+            "debit": "253.45",
+            "credit": "0.00",
+            "running_balance": "8959.23"
+          },
+          {
+            "date": "2026-12-08",
+            "type": "invoice",
+            "reference": "FF-2716",
+            "debit": "454.91",
+            "credit": "0.00",
+            "running_balance": "9414.14"
+          },
+          {
+            "date": "2026-12-09",
+            "type": "invoice",
+            "reference": "FF-2718",
+            "debit": "623.55",
+            "credit": "0.00",
+            "running_balance": "10037.69"
+          },
+          {
+            "date": "2026-12-09",
+            "type": "invoice",
+            "reference": "FF-2719",
+            "debit": "480.39",
+            "credit": "0.00",
+            "running_balance": "10518.08"
+          },
+          {
+            "date": "2026-12-09",
+            "type": "invoice",
+            "reference": "FF-2722",
+            "debit": "179.17",
+            "credit": "0.00",
+            "running_balance": "10697.25"
+          },
+          {
+            "date": "2026-12-09",
+            "type": "invoice",
+            "reference": "FF-2730",
+            "debit": "433.65",
+            "credit": "0.00",
+            "running_balance": "11130.90"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "FF-2737",
+            "debit": "270.93",
+            "credit": "0.00",
+            "running_balance": "11401.83"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

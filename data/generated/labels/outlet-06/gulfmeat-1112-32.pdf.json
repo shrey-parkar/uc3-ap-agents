@@ -1,0 +1,84 @@
+{
+  "file_name": "outlet-06/gulfmeat-1112-32.pdf",
+  "sha256": "939fa2610c08914301effeff3e365d5dcfcf81038e47fa0beafac1133ea8febb",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-002",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-10"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Gulf Meat Trading LLC",
+          "name_ar_as_printed": "الخليج لتجارة اللحوم ذ.م.م",
+          "trn": "100071516163283",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE159026047693668995949"
+        },
+        "document": {
+          "number": "GMT/03208",
+          "number_normalised": "GMT03208",
+          "date": "2026-12-11",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1304.22",
+          "vat": "65.21",
+          "total": "1369.43",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Minced beef",
+            "quantity": "27",
+            "unit": "kg",
+            "unit_price": "34.62",
+            "amount": "934.74",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Lamb chops",
+            "quantity": "6",
+            "unit": "kg",
+            "unit_price": "61.58",
+            "amount": "369.48",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

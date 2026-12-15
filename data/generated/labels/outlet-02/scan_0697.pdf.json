@@ -1,0 +1,73 @@
+{
+  "file_name": "outlet-02/scan_0697.pdf",
+  "sha256": "cd2a372df65c4dd9a22dca7e03d1ddb60601846221a8cc4ce66772aa681777c6",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-025",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-18"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Al Fajr Bread Factory LLC",
+          "name_ar_as_printed": "مصنع الفجر للخبز ذ.م.م",
+          "trn": "100653088477893",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE479040984376962870320"
+        },
+        "document": {
+          "number": "AFB860",
+          "number_normalised": "AFB860",
+          "date": "2026-12-11",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "7 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "320.16",
+          "vat": "16.01",
+          "total": "336.17",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Samoon bread",
+            "quantity": "48",
+            "unit": "pack",
+            "unit_price": "6.67",
+            "amount": "320.16",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

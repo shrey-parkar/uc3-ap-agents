@@ -1,0 +1,100 @@
+{
+  "file_name": "outlet-03/Invoice 11-12-2026 SparkleClean.pdf",
+  "sha256": "8fb4a9b02f01dac09f862a11f32a341eef57e2a85ea3fbcea93557a861f53012",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L03_vat_per_line",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-008",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-10"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Sparkle Clean Supplies LLC",
+          "name_ar_as_printed": null,
+          "trn": "100111214370583",
+          "address": "Warehouse 14, Al Quoz Industrial 3, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "SC-2026-5054",
+          "number_normalised": "SC20265054",
+          "date": "2026-12-11",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "2032.19",
+          "vat": "101.61",
+          "total": "2133.80",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Floor cleaner 5L",
+            "quantity": "19",
+            "unit": "can",
+            "unit_price": "34.95",
+            "amount": "664.05",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Sanitiser 5L",
+            "quantity": "6",
+            "unit": "can",
+            "unit_price": "47.79",
+            "amount": "286.74",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Paper towel rolls",
+            "quantity": "10",
+            "unit": "case",
+            "unit_price": "63.09",
+            "amount": "630.90",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Dish detergent 20L",
+            "quantity": "5",
+            "unit": "can",
+            "unit_price": "90.10",
+            "amount": "450.50",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

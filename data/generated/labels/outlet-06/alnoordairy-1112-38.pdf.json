@@ -1,0 +1,111 @@
+{
+  "file_name": "outlet-06/alnoordairy-1112-38.pdf",
+  "sha256": "a9ac5fa8a21691fee94d167ab6890a990807afb0a715e217458dddf2851b726b",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-004",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-31"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Al Noor Dairy Products LLC",
+          "name_ar_as_printed": "النور لمنتجات الألبان ذ.م.م",
+          "trn": "100180961863813",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": "AE149012231996704616156"
+        },
+        "document": {
+          "number": "AND-2026-7519",
+          "number_normalised": "AND20267519",
+          "date": "2026-12-11",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days, end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "2206.76",
+          "vat": "110.34",
+          "total": "2317.10",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Mozzarella block",
+            "quantity": "17",
+            "unit": "kg",
+            "unit_price": "33.74",
+            "amount": "573.58",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Greek yoghurt 1kg",
+            "quantity": "11",
+            "unit": "tub",
+            "unit_price": "14.16",
+            "amount": "155.76",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Labneh 1kg",
+            "quantity": "27",
+            "unit": "tub",
+            "unit_price": "14.46",
+            "amount": "390.42",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Full cream milk 2L",
+            "quantity": "73",
+            "unit": "btl",
+            "unit_price": "11.44",
+            "amount": "835.12",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 5,
+            "description": "Butter unsalted 500g",
+            "quantity": "12",
+            "unit": "pc",
+            "unit_price": "20.99",
+            "amount": "251.88",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

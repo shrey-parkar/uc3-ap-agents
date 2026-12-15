@@ -1,0 +1,73 @@
+{
+  "file_name": "outlet-03/Invoice 01-12-2026 GreenCycle.pdf",
+  "sha256": "7702d0f2010b7c1eca3217b47dec922ec7ff8d6781c526e44fcaa8dcdfe85f57",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-019",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-31"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Green Cycle Waste Management LLC",
+          "name_ar_as_printed": null,
+          "trn": "100711997416473",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE129035032397643473199"
+        },
+        "document": {
+          "number": "GCW2807/26",
+          "number_normalised": "GCW280726",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1021.36",
+          "vat": "51.07",
+          "total": "1072.43",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Waste collection monthly",
+            "quantity": "1",
+            "unit": "month",
+            "unit_price": "1021.36",
+            "amount": "1021.36",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

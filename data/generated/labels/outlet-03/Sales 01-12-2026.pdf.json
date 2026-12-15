@@ -1,0 +1,28 @@
+{
+  "file_name": "outlet-03/Sales 01-12-2026.pdf",
+  "sha256": "36b15d3bbf25ba6d09a51132e3b7a09c158e83623bd075a1c2321fbcf059e342",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L09_sales_report",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "sales_document",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

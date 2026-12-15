@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-02/scan_0236.pdf",
+  "sha256": "70a0a5637fa53c1c04cb867290abe63c14f7e800dcd7f58c503444cf9fedd662",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L07_refund_slip",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_credit",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_credit",
+        "supplier": {
+          "name_as_printed": "Day to Day Store",
+          "name_ar_as_printed": "متجر داي تو داي",
+          "trn": "100828531413933",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "RF-1958",
+          "number_normalised": "RF1958",
+          "date": "2026-12-09",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-35.66",
+          "vat": "-1.78",
+          "total": "-37.44",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Refund: Batteries",
+            "quantity": "-1",
+            "unit": null,
+            "unit_price": "35.66",
+            "amount": "-35.66",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

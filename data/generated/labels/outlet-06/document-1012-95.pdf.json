@@ -1,0 +1,86 @@
+{
+  "file_name": "outlet-06/document-1012-95.pdf",
+  "sha256": "9a097fd86a238fabaaaf94d2ed3ac1cd83841d5e51bb24c92511a5952a36c1dd",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "City Stationery",
+          "name_ar_as_printed": "قرطاسية المدينة",
+          "trn": "100800242984453",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "70-13787",
+          "number_normalised": "7013787",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "78.01",
+          "vat": "3.90",
+          "total": "81.91",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Gas lighter and matches",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "7.45",
+            "amount": "7.45",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Light bulbs",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "52.39",
+            "amount": "52.39",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "18.17",
+            "amount": "18.17",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

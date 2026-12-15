@@ -1,0 +1,28 @@
+{
+  "file_name": "outlet-05/inv_doc_z-1209-jbr.pdf",
+  "sha256": "d5c8787ef47c0131be2d1dab74463e3dd2a11a1f94aed30b2aaf51957b252504",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L09_sales_report",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "sales_document",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

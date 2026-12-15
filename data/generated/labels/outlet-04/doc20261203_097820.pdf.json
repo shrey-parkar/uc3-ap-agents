@@ -1,0 +1,73 @@
+{
+  "file_name": "outlet-04/doc20261203_097820.pdf",
+  "sha256": "f109c81825032c86f2fb58217a6aeca15c3fbc94e4fa003f479d251b373457b8",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L03_vat_per_line",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-022",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Oasis Fruits & Juices LLC",
+          "name_ar_as_printed": "الواحة للفواكه والعصائر ذ.م.م",
+          "trn": "100392662719793",
+          "address": "Warehouse 41, Mussafah M-12, Abu Dhabi, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "OFJ-01181",
+          "number_normalised": "OFJ01181",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "200.26",
+          "vat": "10.01",
+          "total": "210.27",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Fresh orange juice 1L",
+            "quantity": "19",
+            "unit": "btl",
+            "unit_price": "10.54",
+            "amount": "200.26",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

@@ -1,0 +1,77 @@
+{
+  "file_name": "outlet-06/document-1012-52.pdf",
+  "sha256": "14d5770efb3e14a603952e4583b877e44c21734753f284c0c9aca4b86c4fb7bc",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Lulu Express (fictional branch)",
+          "name_ar_as_printed": "لولو إكسبريس",
+          "trn": "100796813576223",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "23-43003",
+          "number_normalised": "2343003",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "31.95",
+          "vat": "1.60",
+          "total": "33.55",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Gas lighter and matches",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "10.62",
+            "amount": "10.62",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "21.33",
+            "amount": "21.33",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

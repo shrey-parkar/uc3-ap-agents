@@ -1,0 +1,102 @@
+{
+  "file_name": "outlet-01/AlNoorDairy_AND-2026-7493.pdf",
+  "sha256": "0c12b9dbec9f960226b9f713bde3158c57ea798b12775c3ae395c755b5044f90",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-004",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-31"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Al Noor Dairy Products LLC",
+          "name_ar_as_printed": "النور لمنتجات الألبان ذ.م.م",
+          "trn": "100180961863813",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": "AE149012231996704616156"
+        },
+        "document": {
+          "number": "AND-2026-7493",
+          "number_normalised": "AND20267493",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days, end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "2019.85",
+          "vat": "100.99",
+          "total": "2120.84",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Full cream milk 2L",
+            "quantity": "25",
+            "unit": "btl",
+            "unit_price": "9.51",
+            "amount": "237.75",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Mozzarella block",
+            "quantity": "16",
+            "unit": "kg",
+            "unit_price": "43.03",
+            "amount": "688.48",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Labneh 1kg",
+            "quantity": "18",
+            "unit": "tub",
+            "unit_price": "15.74",
+            "amount": "283.32",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Butter unsalted 500g",
+            "quantity": "37",
+            "unit": "pc",
+            "unit_price": "21.90",
+            "amount": "810.30",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

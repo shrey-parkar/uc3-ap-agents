@@ -1,0 +1,73 @@
+{
+  "file_name": "outlet-03/Invoice 06-12-2026 BlueOcean.pdf",
+  "sha256": "1ba7266a59ee02443b82fb7716fd56648bd57b414ca6365014b40904116e0776",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-003",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-21"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Blue Ocean Seafood LLC",
+          "name_ar_as_printed": null,
+          "trn": "100757511187273",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE829033114122351911769"
+        },
+        "document": {
+          "number": "BO2557/26",
+          "number_normalised": "BO255726",
+          "date": "2026-12-06",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "15 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1118.13",
+          "vat": "55.91",
+          "total": "1174.04",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Hammour fillet",
+            "quantity": "13",
+            "unit": "kg",
+            "unit_price": "86.01",
+            "amount": "1118.13",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

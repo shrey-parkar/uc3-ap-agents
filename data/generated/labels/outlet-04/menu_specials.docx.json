@@ -1,0 +1,15 @@
+{
+  "file_name": "outlet-04/menu_specials.docx",
+  "sha256": "a3180c2496ebfb511f559c22f9aa51efb61759682dc5e1ed8777d79a3b78d24b",
+  "outlet_id": "outlet-04",
+  "split": "test",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "rejected",
+    "reason_code": "unsupported_type"
+  },
+  "segments": [],
+  "seeded_problems": [],
+  "notes": null
+}

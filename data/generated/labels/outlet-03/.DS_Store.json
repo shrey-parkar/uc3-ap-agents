@@ -1,0 +1,17 @@
+{
+  "file_name": "outlet-03/.DS_Store",
+  "sha256": "70b3d9f6e2674988f0fb91143fde28ad927319ef3b0c3a07c427bb54308ceae6",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "ignored",
+    "reason_code": "junk"
+  },
+  "segments": [],
+  "seeded_problems": [
+    "junk_file"
+  ],
+  "notes": null
+}

@@ -1,0 +1,71 @@
+{
+  "file_name": "outlet-01/doc_360.pdf",
+  "sha256": "e5aa889a2d5c820edf21582b318185fe0a627cdb107a383a5b9bb5601561a642",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Marina Taxi Services",
+          "name_ar_as_printed": "خدمات تاكسي مارينا",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": null,
+          "number_normalised": null,
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "31.22",
+          "vat": "0.00",
+          "total": "31.22",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Batteries",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "31.22",
+            "amount": "31.22",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

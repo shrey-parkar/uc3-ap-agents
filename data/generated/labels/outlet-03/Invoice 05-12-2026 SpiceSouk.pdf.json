@@ -1,0 +1,102 @@
+{
+  "file_name": "outlet-03/Invoice 05-12-2026 SpiceSouk.pdf",
+  "sha256": "60d99227e85399aedaa14e15d0397c99b000639795a73fd0300f983e70fb2a6e",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-016",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-02-14"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Spice Souk Trading LLC",
+          "name_ar_as_printed": "سوق البهارات للتجارة ذ.م.م",
+          "trn": "100148415651003",
+          "address": "Warehouse 14, Al Quoz Industrial 3, Dubai, UAE",
+          "bank_iban_on_document": "AE359015350492815015448"
+        },
+        "document": {
+          "number": "SST-2026-0388",
+          "number_normalised": "SST20260388",
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "45 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "320.25",
+          "vat": "16.01",
+          "total": "336.26",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Saffron 10g",
+            "quantity": "2",
+            "unit": "pack",
+            "unit_price": "50.50",
+            "amount": "101.00",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Sumac 1kg",
+            "quantity": "1",
+            "unit": "kg",
+            "unit_price": "39.35",
+            "amount": "39.35",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Cumin ground 1kg",
+            "quantity": "2",
+            "unit": "kg",
+            "unit_price": "38.66",
+            "amount": "77.32",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Black pepper 1kg",
+            "quantity": "2",
+            "unit": "kg",
+            "unit_price": "51.29",
+            "amount": "102.58",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

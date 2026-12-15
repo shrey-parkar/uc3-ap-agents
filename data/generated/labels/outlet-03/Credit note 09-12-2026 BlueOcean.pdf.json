@@ -1,0 +1,71 @@
+{
+  "file_name": "outlet-03/Credit note 09-12-2026 BlueOcean.pdf",
+  "sha256": "a1bb4e4f884666da704ee34f094fdb9db9bd7264f91f5e2ad7eae6f430b3351f",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L05_credit_note",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "credit_note",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-003",
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "credit_note",
+        "supplier": {
+          "name_as_printed": "Blue Ocean Seafood LLC",
+          "name_ar_as_printed": null,
+          "trn": "100757511187273",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "CN-717",
+          "number_normalised": "CN717",
+          "date": "2026-12-09",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": "BO2557/26",
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-172.02",
+          "vat": "-8.60",
+          "total": "-180.62",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Hammour fillet",
+            "quantity": "-2",
+            "unit": "kg",
+            "unit_price": "86.01",
+            "amount": "-172.02",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

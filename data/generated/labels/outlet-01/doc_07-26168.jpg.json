@@ -1,0 +1,89 @@
+{
+  "file_name": "outlet-01/doc_07-26168.jpg",
+  "sha256": "0f6f751eae51f91bbb68d2bf3bd775159b8ac90b83af86d80e5738b8cd83e6b9",
+  "outlet_id": "outlet-01",
+  "split": "test",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Quick Fix Plumbing",
+          "name_ar_as_printed": "كويك فيكس للسباكة",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "07-26168",
+          "number_normalised": "0726168",
+          "date": "2026-12-08",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "55.45",
+          "vat": "0.00",
+          "total": "55.45",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Bread rolls urgent",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "15.46",
+            "amount": "15.46",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Lemons and mint",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "20.10",
+            "amount": "20.10",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 3,
+            "description": "Tape and markers",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "19.89",
+            "amount": "19.89",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

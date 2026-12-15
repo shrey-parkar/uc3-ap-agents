@@ -1,0 +1,82 @@
+{
+  "file_name": "outlet-02/scan_0602.pdf",
+  "sha256": "8ed3b3924176c8524856792832001cad86a940aabe6d7167ca9e09ed38a57d7b",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-014",
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Bean Route Coffee Roasters LLC",
+          "name_ar_as_printed": null,
+          "trn": "100389164639643",
+          "address": "Warehouse 41, Mussafah M-12, Abu Dhabi, UAE",
+          "bank_iban_on_document": "AE639027067338493606636"
+        },
+        "document": {
+          "number": "BRC-07237",
+          "number_normalised": "BRC07237",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1789.60",
+          "vat": "89.48",
+          "total": "1879.08",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Espresso blend beans 1kg",
+            "quantity": "18",
+            "unit": "kg",
+            "unit_price": "76.70",
+            "amount": "1380.60",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Decaf beans 1kg",
+            "quantity": "4",
+            "unit": "kg",
+            "unit_price": "102.25",
+            "amount": "409.00",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_terms"
+  ],
+  "notes": null
+}

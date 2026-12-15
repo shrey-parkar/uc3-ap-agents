@@ -1,0 +1,119 @@
+{
+  "file_name": "outlet-05/inv_desertspring_soa-006-2612.pdf",
+  "sha256": "4154a23e9e398c54a7d60489d0fc6ee51e9b2dae19205b429dd3e6510d43b660",
+  "outlet_id": "outlet-05",
+  "split": "test",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-006",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Desert Spring Water LLC",
+          "name_ar_as_printed": "ينابيع الصحراء للمياه ذ.م.م",
+          "trn": "100493117961123",
+          "address": "Warehouse 41, Mussafah M-12, Abu Dhabi, UAE",
+          "bank_iban_on_document": "AE119025485231561280783"
+        },
+        "document": {
+          "number": "SOA-006-2612",
+          "number_normalised": "SOA0062612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "5571.49",
+          "vat": "0.00",
+          "total": "5571.49",
+          "opening_balance": "2875.05",
+          "closing_balance": "5571.49"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-10",
+            "type": "payment",
+            "reference": "PMT-00032",
+            "debit": "0.00",
+            "credit": "587.60",
+            "running_balance": "2287.45"
+          },
+          {
+            "date": "2026-11-22",
+            "type": "invoice",
+            "reference": "DSW-07427",
+            "debit": "1442.09",
+            "credit": "0.00",
+            "running_balance": "3729.54"
+          },
+          {
+            "date": "2026-11-23",
+            "type": "invoice",
+            "reference": "DSW-07434",
+            "debit": "1521.71",
+            "credit": "0.00",
+            "running_balance": "5251.25"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00056",
+            "debit": "0.00",
+            "credit": "1642.76",
+            "running_balance": "3608.49"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "payment",
+            "reference": "PMT-00066",
+            "debit": "0.00",
+            "credit": "644.69",
+            "running_balance": "2963.80"
+          },
+          {
+            "date": "2026-12-08",
+            "type": "invoice",
+            "reference": "DSW-07440",
+            "debit": "1080.20",
+            "credit": "0.00",
+            "running_balance": "4044.00"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "DSW-07442",
+            "debit": "1527.49",
+            "credit": "0.00",
+            "running_balance": "5571.49"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

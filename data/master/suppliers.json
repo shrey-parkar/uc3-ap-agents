@@ -1,0 +1,627 @@
+[
+  {
+    "creditor_id": "CR-001",
+    "name_en": "Fresh Farms Vegetables LLC",
+    "name_ar": "مزارع فريش للخضروات ذ.م.م",
+    "aliases": [
+      "Fresh Farms",
+      "Fresh Farm Veg",
+      "FreshFarms LLC",
+      "مزارع فريش"
+    ],
+    "category": "produce",
+    "trn": "100089615131033",
+    "terms_text": "30 days from end of month",
+    "terms_ref": "EOM_PLUS_30",
+    "invoice_prefix": "FF-",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Gulf Union Bank (fictional)",
+      "bic": "GUBKAEAD",
+      "iban": "AE729016381800645489201",
+      "account_name": "Fresh Farms Vegetables LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-002",
+    "name_en": "Gulf Meat Trading LLC",
+    "name_ar": "الخليج لتجارة اللحوم ذ.م.م",
+    "aliases": [
+      "Gulf Meat",
+      "Gulf Meats Trading",
+      "الخليج للحوم"
+    ],
+    "category": "meat",
+    "trn": "100071516163283",
+    "terms_text": "Net 30",
+    "terms_ref": "NET_30",
+    "invoice_prefix": "GMT/",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Emirates Pearl Bank (fictional)",
+      "bic": "EPBKAEAD",
+      "iban": "AE159026047693668995949",
+      "account_name": "Gulf Meat Trading LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-003",
+    "name_en": "Blue Ocean Seafood LLC",
+    "name_ar": "المحيط الأزرق للمأكولات البحرية ذ.م.م",
+    "aliases": [
+      "Blue Ocean",
+      "Blue Ocean Sea Food",
+      "B.O. Seafood"
+    ],
+    "category": "seafood",
+    "trn": "100757511187273",
+    "terms_text": "15 days",
+    "terms_ref": "NET_15",
+    "invoice_prefix": "BO",
+    "bilingual": false,
+    "bank": {
+      "bank_name": "Desert Commercial Bank (fictional)",
+      "bic": "DCBKAEAD",
+      "iban": "AE829033114122351911769",
+      "account_name": "Blue Ocean Seafood LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-004",
+    "name_en": "Al Noor Dairy Products LLC",
+    "name_ar": "النور لمنتجات الألبان ذ.م.م",
+    "aliases": [
+      "Al Noor Dairy",
+      "Alnoor Dairy",
+      "Al-Noor Dairy Products",
+      "النور للألبان"
+    ],
+    "category": "dairy",
+    "trn": "100180961863813",
+    "terms_text": "30 days, end of month",
+    "terms_ref": "NET_30_THEN_EOM",
+    "invoice_prefix": "AND-",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Gulf Union Bank (fictional)",
+      "bic": "GUBKAEAD",
+      "iban": "AE149012231996704616156",
+      "account_name": "Al Noor Dairy Products LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-005",
+    "name_en": "Golden Crust Bakery LLC",
+    "name_ar": "مخبز جولدن كرست ذ.م.م",
+    "aliases": [
+      "Golden Crust",
+      "Golden Crust Bakeries",
+      "جولدن كرست"
+    ],
+    "category": "bakery",
+    "trn": "100315080592343",
+    "terms_text": "7 days",
+    "terms_ref": "NET_7",
+    "invoice_prefix": "GC",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Falcon National Bank (fictional)",
+      "bic": "FNBKAEAD",
+      "iban": "AE329047530058886915345",
+      "account_name": "Golden Crust Bakery LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-006",
+    "name_en": "Desert Spring Water LLC",
+    "name_ar": "ينابيع الصحراء للمياه ذ.م.م",
+    "aliases": [
+      "Desert Spring",
+      "Desert Springs Water",
+      "ينابيع الصحراء"
+    ],
+    "category": "beverages",
+    "trn": "100493117961123",
+    "terms_text": "Net 45",
+    "terms_ref": "NET_45",
+    "invoice_prefix": "DSW-",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Emirates Pearl Bank (fictional)",
+      "bic": "EPBKAEAD",
+      "iban": "AE119025485231561280783",
+      "account_name": "Desert Spring Water LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-007",
+    "name_en": "Emirates Dry Foods Trading LLC",
+    "name_ar": "الإمارات لتجارة المواد الغذائية الجافة ذ.م.م",
+    "aliases": [
+      "Emirates Dry Foods",
+      "EDF Trading",
+      "Emirates Dryfoods",
+      "الإمارات للمواد الغذائية"
+    ],
+    "category": "dry_goods",
+    "trn": "100171465378003",
+    "terms_text": "60 days",
+    "terms_ref": "NET_60",
+    "invoice_prefix": "EDF",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Desert Commercial Bank (fictional)",
+      "bic": "DCBKAEAD",
+      "iban": "AE489032736071542139248",
+      "account_name": "Emirates Dry Foods Trading LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-008",
+    "name_en": "Sparkle Clean Supplies LLC",
+    "name_ar": "سباركل كلين للتجهيزات ذ.م.م",
+    "aliases": [
+      "Sparkle Clean",
+      "Sparkle Cleaning Supplies"
+    ],
+    "category": "cleaning",
+    "trn": "100111214370583",
+    "terms_text": "30 days from invoice date",
+    "terms_ref": "NET_30",
+    "invoice_prefix": "SC-",
+    "bilingual": false,
+    "bank": {
+      "bank_name": "Gulf Union Bank (fictional)",
+      "bic": "GUBKAEAD",
+      "iban": "AE589010911342297816342",
+      "account_name": "Sparkle Clean Supplies LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-009",
+    "name_en": "Al Bayan Gas Distribution LLC",
+    "name_ar": "البيان لتوزيع الغاز ذ.م.م",
+    "aliases": [
+      "Al Bayan Gas",
+      "Albayan Gas",
+      "البيان للغاز"
+    ],
+    "category": "gas",
+    "trn": "100120898716313",
+    "terms_text": "Cash on delivery",
+    "terms_ref": "COD",
+    "invoice_prefix": "ABG",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Falcon National Bank (fictional)",
+      "bic": "FNBKAEAD",
+      "iban": "AE749043816269250290249",
+      "account_name": "Al Bayan Gas Distribution LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-010",
+    "name_en": "Pearl Linen & Laundry Services LLC",
+    "name_ar": "اللؤلؤة لخدمات الغسيل والمفروشات ذ.م.م",
+    "aliases": [
+      "Pearl Linen",
+      "Pearl Laundry",
+      "Pearl Linen and Laundry",
+      "اللؤلؤة للغسيل"
+    ],
+    "category": "laundry",
+    "trn": "100560412284263",
+    "terms_text": "End of following month",
+    "terms_ref": "END_OF_NEXT_MONTH",
+    "invoice_prefix": "PL-",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Emirates Pearl Bank (fictional)",
+      "bic": "EPBKAEAD",
+      "iban": "AE549025867802481149662",
+      "account_name": "Pearl Linen & Laundry Services LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-011",
+    "name_en": "PackRight Packaging LLC",
+    "name_ar": "باك رايت للتغليف ذ.م.م",
+    "aliases": [
+      "PackRight",
+      "Pack Right Packaging",
+      "Packright"
+    ],
+    "category": "packaging",
+    "trn": "100961114142783",
+    "terms_text": "Net 30",
+    "terms_ref": "NET_30",
+    "invoice_prefix": "PR",
+    "bilingual": false,
+    "bank": {
+      "bank_name": "Desert Commercial Bank (fictional)",
+      "bic": "DCBKAEAD",
+      "iban": "AE929034876706833408536",
+      "account_name": "PackRight Packaging LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-012",
+    "name_en": "CoolTech Kitchen Maintenance LLC",
+    "name_ar": "كول تك لصيانة المطابخ ذ.م.م",
+    "aliases": [
+      "CoolTech",
+      "Cool Tech Kitchen",
+      "Cooltech Maintenance"
+    ],
+    "category": "maintenance",
+    "trn": "100028629109733",
+    "terms_text": "50% advance, balance 30 days after completion",
+    "terms_ref": "ADVANCE_50_BALANCE_30",
+    "invoice_prefix": "CT-",
+    "bilingual": false,
+    "bank": {
+      "bank_name": "Gulf Union Bank (fictional)",
+      "bic": "GUBKAEAD",
+      "iban": "AE449012035733700290213",
+      "account_name": "CoolTech Kitchen Maintenance LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-013",
+    "name_en": "SafeGuard Pest Control LLC",
+    "name_ar": "سيف جارد لمكافحة الحشرات ذ.م.م",
+    "aliases": [
+      "SafeGuard",
+      "Safe Guard Pest Control"
+    ],
+    "category": "pest_control",
+    "trn": "100507374668683",
+    "terms_text": "Immediate",
+    "terms_ref": "IMMEDIATE",
+    "invoice_prefix": "SG",
+    "bilingual": false,
+    "bank": {
+      "bank_name": "Falcon National Bank (fictional)",
+      "bic": "FNBKAEAD",
+      "iban": "AE349049682263893085078",
+      "account_name": "SafeGuard Pest Control LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-014",
+    "name_en": "Bean Route Coffee Roasters LLC",
+    "name_ar": "بين روت لتحميص القهوة ذ.م.م",
+    "aliases": [
+      "Bean Route",
+      "BeanRoute Coffee",
+      "Bean Route Roasters"
+    ],
+    "category": "coffee",
+    "trn": "100389164639643",
+    "terms_text": "30 days end of month",
+    "terms_ref": "AMBIGUOUS_30_EOM",
+    "invoice_prefix": "BRC-",
+    "bilingual": false,
+    "bank": {
+      "bank_name": "Emirates Pearl Bank (fictional)",
+      "bic": "EPBKAEAD",
+      "iban": "AE639027067338493606636",
+      "account_name": "Bean Route Coffee Roasters LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-015",
+    "name_en": "Crystal Ice Factory LLC",
+    "name_ar": "مصنع كريستال للثلج ذ.م.م",
+    "aliases": [
+      "Crystal Ice",
+      "Crystal Ice Co.",
+      "كريستال للثلج"
+    ],
+    "category": "ice",
+    "trn": "100090730219903",
+    "terms_text": "7 days",
+    "terms_ref": "NET_7",
+    "invoice_prefix": "CI",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Desert Commercial Bank (fictional)",
+      "bic": "DCBKAEAD",
+      "iban": "AE799038064459356177527",
+      "account_name": "Crystal Ice Factory LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-016",
+    "name_en": "Spice Souk Trading LLC",
+    "name_ar": "سوق البهارات للتجارة ذ.م.م",
+    "aliases": [
+      "Spice Souk",
+      "Spice Souq Trading",
+      "سوق البهارات"
+    ],
+    "category": "spices",
+    "trn": "100148415651003",
+    "terms_text": "45 days from end of month",
+    "terms_ref": "EOM_PLUS_45",
+    "invoice_prefix": "SST-",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Gulf Union Bank (fictional)",
+      "bic": "GUBKAEAD",
+      "iban": "AE359015350492815015448",
+      "account_name": "Spice Souk Trading LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-017",
+    "name_en": "Polar Frozen Foods LLC",
+    "name_ar": "بولار للأغذية المجمدة ذ.م.م",
+    "aliases": [
+      "Polar Frozen",
+      "Polar Foods",
+      "Polar Frozen Food"
+    ],
+    "category": "frozen",
+    "trn": "100955157644483",
+    "terms_text": "Net 30",
+    "terms_ref": "NET_30",
+    "invoice_prefix": "PFF",
+    "bilingual": false,
+    "bank": {
+      "bank_name": "Falcon National Bank (fictional)",
+      "bic": "FNBKAEAD",
+      "iban": "AE159045449626914554403",
+      "account_name": "Polar Frozen Foods LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-018",
+    "name_en": "Uniform House Tailoring LLC",
+    "name_ar": "بيت الزي الموحد للخياطة ذ.م.م",
+    "aliases": [
+      "Uniform House",
+      "Uniform House Tailors"
+    ],
+    "category": "uniforms",
+    "trn": "100855541844073",
+    "terms_text": "50% advance, balance on delivery",
+    "terms_ref": "ADVANCE_50_BALANCE_ON_DELIVERY",
+    "invoice_prefix": "UH-",
+    "bilingual": false,
+    "bank": {
+      "bank_name": "Emirates Pearl Bank (fictional)",
+      "bic": "EPBKAEAD",
+      "iban": "AE489020719631007046609",
+      "account_name": "Uniform House Tailoring LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-019",
+    "name_en": "Green Cycle Waste Management LLC",
+    "name_ar": "جرين سايكل لإدارة النفايات ذ.م.م",
+    "aliases": [
+      "Green Cycle",
+      "GreenCycle Waste"
+    ],
+    "category": "waste",
+    "trn": "100711997416473",
+    "terms_text": "Net 30",
+    "terms_ref": "NET_30",
+    "invoice_prefix": "GCW",
+    "bilingual": false,
+    "bank": {
+      "bank_name": "Desert Commercial Bank (fictional)",
+      "bic": "DCBKAEAD",
+      "iban": "AE129035032397643473199",
+      "account_name": "Green Cycle Waste Management LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-020",
+    "name_en": "Alfa Trading & Supplies LLC",
+    "name_ar": "ألفا للتجارة والتوريدات ذ.م.م",
+    "aliases": [
+      "Alfa Trading",
+      "Alpha Trading & Supplies",
+      "Alfa Supplies",
+      "ألفا للتجارة"
+    ],
+    "category": "general",
+    "trn": "100867077530443",
+    "terms_text": "Net 30",
+    "terms_ref": "NET_30",
+    "invoice_prefix": "ATS-",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Gulf Union Bank (fictional)",
+      "bic": "GUBKAEAD",
+      "iban": "AE799014956946991059564",
+      "account_name": "Alfa Trading & Supplies LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-021",
+    "name_en": "Sunrise Poultry Farms LLC",
+    "name_ar": "مزارع الشروق للدواجن ذ.م.م",
+    "aliases": [
+      "Sunrise Poultry",
+      "Sunrise Farms",
+      "مزارع الشروق"
+    ],
+    "category": "poultry",
+    "trn": "100776428524383",
+    "terms_text": "15 days",
+    "terms_ref": "NET_15",
+    "invoice_prefix": "SPF",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Falcon National Bank (fictional)",
+      "bic": "FNBKAEAD",
+      "iban": "AE309048833588724320448",
+      "account_name": "Sunrise Poultry Farms LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-022",
+    "name_en": "Oasis Fruits & Juices LLC",
+    "name_ar": "الواحة للفواكه والعصائر ذ.م.م",
+    "aliases": [
+      "Oasis Fruits",
+      "Oasis Juices",
+      "الواحة للفواكه"
+    ],
+    "category": "fruit",
+    "trn": "100392662719793",
+    "terms_text": "30 days from end of month",
+    "terms_ref": "EOM_PLUS_30",
+    "invoice_prefix": "OFJ-",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Emirates Pearl Bank (fictional)",
+      "bic": "EPBKAEAD",
+      "iban": "AE139021118117315089411",
+      "account_name": "Oasis Fruits & Juices LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-023",
+    "name_en": "Atlas Paper & Disposables LLC",
+    "name_ar": "أطلس للورق والمستلزمات ذ.م.م",
+    "aliases": [
+      "Atlas Paper",
+      "Atlas Disposables"
+    ],
+    "category": "disposables",
+    "trn": "100261023272353",
+    "terms_text": "Net 60",
+    "terms_ref": "NET_60",
+    "invoice_prefix": "APD",
+    "bilingual": false,
+    "bank": {
+      "bank_name": "Desert Commercial Bank (fictional)",
+      "bic": "DCBKAEAD",
+      "iban": "AE619030784011292754363",
+      "account_name": "Atlas Paper & Disposables LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-024",
+    "name_en": "Royal Olive Oils Trading LLC",
+    "name_ar": "رويال لتجارة زيوت الزيتون ذ.م.م",
+    "aliases": [
+      "Royal Olive",
+      "Royal Olive Oil",
+      "رويال للزيوت"
+    ],
+    "category": "oils",
+    "trn": "100801101689843",
+    "terms_text": "30 days, end of month",
+    "terms_ref": "NET_30_THEN_EOM",
+    "invoice_prefix": "ROO-",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Gulf Union Bank (fictional)",
+      "bic": "GUBKAEAD",
+      "iban": "AE289016256723166042023",
+      "account_name": "Royal Olive Oils Trading LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  },
+  {
+    "creditor_id": "CR-025",
+    "name_en": "Al Fajr Bread Factory LLC",
+    "name_ar": "مصنع الفجر للخبز ذ.م.م",
+    "aliases": [
+      "Al Fajr Bread",
+      "Alfajr Bakery",
+      "مخبز الفجر"
+    ],
+    "category": "bread",
+    "trn": "100653088477893",
+    "terms_text": "7 days",
+    "terms_ref": "NET_7",
+    "invoice_prefix": "AFB",
+    "bilingual": true,
+    "bank": {
+      "bank_name": "Falcon National Bank (fictional)",
+      "bic": "FNBKAEAD",
+      "iban": "AE479040984376962870320",
+      "account_name": "Al Fajr Bread Factory LLC",
+      "verified_on": "2026-01-15"
+    },
+    "currency": "AED",
+    "active": true
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "file_name": "outlet-05/inv_cooltech_ct-2026-7401.pdf",
+  "sha256": "3181a1e33bd372fb8766a1a8f22122b0e86132b798ee92e88dd7cc0ea8468f37",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L10_plain_letter",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-012",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "0.50",
+          "due": "2026-12-01"
+        },
+        {
+          "share": "0.50",
+          "due": "2027-01-08"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "CoolTech Kitchen Maintenance LLC",
+          "name_ar_as_printed": null,
+          "trn": "100028629109733",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": "AE449012035733700290213"
+        },
+        "document": {
+          "number": "CT-2026-7401",
+          "number_normalised": "CT20267401",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "50% advance, balance 30 days after completion",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "2116.32",
+          "vat": "105.82",
+          "total": "2222.14",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Cold room servicing",
+            "quantity": "1",
+            "unit": "job",
+            "unit_price": "2116.32",
+            "amount": "2116.32",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

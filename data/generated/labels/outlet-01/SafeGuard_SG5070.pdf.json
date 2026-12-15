@@ -1,0 +1,84 @@
+{
+  "file_name": "outlet-01/SafeGuard_SG5070.pdf",
+  "sha256": "74b9c9e83a03881bf5ad901c3155397951440c65c36f608d556e3aa09a99c543",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L03_vat_per_line",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-013",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-12"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "SafeGuard",
+          "name_ar_as_printed": null,
+          "trn": "100507374668683",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "SG5070",
+          "number_normalised": "SG5070",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "791.34",
+          "vat": "39.57",
+          "total": "830.91",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Rodent bait stations",
+            "quantity": "9",
+            "unit": "pc",
+            "unit_price": "27.61",
+            "amount": "248.49",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Monthly pest control service",
+            "quantity": "1",
+            "unit": "visit",
+            "unit_price": "542.85",
+            "amount": "542.85",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "supplier_name_variant"
+  ],
+  "notes": null
+}

@@ -1,0 +1,82 @@
+{
+  "file_name": "outlet-04/doc20261204_123959.pdf",
+  "sha256": "35b463fad7dda012181085fdcd88acd8d8ca35ec35d792105de6bebf39e850aa",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L03_vat_per_line",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-005",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-11"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Golden Crust Bakery LLC",
+          "name_ar_as_printed": "مخبز جولدن كرست ذ.م.م",
+          "trn": "100315080592343",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "GC4531",
+          "number_normalised": "GC4531",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "332.73",
+          "vat": "16.64",
+          "total": "349.37",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Croissant butter",
+            "quantity": "66",
+            "unit": "pc",
+            "unit_price": "2.82",
+            "amount": "186.12",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Baguette",
+            "quantity": "27",
+            "unit": "pc",
+            "unit_price": "5.43",
+            "amount": "146.61",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

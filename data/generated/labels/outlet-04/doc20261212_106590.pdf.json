@@ -1,0 +1,102 @@
+{
+  "file_name": "outlet-04/doc20261212_106590.pdf",
+  "sha256": "558af81467bea29ab4aaf76b4dea7661e88e9e923e008392e8fc0401e92df7de",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-007",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-02-10"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Emirates Dry Foods Trading LLC",
+          "name_ar_as_printed": "الإمارات لتجارة المواد الغذائية الجافة ذ.م.م",
+          "trn": "100171465378003",
+          "address": "Building 6, Jebel Ali Ind. 1, Dubai, UAE",
+          "bank_iban_on_document": "AE489032736071542139248"
+        },
+        "document": {
+          "number": "EDF4073/26",
+          "number_normalised": "EDF407326",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "60 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1835.75",
+          "vat": "91.79",
+          "total": "1927.54",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Basmati rice 25kg",
+            "quantity": "6",
+            "unit": "bag",
+            "unit_price": "182.71",
+            "amount": "1096.26",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Pasta penne 5kg",
+            "quantity": "7",
+            "unit": "pack",
+            "unit_price": "37.07",
+            "amount": "259.49",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Sugar 50kg",
+            "quantity": "2",
+            "unit": "bag",
+            "unit_price": "126.80",
+            "amount": "253.60",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Flour 50kg",
+            "quantity": "2",
+            "unit": "bag",
+            "unit_price": "113.20",
+            "amount": "226.40",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

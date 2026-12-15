@@ -1,0 +1,82 @@
+{
+  "file_name": "outlet-05/inv_alfajrbread_afb856.pdf",
+  "sha256": "6b4b75e431ee51e650a2cb2a8ee3bc24673696d325cfbd3e764de486ee9f2108",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-025",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-17"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Al Fajr Bread Factory LLC",
+          "name_ar_as_printed": "مصنع الفجر للخبز ذ.م.م",
+          "trn": "100653088477893",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE479040984376962870320"
+        },
+        "document": {
+          "number": "AFB856",
+          "number_normalised": "AFB856",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "7 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "845.21",
+          "vat": "42.26",
+          "total": "887.47",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Samoon bread",
+            "quantity": "49",
+            "unit": "pack",
+            "unit_price": "5.89",
+            "amount": "288.61",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Arabic bread large",
+            "quantity": "110",
+            "unit": "pack",
+            "unit_price": "5.06",
+            "amount": "556.60",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

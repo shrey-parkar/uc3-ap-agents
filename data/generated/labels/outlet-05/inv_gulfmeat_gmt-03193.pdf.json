@@ -1,0 +1,102 @@
+{
+  "file_name": "outlet-05/inv_gulfmeat_gmt-03193.pdf",
+  "sha256": "5fcbb91a4f2b3167c8571d0ed56e430e47234cb825b5dc1739df6560eb47c435",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-002",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-07"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Gulf Meat Trading LLC",
+          "name_ar_as_printed": "الخليج لتجارة اللحوم ذ.م.م",
+          "trn": "100071516163283",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE159026047693668995949"
+        },
+        "document": {
+          "number": "GMT/03193",
+          "number_normalised": "GMT03193",
+          "date": "2026-12-08",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "4282.26",
+          "vat": "214.11",
+          "total": "4496.37",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Beef tenderloin",
+            "quantity": "19",
+            "unit": "kg",
+            "unit_price": "112.57",
+            "amount": "2138.83",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Lamb leg bone-in",
+            "quantity": "12",
+            "unit": "kg",
+            "unit_price": "38.72",
+            "amount": "464.64",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Lamb chops",
+            "quantity": "15",
+            "unit": "kg",
+            "unit_price": "72.41",
+            "amount": "1086.15",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Minced beef",
+            "quantity": "16",
+            "unit": "kg",
+            "unit_price": "37.04",
+            "amount": "592.64",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

@@ -1,0 +1,84 @@
+{
+  "file_name": "outlet-03/Invoice 06-12-2026 AlNoorDairy.pdf",
+  "sha256": "c1724d2e1d64290ade2f379e0c7f231d574730e83ffce99173eca4c907fab55c",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-004",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-31"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Al Noor Dairy Products LLC",
+          "name_ar_as_printed": "النور لمنتجات الألبان ذ.م.م",
+          "trn": "100180961863813",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": "AE149012231996704616156"
+        },
+        "document": {
+          "number": "AND-2026-7491",
+          "number_normalised": "AND20267491",
+          "date": "2026-12-06",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days, end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "839.04",
+          "vat": "41.95",
+          "total": "880.99",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Greek yoghurt 1kg",
+            "quantity": "13",
+            "unit": "tub",
+            "unit_price": "14.64",
+            "amount": "190.32",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Mozzarella block",
+            "quantity": "17",
+            "unit": "kg",
+            "unit_price": "38.16",
+            "amount": "648.72",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

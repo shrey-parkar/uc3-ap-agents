@@ -1,0 +1,70 @@
+{
+  "file_name": "outlet-05/inv_royalolive_cn-857.pdf",
+  "sha256": "7fae8191dcec972b63a134465c1f9befe081f7aeed3ce1c73024243d1b3aae46",
+  "outlet_id": "outlet-05",
+  "split": "test",
+  "layout": "L05_credit_note",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "credit_note",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-024",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "credit_note",
+        "supplier": {
+          "name_as_printed": "Royal Olive Oils Trading LLC",
+          "name_ar_as_printed": "رويال لتجارة زيوت الزيتون ذ.م.م",
+          "trn": "100801101689843",
+          "address": "Warehouse 14, Al Quoz Industrial 3, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "CN-857",
+          "number_normalised": "CN857",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": "ROO-2026-0281",
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-104.48",
+          "vat": "-5.22",
+          "total": "-109.70",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Sunflower oil 18L",
+            "quantity": "-1",
+            "unit": "can",
+            "unit_price": "104.48",
+            "amount": "-104.48",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "unapplied_credit_note"
+  ],
+  "notes": null
+}

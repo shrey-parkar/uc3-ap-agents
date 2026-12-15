@@ -1,0 +1,17 @@
+{
+  "file_name": "outlet-04/doc20261209_101500.pdf",
+  "sha256": "3af1ff8bbdc81731a8f89866c0657fe7597bc2449e55a175382aa3a6a940122c",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "rejected",
+    "reason_code": "blank"
+  },
+  "segments": [],
+  "seeded_problems": [
+    "blank_page"
+  ],
+  "notes": null
+}

@@ -1,0 +1,84 @@
+{
+  "file_name": "outlet-03/Invoice 01-12-2026 AlBayanGas.pdf",
+  "sha256": "13fff0824a75bf2b2ce7f87ee34da0e74640d5904cd6a0aa7792d11945e3e6ef",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-009",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-01"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Al Bayan Gas Distribution LLC",
+          "name_ar_as_printed": "البيان لتوزيع الغاز ذ.م.م",
+          "trn": "100120898716313",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE749043816269250290249"
+        },
+        "document": {
+          "number": "ABG6605",
+          "number_normalised": "ABG6605",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Cash on delivery",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "613.72",
+          "vat": "30.69",
+          "total": "644.41",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Cylinder deposit",
+            "quantity": "1",
+            "unit": "cyl",
+            "unit_price": "150.00",
+            "amount": "150.00",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "LPG cylinder 44kg refill",
+            "quantity": "2",
+            "unit": "cyl",
+            "unit_price": "231.86",
+            "amount": "463.72",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

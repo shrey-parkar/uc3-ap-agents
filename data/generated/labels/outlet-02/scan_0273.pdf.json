@@ -1,0 +1,77 @@
+{
+  "file_name": "outlet-02/scan_0273.pdf",
+  "sha256": "482b6fdd1ff532f23cad8337715c2be3bffc0c6e3ad6ec17b6bcaedc6532bf53",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Marina Taxi Services",
+          "name_ar_as_printed": "خدمات تاكسي مارينا",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "79-79649",
+          "number_normalised": "7979649",
+          "date": "2026-12-09",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "32.70",
+          "vat": "0.00",
+          "total": "32.70",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Ice bags",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "16.31",
+            "amount": "16.31",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Gas lighter and matches",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "16.39",
+            "amount": "16.39",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

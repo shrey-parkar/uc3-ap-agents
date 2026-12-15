@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uc3-ap-agents/schemas/label.schema.json",
+  "title": "Ground-truth label for one generated file",
+  "description": "Written by the Phase 2 generator next to every file. The evaluation harness compares agent output with these labels. Never read by the agents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "file_name",
+    "sha256",
+    "outlet_id",
+    "split",
+    "intake_expected",
+    "segments",
+    "seeded_problems"
+  ],
+  "properties": {
+    "file_name": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "outlet_id": {
+      "type": "string",
+      "pattern": "^outlet-0[1-6]$"
+    },
+    "split": {
+      "enum": [
+        "build",
+        "test"
+      ]
+    },
+    "layout": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Generator layout id, e.g. L03_invoice_bilingual."
+    },
+    "visual": {
+      "enum": [
+        "digital",
+        "scanned",
+        "phone_photo",
+        "none"
+      ]
+    },
+    "intake_expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result"
+      ],
+      "properties": {
+        "result": {
+          "enum": [
+            "accepted",
+            "duplicate",
+            "rejected",
+            "ignored"
+          ]
+        },
+        "reason_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "segment_no",
+          "pages",
+          "category",
+          "expected_status"
+        ],
+        "properties": {
+          "segment_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 1
+          },
+          "category": {
+            "enum": [
+              "supplier_invoice",
+              "credit_note",
+              "petty_cash_receipt",
+              "petty_cash_credit",
+              "supplier_statement",
+              "sales_document",
+              "other"
+            ]
+          },
+          "expected_status": {
+            "enum": [
+              "extracted",
+              "needs_review",
+              "duplicate_blocked",
+              "not_payable",
+              "error"
+            ]
+          },
+          "expected_flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "creditor_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Correct creditor, or null for an unknown supplier."
+          },
+          "fields": {
+            "$ref": "extraction.schema.json",
+            "description": "The correct extraction (field_confidence omitted or empty)."
+          },
+          "duplicate_of": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "file_name": {
+                "type": "string"
+              },
+              "segment_no": {
+                "type": "integer"
+              },
+              "scope": {
+                "enum": [
+                  "within_pdf",
+                  "within_outlet",
+                  "cross_outlet"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "identical_file",
+                  "rescan",
+                  "photo",
+                  "same_content"
+                ]
+              }
+            }
+          },
+          "expected_due": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Payment parts with share and due date; null for non-payables and for ambiguous terms (expected flag TERMS_AMBIGUOUS instead).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "share": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "acceptable_statuses": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "extracted",
+                "needs_review",
+                "duplicate_blocked",
+                "not_payable",
+                "error"
+              ]
+            },
+            "description": "Other statuses that also count as correct (e.g. a blurry photo may reasonably go to review)."
+          }
+        }
+      }
+    },
+    "seeded_problems": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "cross_outlet_duplicate",
+          "rescanned_duplicate",
+          "total_mismatch",
+          "supplier_name_variant",
+          "unknown_supplier",
+          "unapplied_credit_note",
+          "received_not_invoiced",
+          "within_pdf_duplicate",
+          "within_outlet_duplicate",
+          "arabic_only_name",
+          "bank_details_mismatch",
+          "low_quality_image",
+          "ambiguous_date",
+          "wrong_outlet",
+          "invoiced_not_received",
+          "ambiguous_terms",
+          "vat_mismatch",
+          "multi_document_pdf",
+          "price_difference",
+          "missing_invoice",
+          "empty_file",
+          "oversized_file",
+          "password_protected",
+          "corrupted_file",
+          "fake_type",
+          "junk_file",
+          "heic_photo",
+          "blank_page",
+          "too_many_pages",
+          "petty_cash_duplicate",
+          "tiny_image",
+          "tiff_file"
+        ]
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

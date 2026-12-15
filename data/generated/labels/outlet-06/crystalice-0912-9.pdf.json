@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-06/crystalice-0912-9.pdf",
+  "sha256": "3c7154c75f43f38f6d0e6ad8d3902bf94571e63585692f2fa134ee998d270294",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L05_credit_note",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "credit_note",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-015",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "credit_note",
+        "supplier": {
+          "name_as_printed": "Crystal Ice Factory LLC",
+          "name_ar_as_printed": "مصنع كريستال للثلج ذ.م.م",
+          "trn": "100090730219903",
+          "address": "Building 6, Jebel Ali Ind. 1, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "CN-971",
+          "number_normalised": "CN971",
+          "date": "2026-12-09",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": "CI1174/26",
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-37.08",
+          "vat": "-1.85",
+          "total": "-38.93",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Crushed ice 10kg",
+            "quantity": "-3",
+            "unit": "bag",
+            "unit_price": "12.36",
+            "amount": "-37.08",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

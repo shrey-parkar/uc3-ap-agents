@@ -1,0 +1,103 @@
+{
+  "file_name": "outlet-06/crystalice-1012-18.pdf",
+  "sha256": "9c9a3489de0eedc99495c0948fa1582ed412ed0e8337cfc5c6ade8e0e548d12e",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-015",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Crystal Ice Factory LLC",
+          "name_ar_as_printed": "مصنع كريستال للثلج ذ.م.م",
+          "trn": "100090730219903",
+          "address": "Building 6, Jebel Ali Ind. 1, Dubai, UAE",
+          "bank_iban_on_document": "AE799038064459356177527"
+        },
+        "document": {
+          "number": "SOA-015-2612",
+          "number_normalised": "SOA0152612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "494.76",
+          "vat": "0.00",
+          "total": "494.76",
+          "opening_balance": "0.00",
+          "closing_balance": "494.76"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-12",
+            "type": "invoice",
+            "reference": "CI1166/26",
+            "debit": "738.23",
+            "credit": "0.00",
+            "running_balance": "738.23"
+          },
+          {
+            "date": "2026-11-17",
+            "type": "payment",
+            "reference": "PMT-00049",
+            "debit": "0.00",
+            "credit": "738.23",
+            "running_balance": "0.00"
+          },
+          {
+            "date": "2026-11-20",
+            "type": "invoice",
+            "reference": "CI1168/26",
+            "debit": "533.95",
+            "credit": "0.00",
+            "running_balance": "533.95"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00063",
+            "debit": "0.00",
+            "credit": "533.95",
+            "running_balance": "0.00"
+          },
+          {
+            "date": "2026-12-05",
+            "type": "invoice",
+            "reference": "CI1174/26",
+            "debit": "494.76",
+            "credit": "0.00",
+            "running_balance": "494.76"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

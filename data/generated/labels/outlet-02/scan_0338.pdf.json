@@ -1,0 +1,227 @@
+{
+  "file_name": "outlet-02/scan_0338.pdf",
+  "sha256": "8ee8ac393d577445fc44c1f7d022151ba81f2b1b8668274abcf9bf0cea354e9b",
+  "outlet_id": "outlet-02",
+  "split": "test",
+  "layout": "L03_vat_per_line",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [
+        "MULTI_DOCUMENT_PDF"
+      ],
+      "creditor_id": "CR-005",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-08"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Golden Crust Bakery LLC",
+          "name_ar_as_printed": "مخبز جولدن كرست ذ.م.م",
+          "trn": "100315080592343",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "GC4519",
+          "number_normalised": "GC4519",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "487.63",
+          "vat": "24.38",
+          "total": "512.01",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Croissant butter",
+            "quantity": "70",
+            "unit": "pc",
+            "unit_price": "2.79",
+            "amount": "195.30",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Burger buns",
+            "quantity": "23",
+            "unit": "pack",
+            "unit_price": "12.71",
+            "amount": "292.33",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    },
+    {
+      "segment_no": 2,
+      "pages": [
+        2
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [
+        "MULTI_DOCUMENT_PDF"
+      ],
+      "creditor_id": "CR-018",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "0.50",
+          "due": "2026-12-04"
+        },
+        {
+          "share": "0.50",
+          "due": "2026-12-09"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Uniform House Tailoring LLC",
+          "name_ar_as_printed": null,
+          "trn": "100855541844073",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE489020719631007046609"
+        },
+        "document": {
+          "number": "UH-01914",
+          "number_normalised": "UH01914",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "50% advance, balance on delivery",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "5027.40",
+          "vat": "251.37",
+          "total": "5278.77",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Chef jacket embroidered",
+            "quantity": "25",
+            "unit": "pc",
+            "unit_price": "126.00",
+            "amount": "3150.00",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Waiter apron",
+            "quantity": "36",
+            "unit": "pc",
+            "unit_price": "52.15",
+            "amount": "1877.40",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    },
+    {
+      "segment_no": 3,
+      "pages": [
+        3
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "duplicate_blocked",
+      "expected_flags": [
+        "DUPLICATE_BLOCKED"
+      ],
+      "creditor_id": "CR-005",
+      "duplicate_of": {
+        "file_name": "outlet-02/scan_0338.pdf",
+        "segment_no": 1,
+        "scope": "within_pdf",
+        "kind": "same_content"
+      },
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Golden Crust Bakery LLC",
+          "name_ar_as_printed": "مخبز جولدن كرست ذ.م.م",
+          "trn": "100315080592343",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "GC4519",
+          "number_normalised": "GC4519",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "487.63",
+          "vat": "24.38",
+          "total": "512.01",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Croissant butter",
+            "quantity": "70",
+            "unit": "pc",
+            "unit_price": "2.79",
+            "amount": "195.30",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Burger buns",
+            "quantity": "23",
+            "unit": "pack",
+            "unit_price": "12.71",
+            "amount": "292.33",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "multi_document_pdf",
+    "within_pdf_duplicate"
+  ],
+  "notes": null
+}

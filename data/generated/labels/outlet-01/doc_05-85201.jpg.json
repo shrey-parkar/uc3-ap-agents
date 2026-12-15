@@ -1,0 +1,80 @@
+{
+  "file_name": "outlet-01/doc_05-85201.jpg",
+  "sha256": "9671ada38e2cd8639c7dd209eb98a5bfd03df3778b75ffcb44b11dc64ad109fa",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Al Madina Grocery",
+          "name_ar_as_printed": "بقالة المدينة",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "05-85201",
+          "number_normalised": "0585201",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "51.76",
+          "vat": "0.00",
+          "total": "51.76",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Printer paper and pens",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "27.71",
+            "amount": "27.71",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "24.05",
+            "amount": "24.05",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

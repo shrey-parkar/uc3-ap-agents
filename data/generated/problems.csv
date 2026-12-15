@@ -1,0 +1,33 @@
+problem,split,creditor_id,file,segment_no,expected_difference,reference,amount,detail
+arabic_only_name,build,CR-009,outlet-04/doc20261203_111473.pdf,1,,,,only the Arabic name is printed; TRN identifies the supplier
+arabic_only_name,test,CR-010,outlet-05/inv_pearllinen_pl-04037.pdf,1,,,,only the Arabic name is printed; TRN identifies the supplier
+bank_details_mismatch,build,CR-020,outlet-01/AlfaTrading_ATS-2026-6608.pdf,1,,,,invoice shows IBAN AE959044866264686830370; master has AE799014956946991059564
+bank_details_mismatch,test,CR-020,outlet-04/doc20261210_170910.pdf,1,,,,invoice shows IBAN AE959044866264686830370; master has AE799014956946991059564
+cross_outlet_duplicate,build,CR-001,outlet-03/FreshFarms_FF-2665.pdf,1,,,,same file uploaded by outlet-01 and outlet-03
+cross_outlet_duplicate,test,CR-002,outlet-06/doc20261211_134335.pdf,1,,,,same file uploaded by outlet-04 and outlet-06
+invoiced_not_received,build,CR-003,outlet-04/doc20261210_172823.jpg,1,INVOICED_NOT_RECEIVED,BO2565/26,,no goods-received record exists
+invoiced_not_received,test,CR-023,outlet-02/scan_0674.pdf,1,INVOICED_NOT_RECEIVED,APD0663/26,,no goods-received record exists
+missing_invoice,build,CR-001,,,MISSING_INVOICE,FF-2758,316.35,"FF-2758 on statement and in stock, never uploaded"
+missing_invoice,test,CR-004,,,MISSING_INVOICE,AND-2026-7525,355.45,"AND-2026-7525 on statement and in stock, never uploaded"
+petty_cash_duplicate,build,,outlet-01/doc_94-54203.jpg,1,,,,"same Al Safa Hardware receipt, same date and amount, photographed twice"
+petty_cash_duplicate,test,,outlet-04/doc20261206_103044.jpg,1,,,,"same Quick Fix Plumbing receipt, same date and amount, photographed twice"
+price_difference,build,CR-002,outlet-03/Invoice 06-12-2026 GulfMeat.pdf,1,PRICE_DIFFERENCE,GMT/03188,75.01,"Lamb leg bone-in invoiced at 41.51, agreed 39.63; statement shows 6066.63"
+price_difference,test,CR-021,outlet-04/doc20261204_159559.pdf,1,PRICE_DIFFERENCE,SPF5164,60.20,"Whole chicken 1.1kg invoiced at 16.26, agreed 14.79; statement shows 1544.57"
+received_not_invoiced,build,CR-017,,,RECEIVED_NOT_INVOICED,GRN-DTN-01063,972.91,"GRN-DTN-01063 on 2026-12-09, no invoice"
+received_not_invoiced,test,CR-007,,,RECEIVED_NOT_INVOICED,GRN-MAR-01063,1394.45,"GRN-MAR-01063 on 2026-12-09, no invoice"
+rescanned_duplicate,build,CR-005,outlet-01/GoldenCrust_GC4510 (2).pdf,1,,,,rescan of GC4510 (outlet-01) uploaded by outlet-01
+rescanned_duplicate,test,CR-022,outlet-05/IMG_4353.jpg,1,,,,photo of OFJ-01178 (outlet-03) uploaded by outlet-05
+supplier_name_variant,build,CR-004,outlet-04/doc20261207_142959.pdf,1,,,,printed as 'Alnoor Dairy'
+supplier_name_variant,test,CR-017,outlet-06/polarfrozen-0412-45.pdf,1,,,,printed as 'Polar Foods'
+total_mismatch,build,CR-011,outlet-06/packright-1212-36.pdf,1,,,,printed total 488.43 but lines + VAT = 461.43
+total_mismatch,test,CR-016,outlet-01/SpiceSouk_SST-2026-0395.pdf,1,,,,printed total 565.62 but lines + VAT = 547.62
+unapplied_credit_note,build,CR-024,outlet-06/royalolive-0712-92.pdf,1,UNAPPLIED_CREDIT,CN-228,-93.54,credit note CN-228 for ROO-2026-0290; supplier statement deducts it
+unapplied_credit_note,test,CR-024,outlet-05/inv_royalolive_cn-857.pdf,1,UNAPPLIED_CREDIT,CN-857,-109.70,credit note CN-857 for ROO-2026-0281; supplier statement deducts it
+unknown_supplier,build,,outlet-03/Invoice 07-12-2026.pdf,1,,,,Golden Spoon Catering Supplies is not a creditor (close to Golden Crust)
+unknown_supplier,test,,outlet-06/document-0812-23.pdf,1,,,,Golden Spoon Catering Supplies is not a creditor (close to Golden Crust)
+vat_mismatch,build,CR-008,outlet-01/SparkleClean_SC-2026-5051.pdf,1,,,,"VAT printed 57.03, 5% would be 71.29"
+vat_mismatch,test,CR-019,outlet-05/inv_greencycle_gcw2815-26.pdf,1,,,,"VAT printed 36.51, 5% would be 45.63"
+within_pdf_duplicate,build,CR-001,outlet-04/doc20261207_143410.pdf,3,,,,doc20261207_143410.pdf: page 3 repeats page 1 (FF-2710)
+within_pdf_duplicate,test,CR-005,outlet-02/scan_0338.pdf,3,,,,scan_0338.pdf: page 3 repeats page 1 (GC4519)
+wrong_outlet,build,CR-004,outlet-06/alnoordairy-0912-76.pdf,1,,,,"uploaded by outlet-06, addressed to outlet-02"
+wrong_outlet,test,CR-021,outlet-03/Invoice 04-12-2026 SunrisePoultry.pdf,1,,,,"uploaded by outlet-03, addressed to outlet-04"

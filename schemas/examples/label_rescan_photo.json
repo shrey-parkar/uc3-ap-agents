@@ -1,0 +1,23 @@
+{
+  "file_name": "outlet-05/IMG_2231.jpg",
+  "sha256": "5c0d1e2f3a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f",
+  "outlet_id": "outlet-05",
+  "split": "test",
+  "layout": "L01_invoice_bilingual",
+  "visual": "phone_photo",
+  "intake_expected": {"result": "accepted", "reason_code": null},
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [1],
+      "category": "supplier_invoice",
+      "expected_status": "duplicate_blocked",
+      "expected_flags": ["DUPLICATE_BLOCKED"],
+      "creditor_id": "CR-001",
+      "duplicate_of": {"file_name": "outlet-01/inv_ff_0457.pdf", "segment_no": 1, "scope": "cross_outlet", "kind": "photo"},
+      "expected_due": null
+    }
+  ],
+  "seeded_problems": ["cross_outlet_duplicate", "rescanned_duplicate"],
+  "notes": "Phone photo of the Fresh Farms invoice FF-2026-0457 that Outlet 01 also uploaded as a PDF."
+}

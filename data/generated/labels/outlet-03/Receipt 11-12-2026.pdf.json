@@ -1,0 +1,71 @@
+{
+  "file_name": "outlet-03/Receipt 11-12-2026.pdf",
+  "sha256": "5752f3ae356476cbe047015634cf93f82db8d56b895b556b50e5d4cb59d4a81e",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Fresh Lemon Stall – Waterfront Market",
+          "name_ar_as_printed": "كشك الليمون – سوق الواجهة البحرية",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "74-82356",
+          "number_normalised": "7482356",
+          "date": "2026-12-11",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "81.59",
+          "vat": "0.00",
+          "total": "81.59",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Plumbing repair",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "81.59",
+            "amount": "81.59",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

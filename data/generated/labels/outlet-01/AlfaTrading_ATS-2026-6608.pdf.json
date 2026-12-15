@@ -1,0 +1,96 @@
+{
+  "file_name": "outlet-01/AlfaTrading_ATS-2026-6608.pdf",
+  "sha256": "6f1e8729ec313eec32a8157d55df08686f26f1ad223c2fe7b7a2cdd0d4cd38f7",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "needs_review",
+      "expected_flags": [
+        "BANK_DETAILS_MISMATCH"
+      ],
+      "creditor_id": "CR-020",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-06"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Alfa Trading & Supplies LLC",
+          "name_ar_as_printed": "ألفا للتجارة والتوريدات ذ.م.م",
+          "trn": "100867077530443",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": "AE959044866264686830370"
+        },
+        "document": {
+          "number": "ATS-2026-6608",
+          "number_normalised": "ATS20266608",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1482.01",
+          "vat": "74.10",
+          "total": "1556.11",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Gloves nitrile box",
+            "quantity": "39",
+            "unit": "box",
+            "unit_price": "26.53",
+            "amount": "1034.67",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Hairnets pack",
+            "quantity": "10",
+            "unit": "pack",
+            "unit_price": "17.08",
+            "amount": "170.80",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Kitchen utensils set",
+            "quantity": "2",
+            "unit": "set",
+            "unit_price": "138.27",
+            "amount": "276.54",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date",
+    "bank_details_mismatch"
+  ],
+  "notes": null
+}

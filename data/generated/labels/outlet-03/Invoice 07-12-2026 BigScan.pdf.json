@@ -1,0 +1,17 @@
+{
+  "file_name": "outlet-03/Invoice 07-12-2026 BigScan.pdf",
+  "sha256": "53d3f5cd1f5954df6604260ddfe6e3877d4ed3174ef3fbc0fb05c1d0c745bc7a",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "rejected",
+    "reason_code": "too_large"
+  },
+  "segments": [],
+  "seeded_problems": [
+    "oversized_file"
+  ],
+  "notes": null
+}

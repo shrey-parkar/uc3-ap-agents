@@ -1,0 +1,15 @@
+{
+  "file_name": "outlet-02/scan_0999.pdf",
+  "sha256": "fb8ef2aa7ca904f27981d380e5971f829adc5d72b60add91b30153b681b177f0",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "rejected",
+    "reason_code": "active_content"
+  },
+  "segments": [],
+  "seeded_problems": [],
+  "notes": null
+}

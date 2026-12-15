@@ -1,0 +1,111 @@
+{
+  "file_name": "outlet-05/inv_freshfarms_ff-2695.pdf",
+  "sha256": "e34e98c37d911c5c9b32b55bd505b90fa1440d8b796d556dc79c1610a11cf8c0",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2695",
+          "number_normalised": "FF2695",
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "616.79",
+          "vat": "30.84",
+          "total": "647.63",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Tomatoes",
+            "quantity": "19",
+            "unit": "kg",
+            "unit_price": "7.69",
+            "amount": "146.11",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Lemons",
+            "quantity": "10",
+            "unit": "kg",
+            "unit_price": "5.09",
+            "amount": "50.90",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Cucumber",
+            "quantity": "14",
+            "unit": "kg",
+            "unit_price": "6.52",
+            "amount": "91.28",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Bell pepper mix",
+            "quantity": "18",
+            "unit": "kg",
+            "unit_price": "14.74",
+            "amount": "265.32",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 5,
+            "description": "Parsley bunch",
+            "quantity": "26",
+            "unit": "bunch",
+            "unit_price": "2.43",
+            "amount": "63.18",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

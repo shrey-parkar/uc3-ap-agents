@@ -1,0 +1,82 @@
+{
+  "file_name": "outlet-06/crystalice-0512-73.pdf",
+  "sha256": "cd8af99a140e2128e3396b776e1e3731fe02de3fe8019796524923a0c4cf06e3",
+  "outlet_id": "outlet-06",
+  "split": "test",
+  "layout": "L10_plain_letter",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-015",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-12"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Crystal Ice Factory LLC",
+          "name_ar_as_printed": "مصنع كريستال للثلج ذ.م.م",
+          "trn": "100090730219903",
+          "address": "Building 6, Jebel Ali Ind. 1, Dubai, UAE",
+          "bank_iban_on_document": "AE799038064459356177527"
+        },
+        "document": {
+          "number": "CI1174/26",
+          "number_normalised": "CI117426",
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "7 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "471.20",
+          "vat": "23.56",
+          "total": "494.76",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Crushed ice 10kg",
+            "quantity": "11",
+            "unit": "bag",
+            "unit_price": "12.36",
+            "amount": "135.96",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Ice cubes 10kg bag",
+            "quantity": "34",
+            "unit": "bag",
+            "unit_price": "9.86",
+            "amount": "335.24",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

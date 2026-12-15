@@ -1,0 +1,85 @@
+{
+  "file_name": "outlet-01/AlFajrBread_AFB750.pdf",
+  "sha256": "7a1f38882800966e411396e936eae37fd878b1922c1827b2780ffd8ec4b8553d",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-025",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-09"
+        }
+      ],
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Al Fajr Bread Factory LLC",
+          "name_ar_as_printed": "مصنع الفجر للخبز ذ.م.م",
+          "trn": "100653088477893",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE479040984376962870320"
+        },
+        "document": {
+          "number": "AFB750",
+          "number_normalised": "AFB750",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "7 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "633.20",
+          "vat": "31.66",
+          "total": "664.86",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Samoon bread",
+            "quantity": "22",
+            "unit": "pack",
+            "unit_price": "6.45",
+            "amount": "141.90",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Arabic bread large",
+            "quantity": "85",
+            "unit": "pack",
+            "unit_price": "5.78",
+            "amount": "491.30",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

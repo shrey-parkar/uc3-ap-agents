@@ -1,0 +1,269 @@
+{
+  "file_name": "outlet-04/doc20261207_143410.pdf",
+  "sha256": "73d48644fe4c4762bc6429607d36273cff528908d8d21b6740549e8b6869d6c3",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [
+        "MULTI_DOCUMENT_PDF"
+      ],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2710",
+          "number_normalised": "FF2710",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "698.73",
+          "vat": "34.94",
+          "total": "733.67",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Parsley bunch",
+            "quantity": "28",
+            "unit": "bunch",
+            "unit_price": "2.43",
+            "amount": "68.04",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Lemons",
+            "quantity": "24",
+            "unit": "kg",
+            "unit_price": "7.00",
+            "amount": "168.00",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Lettuce iceberg",
+            "quantity": "39",
+            "unit": "pc",
+            "unit_price": "4.07",
+            "amount": "158.73",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Tomatoes",
+            "quantity": "51",
+            "unit": "kg",
+            "unit_price": "5.96",
+            "amount": "303.96",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    },
+    {
+      "segment_no": 2,
+      "pages": [
+        2
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [
+        "MULTI_DOCUMENT_PDF"
+      ],
+      "creditor_id": "CR-002",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-06"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Gulf Meat Trading LLC",
+          "name_ar_as_printed": "الخليج لتجارة اللحوم ذ.م.م",
+          "trn": "100071516163283",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE159026047693668995949"
+        },
+        "document": {
+          "number": "GMT/03189",
+          "number_normalised": "GMT03189",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "3052.14",
+          "vat": "152.61",
+          "total": "3204.75",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Lamb chops",
+            "quantity": "15",
+            "unit": "kg",
+            "unit_price": "75.17",
+            "amount": "1127.55",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Lamb leg bone-in",
+            "quantity": "29",
+            "unit": "kg",
+            "unit_price": "39.77",
+            "amount": "1153.33",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Beef tenderloin",
+            "quantity": "7",
+            "unit": "kg",
+            "unit_price": "110.18",
+            "amount": "771.26",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    },
+    {
+      "segment_no": 3,
+      "pages": [
+        3
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "duplicate_blocked",
+      "expected_flags": [
+        "DUPLICATE_BLOCKED"
+      ],
+      "creditor_id": "CR-001",
+      "duplicate_of": {
+        "file_name": "outlet-04/doc20261207_143410.pdf",
+        "segment_no": 1,
+        "scope": "within_pdf",
+        "kind": "same_content"
+      },
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2710",
+          "number_normalised": "FF2710",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "698.73",
+          "vat": "34.94",
+          "total": "733.67",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Parsley bunch",
+            "quantity": "28",
+            "unit": "bunch",
+            "unit_price": "2.43",
+            "amount": "68.04",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Lemons",
+            "quantity": "24",
+            "unit": "kg",
+            "unit_price": "7.00",
+            "amount": "168.00",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Lettuce iceberg",
+            "quantity": "39",
+            "unit": "pc",
+            "unit_price": "4.07",
+            "amount": "158.73",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Tomatoes",
+            "quantity": "51",
+            "unit": "kg",
+            "unit_price": "5.96",
+            "amount": "303.96",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date",
+    "multi_document_pdf",
+    "within_pdf_duplicate"
+  ],
+  "notes": null
+}

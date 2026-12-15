@@ -1,0 +1,231 @@
+{
+  "file_name": "outlet-01/GulfMeat_SOA-002-2612.pdf",
+  "sha256": "0254b127c0e803f4b4e05d79f81021608c6fd28ad910dacb48caed7644be3804",
+  "outlet_id": "outlet-01",
+  "split": "test",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-002",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Gulf Meat Trading LLC",
+          "name_ar_as_printed": "الخليج لتجارة اللحوم ذ.م.م",
+          "trn": "100071516163283",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE159026047693668995949"
+        },
+        "document": {
+          "number": "SOA-002-2612",
+          "number_normalised": "SOA0022612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "53486.31",
+          "vat": "0.00",
+          "total": "53486.31",
+          "opening_balance": "19203.00",
+          "closing_balance": "53486.31"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-02",
+            "type": "invoice",
+            "reference": "GMT/03124",
+            "debit": "2710.64",
+            "credit": "0.00",
+            "running_balance": "21913.64"
+          },
+          {
+            "date": "2026-11-03",
+            "type": "payment",
+            "reference": "PMT-00025",
+            "debit": "0.00",
+            "credit": "10661.95",
+            "running_balance": "11251.69"
+          },
+          {
+            "date": "2026-11-07",
+            "type": "invoice",
+            "reference": "GMT/03130",
+            "debit": "4642.98",
+            "credit": "0.00",
+            "running_balance": "15894.67"
+          },
+          {
+            "date": "2026-11-10",
+            "type": "payment",
+            "reference": "PMT-00035",
+            "debit": "0.00",
+            "credit": "816.48",
+            "running_balance": "15078.19"
+          },
+          {
+            "date": "2026-11-17",
+            "type": "payment",
+            "reference": "PMT-00043",
+            "debit": "0.00",
+            "credit": "7724.57",
+            "running_balance": "7353.62"
+          },
+          {
+            "date": "2026-11-21",
+            "type": "invoice",
+            "reference": "GMT/03135",
+            "debit": "5223.77",
+            "credit": "0.00",
+            "running_balance": "12577.39"
+          },
+          {
+            "date": "2026-11-21",
+            "type": "invoice",
+            "reference": "GMT/03136",
+            "debit": "2953.07",
+            "credit": "0.00",
+            "running_balance": "15530.46"
+          },
+          {
+            "date": "2026-11-25",
+            "type": "invoice",
+            "reference": "GMT/03145",
+            "debit": "3934.53",
+            "credit": "0.00",
+            "running_balance": "19464.99"
+          },
+          {
+            "date": "2026-11-25",
+            "type": "invoice",
+            "reference": "GMT/03147",
+            "debit": "5580.55",
+            "credit": "0.00",
+            "running_balance": "25045.54"
+          },
+          {
+            "date": "2026-11-26",
+            "type": "invoice",
+            "reference": "GMT/03156",
+            "debit": "2985.96",
+            "credit": "0.00",
+            "running_balance": "28031.50"
+          },
+          {
+            "date": "2026-11-29",
+            "type": "invoice",
+            "reference": "GMT/03158",
+            "debit": "2711.76",
+            "credit": "0.00",
+            "running_balance": "30743.26"
+          },
+          {
+            "date": "2026-11-30",
+            "type": "invoice",
+            "reference": "GMT/03165",
+            "debit": "1776.10",
+            "credit": "0.00",
+            "running_balance": "32519.36"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "invoice",
+            "reference": "GMT/03173",
+            "debit": "2602.87",
+            "credit": "0.00",
+            "running_balance": "35122.23"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "payment",
+            "reference": "PMT-00069",
+            "debit": "0.00",
+            "credit": "7353.62",
+            "running_balance": "27768.61"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "GMT/03175",
+            "debit": "3674.66",
+            "credit": "0.00",
+            "running_balance": "31443.27"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "GMT/03180",
+            "debit": "2152.91",
+            "credit": "0.00",
+            "running_balance": "33596.18"
+          },
+          {
+            "date": "2026-12-06",
+            "type": "invoice",
+            "reference": "GMT/03183",
+            "debit": "2313.80",
+            "credit": "0.00",
+            "running_balance": "35909.98"
+          },
+          {
+            "date": "2026-12-06",
+            "type": "invoice",
+            "reference": "GMT/03188",
+            "debit": "6066.63",
+            "credit": "0.00",
+            "running_balance": "41976.61"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "invoice",
+            "reference": "GMT/03189",
+            "debit": "3204.75",
+            "credit": "0.00",
+            "running_balance": "45181.36"
+          },
+          {
+            "date": "2026-12-08",
+            "type": "invoice",
+            "reference": "GMT/03193",
+            "debit": "4496.37",
+            "credit": "0.00",
+            "running_balance": "49677.73"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "GMT/03202",
+            "debit": "3808.58",
+            "credit": "0.00",
+            "running_balance": "53486.31"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

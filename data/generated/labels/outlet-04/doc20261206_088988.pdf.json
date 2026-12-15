@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-04/doc20261206_088988.pdf",
+  "sha256": "96da22b8cb8600523429c5282427961302c72a80018c57ad28fb23748f124d0f",
+  "outlet_id": "outlet-04",
+  "split": "test",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Quick Fix Plumbing",
+          "name_ar_as_printed": "كويك فيكس للسباكة",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "75-19827",
+          "number_normalised": "7519827",
+          "date": "2026-12-06",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "25.11",
+          "vat": "0.00",
+          "total": "25.11",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Taxi to supplier",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "25.11",
+            "amount": "25.11",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

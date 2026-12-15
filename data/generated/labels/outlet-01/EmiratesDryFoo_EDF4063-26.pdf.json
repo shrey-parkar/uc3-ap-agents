@@ -1,0 +1,84 @@
+{
+  "file_name": "outlet-01/EmiratesDryFoo_EDF4063-26.pdf",
+  "sha256": "22ed246dda8305aa82577e3f1c7fd4ed80aa8bb957dda0b87b1f2d7782080267",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-007",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-02-10"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Emirates Dry Foods Trading LLC",
+          "name_ar_as_printed": "الإمارات لتجارة المواد الغذائية الجافة ذ.م.م",
+          "trn": "100171465378003",
+          "address": "Building 6, Jebel Ali Ind. 1, Dubai, UAE",
+          "bank_iban_on_document": "AE489032736071542139248"
+        },
+        "document": {
+          "number": "EDF4063/26",
+          "number_normalised": "EDF406326",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "60 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "394.80",
+          "vat": "19.74",
+          "total": "414.54",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Pasta penne 5kg",
+            "quantity": "6",
+            "unit": "pack",
+            "unit_price": "33.01",
+            "amount": "198.06",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Chickpeas 25kg",
+            "quantity": "1",
+            "unit": "bag",
+            "unit_price": "196.74",
+            "amount": "196.74",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

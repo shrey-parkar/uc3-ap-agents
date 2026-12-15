@@ -1,0 +1,80 @@
+{
+  "file_name": "outlet-05/inv_doc_92-72136.pdf",
+  "sha256": "fd1a9a396aae60086e24cdfc674c7b2a6c66eab77a239fe6acfdd3004f6d074d",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Al Madina Grocery",
+          "name_ar_as_printed": "بقالة المدينة",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "92-72136",
+          "number_normalised": "9272136",
+          "date": "2026-12-08",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "36.10",
+          "vat": "0.00",
+          "total": "36.10",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Lemons and mint",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "26.10",
+            "amount": "26.10",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Bread rolls urgent",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "10.00",
+            "amount": "10.00",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

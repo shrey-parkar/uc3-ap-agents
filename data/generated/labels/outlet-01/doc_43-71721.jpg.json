@@ -1,0 +1,82 @@
+{
+  "file_name": "outlet-01/doc_43-71721.jpg",
+  "sha256": "63191e8c152ce9393144dc6e7db5ea9e694fbe7e7197370537d1a9c9c9a8a5c4",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Al Madina Grocery",
+          "name_ar_as_printed": "بقالة المدينة",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "43-71721",
+          "number_normalised": "4371721",
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "40.39",
+          "vat": "0.00",
+          "total": "40.39",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Tape and markers",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "11.97",
+            "amount": "11.97",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "28.42",
+            "amount": "28.42",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "low_quality_image"
+  ],
+  "notes": null
+}

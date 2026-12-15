@@ -1,0 +1,77 @@
+{
+  "file_name": "outlet-06/packright-1212-36.pdf",
+  "sha256": "0830ed1458bad114d400c4536b190379d262befabc984aa6a7260f2a03ade89a",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "needs_review",
+      "expected_flags": [
+        "TOTAL_MISMATCH"
+      ],
+      "creditor_id": "CR-011",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-11"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "PackRight Packaging LLC",
+          "name_ar_as_printed": null,
+          "trn": "100961114142783",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE929034876706833408536"
+        },
+        "document": {
+          "number": "PR7351/26",
+          "number_normalised": "PR735126",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "439.46",
+          "vat": "21.97",
+          "total": "488.43",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Paper bags kraft",
+            "quantity": "7",
+            "unit": "case",
+            "unit_price": "62.78",
+            "amount": "439.46",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "total_mismatch"
+  ],
+  "notes": null
+}

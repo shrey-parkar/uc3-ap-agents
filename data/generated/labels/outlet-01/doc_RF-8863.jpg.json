@@ -1,0 +1,71 @@
+{
+  "file_name": "outlet-01/doc_RF-8863.jpg",
+  "sha256": "91bb1798a02b90f0cefd5862d16ab9d05b66b89627943666977d4ccd874e263e",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L07_refund_slip",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_credit",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_credit",
+        "supplier": {
+          "name_as_printed": "City Stationery",
+          "name_ar_as_printed": "قرطاسية المدينة",
+          "trn": "100800242984453",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "RF-8863",
+          "number_normalised": "RF8863",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-92.71",
+          "vat": "-4.64",
+          "total": "-97.35",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Refund: Plumbing repair",
+            "quantity": "-1",
+            "unit": null,
+            "unit_price": "92.71",
+            "amount": "-92.71",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

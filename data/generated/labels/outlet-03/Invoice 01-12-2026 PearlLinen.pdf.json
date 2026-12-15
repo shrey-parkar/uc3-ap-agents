@@ -1,0 +1,93 @@
+{
+  "file_name": "outlet-03/Invoice 01-12-2026 PearlLinen.pdf",
+  "sha256": "17114846d029a4c2429e4e680912657915d59db63f320f79a31e47ea82c6dd83",
+  "outlet_id": "outlet-03",
+  "split": "test",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-010",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-31"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Pearl Linen & Laundry Services LLC",
+          "name_ar_as_printed": "اللؤلؤة لخدمات الغسيل والمفروشات ذ.م.م",
+          "trn": "100560412284263",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE549025867802481149662"
+        },
+        "document": {
+          "number": "PL-04017",
+          "number_normalised": "PL04017",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "End of following month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "991.47",
+          "vat": "49.57",
+          "total": "1041.04",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Napkins wash",
+            "quantity": "466",
+            "unit": "pc",
+            "unit_price": "0.84",
+            "amount": "391.44",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Table linen wash",
+            "quantity": "131",
+            "unit": "pc",
+            "unit_price": "3.03",
+            "amount": "396.93",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Chef uniform wash",
+            "quantity": "30",
+            "unit": "pc",
+            "unit_price": "6.77",
+            "amount": "203.10",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

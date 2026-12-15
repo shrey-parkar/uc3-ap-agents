@@ -1,0 +1,17 @@
+{
+  "file_name": "outlet-01/Thumbs.db",
+  "sha256": "d927013471d851e7ee7206ee919f70592fe211c04836d2863500de973042ae19",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "ignored",
+    "reason_code": "junk"
+  },
+  "segments": [],
+  "seeded_problems": [
+    "junk_file"
+  ],
+  "notes": null
+}

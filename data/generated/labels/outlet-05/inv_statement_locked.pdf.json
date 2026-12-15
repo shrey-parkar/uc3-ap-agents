@@ -1,0 +1,17 @@
+{
+  "file_name": "outlet-05/inv_statement_locked.pdf",
+  "sha256": "12dccb7726629219b50ae7ffa407db7cfbc0a11c053ba348c2e67dc1a4ec5422",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "rejected",
+    "reason_code": "password_protected"
+  },
+  "segments": [],
+  "seeded_problems": [
+    "password_protected"
+  ],
+  "notes": null
+}

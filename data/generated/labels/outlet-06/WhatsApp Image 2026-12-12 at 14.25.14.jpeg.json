@@ -1,0 +1,85 @@
+{
+  "file_name": "outlet-06/WhatsApp Image 2026-12-12 at 14.25.14.jpeg",
+  "sha256": "3a3dc1fd06452e6744279d23cefb5918a763f3bce066016e0584a5565c7442c8",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L03_vat_per_line",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-013",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-12"
+        }
+      ],
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "SafeGuard Pest Control LLC",
+          "name_ar_as_printed": null,
+          "trn": "100507374668683",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "SG5079",
+          "number_normalised": "SG5079",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "703.40",
+          "vat": "35.17",
+          "total": "738.57",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Monthly pest control service",
+            "quantity": "1",
+            "unit": "visit",
+            "unit_price": "437.61",
+            "amount": "437.61",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Rodent bait stations",
+            "quantity": "7",
+            "unit": "pc",
+            "unit_price": "37.97",
+            "amount": "265.79",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

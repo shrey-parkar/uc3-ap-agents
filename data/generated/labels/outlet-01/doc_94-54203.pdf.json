@@ -1,0 +1,77 @@
+{
+  "file_name": "outlet-01/doc_94-54203.pdf",
+  "sha256": "6549a24c7b0fc11905c0ec102e108d43d4bc9626adae9d31f4fefd1132578296",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Al Safa Hardware",
+          "name_ar_as_printed": "الصفا للأدوات",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "94-54203",
+          "number_normalised": "9454203",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "74.81",
+          "vat": "0.00",
+          "total": "74.81",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Bread rolls urgent",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "38.84",
+            "amount": "38.84",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Light bulbs",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "35.97",
+            "amount": "35.97",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

@@ -1,0 +1,1291 @@
+[
+ {
+  "payment_id": 1,
+  "creditor_id": "CR-013",
+  "payment_date": "2026-10-06",
+  "amount": "886.29",
+  "iban": "AE349049682263893085078",
+  "allocations": [
+   {
+    "ap_doc_id": 1,
+    "amount": "886.29"
+   }
+  ]
+ },
+ {
+  "payment_id": 2,
+  "creditor_id": "CR-018",
+  "payment_date": "2026-10-06",
+  "amount": "4315.33",
+  "iban": "AE489020719631007046609",
+  "allocations": [
+   {
+    "ap_doc_id": 3,
+    "amount": "4315.33"
+   }
+  ]
+ },
+ {
+  "payment_id": 3,
+  "creditor_id": "CR-009",
+  "payment_date": "2026-10-06",
+  "amount": "2277.68",
+  "iban": "AE749043816269250290249",
+  "allocations": [
+   {
+    "ap_doc_id": 18,
+    "amount": "2277.68"
+   }
+  ]
+ },
+ {
+  "payment_id": 4,
+  "creditor_id": "CR-003",
+  "payment_date": "2026-10-13",
+  "amount": "1548.60",
+  "iban": "AE829033114122351911769",
+  "allocations": [
+   {
+    "ap_doc_id": 13,
+    "amount": "1548.60"
+   }
+  ]
+ },
+ {
+  "payment_id": 5,
+  "creditor_id": "CR-005",
+  "payment_date": "2026-10-13",
+  "amount": "1064.83",
+  "iban": "AE329047530058886915345",
+  "allocations": [
+   {
+    "ap_doc_id": 29,
+    "amount": "1064.83"
+   }
+  ]
+ },
+ {
+  "payment_id": 6,
+  "creditor_id": "CR-025",
+  "payment_date": "2026-10-13",
+  "amount": "717.84",
+  "iban": "AE479040984376962870320",
+  "allocations": [
+   {
+    "ap_doc_id": 44,
+    "amount": "717.84"
+   }
+  ]
+ },
+ {
+  "payment_id": 7,
+  "creditor_id": "CR-013",
+  "payment_date": "2026-10-13",
+  "amount": "228.75",
+  "iban": "AE349049682263893085078",
+  "allocations": [
+   {
+    "ap_doc_id": 45,
+    "amount": "228.75"
+   }
+  ]
+ },
+ {
+  "payment_id": 8,
+  "creditor_id": "CR-021",
+  "payment_date": "2026-10-20",
+  "amount": "3884.08",
+  "iban": "AE309048833588724320448",
+  "allocations": [
+   {
+    "ap_doc_id": 21,
+    "amount": "2278.62"
+   },
+   {
+    "ap_doc_id": 42,
+    "amount": "1605.46"
+   }
+  ]
+ },
+ {
+  "payment_id": 9,
+  "creditor_id": "CR-003",
+  "payment_date": "2026-10-20",
+  "amount": "2004.19",
+  "iban": "AE829033114122351911769",
+  "allocations": [
+   {
+    "ap_doc_id": 30,
+    "amount": "2004.19"
+   }
+  ]
+ },
+ {
+  "payment_id": 10,
+  "creditor_id": "CR-025",
+  "payment_date": "2026-10-20",
+  "amount": "2592.39",
+  "iban": "AE479040984376962870320",
+  "allocations": [
+   {
+    "ap_doc_id": 50,
+    "amount": "524.30"
+   },
+   {
+    "ap_doc_id": 66,
+    "amount": "737.84"
+   },
+   {
+    "ap_doc_id": 70,
+    "amount": "745.96"
+   },
+   {
+    "ap_doc_id": 73,
+    "amount": "584.29"
+   }
+  ]
+ },
+ {
+  "payment_id": 11,
+  "creditor_id": "CR-005",
+  "payment_date": "2026-10-20",
+  "amount": "1589.35",
+  "iban": "AE329047530058886915345",
+  "allocations": [
+   {
+    "ap_doc_id": 55,
+    "amount": "971.93"
+   },
+   {
+    "ap_doc_id": 64,
+    "amount": "617.42"
+   }
+  ]
+ },
+ {
+  "payment_id": 12,
+  "creditor_id": "CR-012",
+  "payment_date": "2026-10-20",
+  "amount": "685.94",
+  "iban": "AE449012035733700290213",
+  "allocations": [
+   {
+    "ap_doc_id": 75,
+    "amount": "685.94"
+   }
+  ]
+ },
+ {
+  "payment_id": 13,
+  "creditor_id": "CR-015",
+  "payment_date": "2026-10-20",
+  "amount": "266.49",
+  "iban": "AE799038064459356177527",
+  "allocations": [
+   {
+    "ap_doc_id": 78,
+    "amount": "266.49"
+   }
+  ]
+ },
+ {
+  "payment_id": 14,
+  "creditor_id": "CR-002",
+  "payment_date": "2026-10-27",
+  "amount": "1121.19",
+  "iban": "AE159026047693668995949",
+  "allocations": [
+   {
+    "ap_doc_id": 7,
+    "amount": "1121.19"
+   }
+  ]
+ },
+ {
+  "payment_id": 15,
+  "creditor_id": "CR-024",
+  "payment_date": "2026-10-27",
+  "amount": "1017.07",
+  "iban": "AE289016256723166042023",
+  "allocations": [
+   {
+    "ap_doc_id": 8,
+    "amount": "1017.07"
+   }
+  ]
+ },
+ {
+  "payment_id": 16,
+  "creditor_id": "CR-008",
+  "payment_date": "2026-10-27",
+  "amount": "421.94",
+  "iban": "AE589010911342297816342",
+  "allocations": [
+   {
+    "ap_doc_id": 10,
+    "amount": "421.94"
+   }
+  ]
+ },
+ {
+  "payment_id": 17,
+  "creditor_id": "CR-017",
+  "payment_date": "2026-10-27",
+  "amount": "1507.36",
+  "iban": "AE159045449626914554403",
+  "allocations": [
+   {
+    "ap_doc_id": 11,
+    "amount": "1507.36"
+   }
+  ]
+ },
+ {
+  "payment_id": 18,
+  "creditor_id": "CR-003",
+  "payment_date": "2026-10-27",
+  "amount": "2536.80",
+  "iban": "AE829033114122351911769",
+  "allocations": [
+   {
+    "ap_doc_id": 46,
+    "amount": "2536.80"
+   }
+  ]
+ },
+ {
+  "payment_id": 19,
+  "creditor_id": "CR-021",
+  "payment_date": "2026-10-27",
+  "amount": "2312.71",
+  "iban": "AE309048833588724320448",
+  "allocations": [
+   {
+    "ap_doc_id": 51,
+    "amount": "1551.18"
+   },
+   {
+    "ap_doc_id": 68,
+    "amount": "519.79"
+   },
+   {
+    "ap_doc_id": 72,
+    "amount": "241.74"
+   }
+  ]
+ },
+ {
+  "payment_id": 20,
+  "creditor_id": "CR-009",
+  "payment_date": "2026-10-27",
+  "amount": "3011.61",
+  "iban": "AE749043816269250290249",
+  "allocations": [
+   {
+    "ap_doc_id": 81,
+    "amount": "665.49"
+   },
+   {
+    "ap_doc_id": 112,
+    "amount": "2346.12"
+   }
+  ]
+ },
+ {
+  "payment_id": 21,
+  "creditor_id": "CR-018",
+  "payment_date": "2026-10-27",
+  "amount": "2265.03",
+  "iban": "AE489020719631007046609",
+  "allocations": [
+   {
+    "ap_doc_id": 84,
+    "amount": "2265.03"
+   }
+  ]
+ },
+ {
+  "payment_id": 22,
+  "creditor_id": "CR-025",
+  "payment_date": "2026-10-27",
+  "amount": "940.40",
+  "iban": "AE479040984376962870320",
+  "allocations": [
+   {
+    "ap_doc_id": 87,
+    "amount": "231.34"
+   },
+   {
+    "ap_doc_id": 90,
+    "amount": "240.27"
+   },
+   {
+    "ap_doc_id": 94,
+    "amount": "468.79"
+   }
+  ]
+ },
+ {
+  "payment_id": 23,
+  "creditor_id": "CR-015",
+  "payment_date": "2026-10-27",
+  "amount": "288.39",
+  "iban": "AE799038064459356177527",
+  "allocations": [
+   {
+    "ap_doc_id": 109,
+    "amount": "288.39"
+   }
+  ]
+ },
+ {
+  "payment_id": 24,
+  "creditor_id": "CR-017",
+  "payment_date": "2026-11-03",
+  "amount": "1813.37",
+  "iban": "AE159045449626914554403",
+  "allocations": [
+   {
+    "ap_doc_id": 17,
+    "amount": "1131.59"
+   },
+   {
+    "ap_doc_id": 34,
+    "amount": "681.78"
+   }
+  ]
+ },
+ {
+  "payment_id": 25,
+  "creditor_id": "CR-002",
+  "payment_date": "2026-11-03",
+  "amount": "10661.95",
+  "iban": "AE159026047693668995949",
+  "allocations": [
+   {
+    "ap_doc_id": 19,
+    "amount": "4063.76"
+   },
+   {
+    "ap_doc_id": 24,
+    "amount": "2457.51"
+   },
+   {
+    "ap_doc_id": 31,
+    "amount": "675.19"
+   },
+   {
+    "ap_doc_id": 39,
+    "amount": "3465.49"
+   }
+  ]
+ },
+ {
+  "payment_id": 26,
+  "creditor_id": "CR-021",
+  "payment_date": "2026-11-03",
+  "amount": "6586.31",
+  "iban": "AE309048833588724320448",
+  "allocations": [
+   {
+    "ap_doc_id": 85,
+    "amount": "2166.02"
+   },
+   {
+    "ap_doc_id": 89,
+    "amount": "1164.77"
+   },
+   {
+    "ap_doc_id": 91,
+    "amount": "594.18"
+   },
+   {
+    "ap_doc_id": 104,
+    "amount": "2661.34"
+   }
+  ]
+ },
+ {
+  "payment_id": 27,
+  "creditor_id": "CR-003",
+  "payment_date": "2026-11-03",
+  "amount": "5083.42",
+  "iban": "AE829033114122351911769",
+  "allocations": [
+   {
+    "ap_doc_id": 92,
+    "amount": "5083.42"
+   }
+  ]
+ },
+ {
+  "payment_id": 28,
+  "creditor_id": "CR-025",
+  "payment_date": "2026-11-03",
+  "amount": "1274.56",
+  "iban": "AE479040984376962870320",
+  "allocations": [
+   {
+    "ap_doc_id": 116,
+    "amount": "859.32"
+   },
+   {
+    "ap_doc_id": 123,
+    "amount": "415.24"
+   }
+  ]
+ },
+ {
+  "payment_id": 29,
+  "creditor_id": "CR-005",
+  "payment_date": "2026-11-03",
+  "amount": "691.65",
+  "iban": "AE329047530058886915345",
+  "allocations": [
+   {
+    "ap_doc_id": 118,
+    "amount": "691.65"
+   }
+  ]
+ },
+ {
+  "payment_id": 30,
+  "creditor_id": "CR-018",
+  "payment_date": "2026-11-03",
+  "amount": "7696.91",
+  "iban": "AE489020719631007046609",
+  "allocations": [
+   {
+    "ap_doc_id": 127,
+    "amount": "3035.01"
+   },
+   {
+    "ap_doc_id": 138,
+    "amount": "4661.90"
+   }
+  ]
+ },
+ {
+  "payment_id": 31,
+  "creditor_id": "CR-012",
+  "payment_date": "2026-11-03",
+  "amount": "2252.22",
+  "iban": "AE449012035733700290213",
+  "allocations": [
+   {
+    "ap_doc_id": 133,
+    "amount": "2252.22"
+   }
+  ]
+ },
+ {
+  "payment_id": 32,
+  "creditor_id": "CR-006",
+  "payment_date": "2026-11-10",
+  "amount": "587.60",
+  "iban": "AE119025485231561280783",
+  "allocations": [
+   {
+    "ap_doc_id": 2,
+    "amount": "327.66"
+   },
+   {
+    "ap_doc_id": 9,
+    "amount": "259.94"
+   }
+  ]
+ },
+ {
+  "payment_id": 33,
+  "creditor_id": "CR-020",
+  "payment_date": "2026-11-10",
+  "amount": "1684.47",
+  "iban": "AE799014956946991059564",
+  "allocations": [
+   {
+    "ap_doc_id": 47,
+    "amount": "1684.47"
+   }
+  ]
+ },
+ {
+  "payment_id": 34,
+  "creditor_id": "CR-017",
+  "payment_date": "2026-11-10",
+  "amount": "3091.51",
+  "iban": "AE159045449626914554403",
+  "allocations": [
+   {
+    "ap_doc_id": 54,
+    "amount": "1780.19"
+   },
+   {
+    "ap_doc_id": 67,
+    "amount": "1311.32"
+   }
+  ]
+ },
+ {
+  "payment_id": 35,
+  "creditor_id": "CR-002",
+  "payment_date": "2026-11-10",
+  "amount": "816.48",
+  "iban": "AE159026047693668995949",
+  "allocations": [
+   {
+    "ap_doc_id": 57,
+    "amount": "816.48"
+   }
+  ]
+ },
+ {
+  "payment_id": 36,
+  "creditor_id": "CR-011",
+  "payment_date": "2026-11-10",
+  "amount": "208.44",
+  "iban": "AE929034876706833408536",
+  "allocations": [
+   {
+    "ap_doc_id": 61,
+    "amount": "208.44"
+   }
+  ]
+ },
+ {
+  "payment_id": 37,
+  "creditor_id": "CR-021",
+  "payment_date": "2026-11-10",
+  "amount": "1849.08",
+  "iban": "AE309048833588724320448",
+  "allocations": [
+   {
+    "ap_doc_id": 111,
+    "amount": "1849.08"
+   }
+  ]
+ },
+ {
+  "payment_id": 38,
+  "creditor_id": "CR-003",
+  "payment_date": "2026-11-10",
+  "amount": "4171.63",
+  "iban": "AE829033114122351911769",
+  "allocations": [
+   {
+    "ap_doc_id": 115,
+    "amount": "2450.90"
+   },
+   {
+    "ap_doc_id": 122,
+    "amount": "1720.73"
+   }
+  ]
+ },
+ {
+  "payment_id": 39,
+  "creditor_id": "CR-025",
+  "payment_date": "2026-11-10",
+  "amount": "2340.02",
+  "iban": "AE479040984376962870320",
+  "allocations": [
+   {
+    "ap_doc_id": 139,
+    "amount": "864.38"
+   },
+   {
+    "ap_doc_id": 141,
+    "amount": "129.78"
+   },
+   {
+    "ap_doc_id": 144,
+    "amount": "445.77"
+   },
+   {
+    "ap_doc_id": 151,
+    "amount": "439.14"
+   },
+   {
+    "ap_doc_id": 154,
+    "amount": "460.95"
+   }
+  ]
+ },
+ {
+  "payment_id": 40,
+  "creditor_id": "CR-012",
+  "payment_date": "2026-11-10",
+  "amount": "1756.74",
+  "iban": "AE449012035733700290213",
+  "allocations": [
+   {
+    "ap_doc_id": 140,
+    "amount": "1756.74"
+   }
+  ]
+ },
+ {
+  "payment_id": 41,
+  "creditor_id": "CR-013",
+  "payment_date": "2026-11-10",
+  "amount": "656.81",
+  "iban": "AE349049682263893085078",
+  "allocations": [
+   {
+    "ap_doc_id": 145,
+    "amount": "656.81"
+   }
+  ]
+ },
+ {
+  "payment_id": 42,
+  "creditor_id": "CR-005",
+  "payment_date": "2026-11-10",
+  "amount": "1109.54",
+  "iban": "AE329047530058886915345",
+  "allocations": [
+   {
+    "ap_doc_id": 147,
+    "amount": "1109.54"
+   }
+  ]
+ },
+ {
+  "payment_id": 43,
+  "creditor_id": "CR-002",
+  "payment_date": "2026-11-17",
+  "amount": "7724.57",
+  "iban": "AE159026047693668995949",
+  "allocations": [
+   {
+    "ap_doc_id": 74,
+    "amount": "2872.42"
+   },
+   {
+    "ap_doc_id": 80,
+    "amount": "1263.28"
+   },
+   {
+    "ap_doc_id": 86,
+    "amount": "3588.87"
+   }
+  ]
+ },
+ {
+  "payment_id": 44,
+  "creditor_id": "CR-012",
+  "payment_date": "2026-11-17",
+  "amount": "685.93",
+  "iban": "AE449012035733700290213",
+  "allocations": [
+   {
+    "ap_doc_id": 75,
+    "amount": "685.93"
+   }
+  ]
+ },
+ {
+  "payment_id": 45,
+  "creditor_id": "CR-008",
+  "payment_date": "2026-11-17",
+  "amount": "2506.05",
+  "iban": "AE589010911342297816342",
+  "allocations": [
+   {
+    "ap_doc_id": 97,
+    "amount": "1508.72"
+   },
+   {
+    "ap_doc_id": 103,
+    "amount": "997.33"
+   }
+  ]
+ },
+ {
+  "payment_id": 46,
+  "creditor_id": "CR-020",
+  "payment_date": "2026-11-17",
+  "amount": "336.47",
+  "iban": "AE799014956946991059564",
+  "allocations": [
+   {
+    "ap_doc_id": 98,
+    "amount": "336.47"
+   }
+  ]
+ },
+ {
+  "payment_id": 47,
+  "creditor_id": "CR-019",
+  "payment_date": "2026-11-17",
+  "amount": "1414.77",
+  "iban": "AE129035032397643473199",
+  "allocations": [
+   {
+    "ap_doc_id": 100,
+    "amount": "1414.77"
+   }
+  ]
+ },
+ {
+  "payment_id": 48,
+  "creditor_id": "CR-013",
+  "payment_date": "2026-11-17",
+  "amount": "748.60",
+  "iban": "AE349049682263893085078",
+  "allocations": [
+   {
+    "ap_doc_id": 159,
+    "amount": "748.60"
+   }
+  ]
+ },
+ {
+  "payment_id": 49,
+  "creditor_id": "CR-015",
+  "payment_date": "2026-11-17",
+  "amount": "738.23",
+  "iban": "AE799038064459356177527",
+  "allocations": [
+   {
+    "ap_doc_id": 161,
+    "amount": "738.23"
+   }
+  ]
+ },
+ {
+  "payment_id": 50,
+  "creditor_id": "CR-025",
+  "payment_date": "2026-11-17",
+  "amount": "461.76",
+  "iban": "AE479040984376962870320",
+  "allocations": [
+   {
+    "ap_doc_id": 163,
+    "amount": "461.76"
+   }
+  ]
+ },
+ {
+  "payment_id": 51,
+  "creditor_id": "CR-022",
+  "payment_date": "2026-11-24",
+  "amount": "5846.05",
+  "iban": "AE139021118117315089411",
+  "allocations": [
+   {
+    "ap_doc_id": 4,
+    "amount": "724.40"
+   },
+   {
+    "ap_doc_id": 5,
+    "amount": "962.06"
+   },
+   {
+    "ap_doc_id": 20,
+    "amount": "947.33"
+   },
+   {
+    "ap_doc_id": 49,
+    "amount": "900.07"
+   },
+   {
+    "ap_doc_id": 69,
+    "amount": "478.49"
+   },
+   {
+    "ap_doc_id": 83,
+    "amount": "493.79"
+   },
+   {
+    "ap_doc_id": 88,
+    "amount": "597.73"
+   },
+   {
+    "ap_doc_id": 108,
+    "amount": "742.18"
+   }
+  ]
+ },
+ {
+  "payment_id": 52,
+  "creditor_id": "CR-001",
+  "payment_date": "2026-11-24",
+  "amount": "5807.82",
+  "iban": "AE729016381800645489201",
+  "allocations": [
+   {
+    "ap_doc_id": 6,
+    "amount": "423.63"
+   },
+   {
+    "ap_doc_id": 14,
+    "amount": "398.38"
+   },
+   {
+    "ap_doc_id": 16,
+    "amount": "263.36"
+   },
+   {
+    "ap_doc_id": 26,
+    "amount": "235.36"
+   },
+   {
+    "ap_doc_id": 33,
+    "amount": "605.91"
+   },
+   {
+    "ap_doc_id": 38,
+    "amount": "190.74"
+   },
+   {
+    "ap_doc_id": 40,
+    "amount": "448.75"
+   },
+   {
+    "ap_doc_id": 48,
+    "amount": "352.94"
+   },
+   {
+    "ap_doc_id": 52,
+    "amount": "297.07"
+   },
+   {
+    "ap_doc_id": 60,
+    "amount": "544.49"
+   },
+   {
+    "ap_doc_id": 76,
+    "amount": "127.77"
+   },
+   {
+    "ap_doc_id": 77,
+    "amount": "296.58"
+   },
+   {
+    "ap_doc_id": 82,
+    "amount": "245.70"
+   },
+   {
+    "ap_doc_id": 128,
+    "amount": "547.47"
+   },
+   {
+    "ap_doc_id": 129,
+    "amount": "486.29"
+   },
+   {
+    "ap_doc_id": 130,
+    "amount": "343.38"
+   }
+  ]
+ },
+ {
+  "payment_id": 53,
+  "creditor_id": "CR-004",
+  "payment_date": "2026-11-24",
+  "amount": "15483.36",
+  "iban": "AE149012231996704616156",
+  "allocations": [
+   {
+    "ap_doc_id": 15,
+    "amount": "1320.06"
+   },
+   {
+    "ap_doc_id": 23,
+    "amount": "1016.54"
+   },
+   {
+    "ap_doc_id": 27,
+    "amount": "1544.66"
+   },
+   {
+    "ap_doc_id": 41,
+    "amount": "1149.03"
+   },
+   {
+    "ap_doc_id": 58,
+    "amount": "994.35"
+   },
+   {
+    "ap_doc_id": 71,
+    "amount": "146.11"
+   },
+   {
+    "ap_doc_id": 79,
+    "amount": "441.76"
+   },
+   {
+    "ap_doc_id": 95,
+    "amount": "235.24"
+   },
+   {
+    "ap_doc_id": 99,
+    "amount": "1637.69"
+   },
+   {
+    "ap_doc_id": 101,
+    "amount": "548.73"
+   },
+   {
+    "ap_doc_id": 102,
+    "amount": "1143.53"
+   },
+   {
+    "ap_doc_id": 106,
+    "amount": "878.60"
+   },
+   {
+    "ap_doc_id": 117,
+    "amount": "1441.48"
+   },
+   {
+    "ap_doc_id": 119,
+    "amount": "1081.68"
+   },
+   {
+    "ap_doc_id": 131,
+    "amount": "1903.90"
+   }
+  ]
+ },
+ {
+  "payment_id": 54,
+  "creditor_id": "CR-024",
+  "payment_date": "2026-11-24",
+  "amount": "2351.14",
+  "iban": "AE289016256723166042023",
+  "allocations": [
+   {
+    "ap_doc_id": 25,
+    "amount": "718.54"
+   },
+   {
+    "ap_doc_id": 28,
+    "amount": "251.56"
+   },
+   {
+    "ap_doc_id": 65,
+    "amount": "1381.04"
+   }
+  ]
+ },
+ {
+  "payment_id": 55,
+  "creditor_id": "CR-010",
+  "payment_date": "2026-11-24",
+  "amount": "8812.82",
+  "iban": "AE549025867802481149662",
+  "allocations": [
+   {
+    "ap_doc_id": 32,
+    "amount": "1245.76"
+   },
+   {
+    "ap_doc_id": 59,
+    "amount": "2161.37"
+   },
+   {
+    "ap_doc_id": 62,
+    "amount": "573.76"
+   },
+   {
+    "ap_doc_id": 63,
+    "amount": "1332.03"
+   },
+   {
+    "ap_doc_id": 93,
+    "amount": "1642.47"
+   },
+   {
+    "ap_doc_id": 125,
+    "amount": "1857.43"
+   }
+  ]
+ },
+ {
+  "payment_id": 56,
+  "creditor_id": "CR-006",
+  "payment_date": "2026-11-24",
+  "amount": "1642.76",
+  "iban": "AE119025485231561280783",
+  "allocations": [
+   {
+    "ap_doc_id": 53,
+    "amount": "1642.76"
+   }
+  ]
+ },
+ {
+  "payment_id": 57,
+  "creditor_id": "CR-011",
+  "payment_date": "2026-11-24",
+  "amount": "1151.43",
+  "iban": "AE929034876706833408536",
+  "allocations": [
+   {
+    "ap_doc_id": 114,
+    "amount": "1151.43"
+   }
+  ]
+ },
+ {
+  "payment_id": 58,
+  "creditor_id": "CR-019",
+  "payment_date": "2026-11-24",
+  "amount": "2550.54",
+  "iban": "AE129035032397643473199",
+  "allocations": [
+   {
+    "ap_doc_id": 120,
+    "amount": "1333.37"
+   },
+   {
+    "ap_doc_id": 121,
+    "amount": "1217.17"
+   }
+  ]
+ },
+ {
+  "payment_id": 59,
+  "creditor_id": "CR-021",
+  "payment_date": "2026-11-24",
+  "amount": "2375.37",
+  "iban": "AE309048833588724320448",
+  "allocations": [
+   {
+    "ap_doc_id": 153,
+    "amount": "539.78"
+   },
+   {
+    "ap_doc_id": 165,
+    "amount": "358.28"
+   },
+   {
+    "ap_doc_id": 166,
+    "amount": "1477.31"
+   }
+  ]
+ },
+ {
+  "payment_id": 60,
+  "creditor_id": "CR-003",
+  "payment_date": "2026-11-24",
+  "amount": "1026.94",
+  "iban": "AE829033114122351911769",
+  "allocations": [
+   {
+    "ap_doc_id": 164,
+    "amount": "1026.94"
+   }
+  ]
+ },
+ {
+  "payment_id": 61,
+  "creditor_id": "CR-012",
+  "payment_date": "2026-11-24",
+  "amount": "5772.74",
+  "iban": "AE449012035733700290213",
+  "allocations": [
+   {
+    "ap_doc_id": 177,
+    "amount": "3060.67"
+   },
+   {
+    "ap_doc_id": 187,
+    "amount": "2712.07"
+   }
+  ]
+ },
+ {
+  "payment_id": 62,
+  "creditor_id": "CR-025",
+  "payment_date": "2026-11-24",
+  "amount": "1400.93",
+  "iban": "AE479040984376962870320",
+  "allocations": [
+   {
+    "ap_doc_id": 178,
+    "amount": "803.37"
+   },
+   {
+    "ap_doc_id": 180,
+    "amount": "275.18"
+   },
+   {
+    "ap_doc_id": 198,
+    "amount": "322.38"
+   }
+  ]
+ },
+ {
+  "payment_id": 63,
+  "creditor_id": "CR-015",
+  "payment_date": "2026-11-24",
+  "amount": "533.95",
+  "iban": "AE799038064459356177527",
+  "allocations": [
+   {
+    "ap_doc_id": 182,
+    "amount": "533.95"
+   }
+  ]
+ },
+ {
+  "payment_id": 64,
+  "creditor_id": "CR-005",
+  "payment_date": "2026-11-24",
+  "amount": "261.37",
+  "iban": "AE329047530058886915345",
+  "allocations": [
+   {
+    "ap_doc_id": 191,
+    "amount": "261.37"
+   }
+  ]
+ },
+ {
+  "payment_id": 65,
+  "creditor_id": "CR-023",
+  "payment_date": "2026-12-01",
+  "amount": "507.78",
+  "iban": "AE619030784011292754363",
+  "allocations": [
+   {
+    "ap_doc_id": 22,
+    "amount": "507.78"
+   }
+  ]
+ },
+ {
+  "payment_id": 66,
+  "creditor_id": "CR-006",
+  "payment_date": "2026-12-01",
+  "amount": "644.69",
+  "iban": "AE119025485231561280783",
+  "allocations": [
+   {
+    "ap_doc_id": 96,
+    "amount": "644.69"
+   }
+  ]
+ },
+ {
+  "payment_id": 67,
+  "creditor_id": "CR-019",
+  "payment_date": "2026-12-01",
+  "amount": "1404.35",
+  "iban": "AE129035032397643473199",
+  "allocations": [
+   {
+    "ap_doc_id": 132,
+    "amount": "1404.35"
+   }
+  ]
+ },
+ {
+  "payment_id": 68,
+  "creditor_id": "CR-012",
+  "payment_date": "2026-12-01",
+  "amount": "5586.38",
+  "iban": "AE449012035733700290213",
+  "allocations": [
+   {
+    "ap_doc_id": 133,
+    "amount": "2252.21"
+   },
+   {
+    "ap_doc_id": 140,
+    "amount": "1756.74"
+   },
+   {
+    "ap_doc_id": 217,
+    "amount": "1577.43"
+   }
+  ]
+ },
+ {
+  "payment_id": 69,
+  "creditor_id": "CR-002",
+  "payment_date": "2026-12-01",
+  "amount": "7353.62",
+  "iban": "AE159026047693668995949",
+  "allocations": [
+   {
+    "ap_doc_id": 136,
+    "amount": "2710.64"
+   },
+   {
+    "ap_doc_id": 148,
+    "amount": "4642.98"
+   }
+  ]
+ },
+ {
+  "payment_id": 70,
+  "creditor_id": "CR-017",
+  "payment_date": "2026-12-01",
+  "amount": "2066.96",
+  "iban": "AE159045449626914554403",
+  "allocations": [
+   {
+    "ap_doc_id": 137,
+    "amount": "2066.96"
+   }
+  ]
+ },
+ {
+  "payment_id": 71,
+  "creditor_id": "CR-021",
+  "payment_date": "2026-12-01",
+  "amount": "1758.02",
+  "iban": "AE309048833588724320448",
+  "allocations": [
+   {
+    "ap_doc_id": 189,
+    "amount": "1758.02"
+   }
+  ]
+ },
+ {
+  "payment_id": 72,
+  "creditor_id": "CR-025",
+  "payment_date": "2026-12-01",
+  "amount": "2640.12",
+  "iban": "AE479040984376962870320",
+  "allocations": [
+   {
+    "ap_doc_id": 202,
+    "amount": "429.41"
+   },
+   {
+    "ap_doc_id": 207,
+    "amount": "637.75"
+   },
+   {
+    "ap_doc_id": 209,
+    "amount": "781.58"
+   },
+   {
+    "ap_doc_id": 211,
+    "amount": "596.46"
+   },
+   {
+    "ap_doc_id": 213,
+    "amount": "194.92"
+   }
+  ]
+ },
+ {
+  "payment_id": 73,
+  "creditor_id": "CR-009",
+  "payment_date": "2026-12-01",
+  "amount": "913.88",
+  "iban": "AE749043816269250290249",
+  "allocations": [
+   {
+    "ap_doc_id": 206,
+    "amount": "913.88"
+   }
+  ]
+ }
+]

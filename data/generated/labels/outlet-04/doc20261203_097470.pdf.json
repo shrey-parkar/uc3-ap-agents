@@ -1,0 +1,68 @@
+{
+  "file_name": "outlet-04/doc20261203_097470.pdf",
+  "sha256": "27f6b06d632c9e577889918724bcd97fa325c2a73a85ed12a2c05e9bfc396f17",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L07_refund_slip",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_credit",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_credit",
+        "supplier": {
+          "name_as_printed": "Fresh Lemon Stall – Waterfront Market",
+          "name_ar_as_printed": "كشك الليمون – سوق الواجهة البحرية",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "RF-5295",
+          "number_normalised": "RF5295",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-25.57",
+          "vat": "0.00",
+          "total": "-25.57",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Refund: Tape and markers",
+            "quantity": "-1",
+            "unit": null,
+            "unit_price": "25.57",
+            "amount": "-25.57",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

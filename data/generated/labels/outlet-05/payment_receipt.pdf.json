@@ -1,0 +1,17 @@
+{
+  "file_name": "outlet-05/payment_receipt.pdf",
+  "sha256": "9811867c2a8dd5828c10bb688cdf1e24771754136818ceaa2059ca643a3b521c",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "rejected",
+    "reason_code": "type_mismatch"
+  },
+  "segments": [],
+  "seeded_problems": [
+    "fake_type"
+  ],
+  "notes": null
+}

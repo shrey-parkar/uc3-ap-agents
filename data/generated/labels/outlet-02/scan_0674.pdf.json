@@ -1,0 +1,87 @@
+{
+  "file_name": "outlet-02/scan_0674.pdf",
+  "sha256": "e6c42cab6ce27f59fb7a06ca9449784dc6c1837331e0cd9b8f5768f5bde467a0",
+  "outlet_id": "outlet-02",
+  "split": "test",
+  "layout": "L10_plain_letter",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-023",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-02-09"
+        }
+      ],
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Atlas Paper & Disposables LLC",
+          "name_ar_as_printed": null,
+          "trn": "100261023272353",
+          "address": "Building 6, Jebel Ali Ind. 1, Dubai, UAE",
+          "bank_iban_on_document": "AE619030784011292754363"
+        },
+        "document": {
+          "number": "APD0663/26",
+          "number_normalised": "APD066326",
+          "date": "2026-12-11",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 60",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "415.45",
+          "vat": "20.77",
+          "total": "436.22",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Wooden cutlery set",
+            "quantity": "1",
+            "unit": "case",
+            "unit_price": "72.05",
+            "amount": "72.05",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Paper napkins",
+            "quantity": "5",
+            "unit": "case",
+            "unit_price": "68.68",
+            "amount": "343.40",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "invoiced_not_received"
+  ],
+  "notes": null
+}

@@ -1,0 +1,80 @@
+{
+  "file_name": "outlet-02/scan_0283.jpg",
+  "sha256": "5a13760fde91d898e330ae9d2791efacccdb5beaa0eb388edd0523b9a76db35f",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Al Safa Hardware",
+          "name_ar_as_printed": "الصفا للأدوات",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "87-17333",
+          "number_normalised": "8717333",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "376.54",
+          "vat": "0.00",
+          "total": "376.54",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Plumbing repair",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "331.84",
+            "amount": "331.84",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Batteries",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "44.70",
+            "amount": "44.70",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

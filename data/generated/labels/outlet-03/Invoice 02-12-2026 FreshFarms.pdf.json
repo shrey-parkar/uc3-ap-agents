@@ -1,0 +1,93 @@
+{
+  "file_name": "outlet-03/Invoice 02-12-2026 FreshFarms.pdf",
+  "sha256": "b702452219f3b8afce8688188c83d3cfdeeb7dc40ae457bee77c2e53f1548c9a",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2651",
+          "number_normalised": "FF2651",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – City Mall",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "388.16",
+          "vat": "19.41",
+          "total": "407.57",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Bell pepper mix",
+            "quantity": "20",
+            "unit": "kg",
+            "unit_price": "10.52",
+            "amount": "210.40",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Lettuce iceberg",
+            "quantity": "21",
+            "unit": "pc",
+            "unit_price": "3.00",
+            "amount": "63.00",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Potatoes",
+            "quantity": "38",
+            "unit": "kg",
+            "unit_price": "3.02",
+            "amount": "114.76",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

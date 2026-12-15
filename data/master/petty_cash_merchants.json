@@ -1,0 +1,58 @@
+[
+  {
+    "merchant_id": "PCM-001",
+    "name_en": "Al Madina Grocery",
+    "name_ar": "بقالة المدينة",
+    "has_trn": false,
+    "trn": null
+  },
+  {
+    "merchant_id": "PCM-002",
+    "name_en": "Lulu Express (fictional branch)",
+    "name_ar": "لولو إكسبريس",
+    "has_trn": true,
+    "trn": "100796813576223"
+  },
+  {
+    "merchant_id": "PCM-003",
+    "name_en": "Day to Day Store",
+    "name_ar": "متجر داي تو داي",
+    "has_trn": true,
+    "trn": "100828531413933"
+  },
+  {
+    "merchant_id": "PCM-004",
+    "name_en": "Al Safa Hardware",
+    "name_ar": "الصفا للأدوات",
+    "has_trn": false,
+    "trn": null
+  },
+  {
+    "merchant_id": "PCM-005",
+    "name_en": "Quick Fix Plumbing",
+    "name_ar": "كويك فيكس للسباكة",
+    "has_trn": false,
+    "trn": null
+  },
+  {
+    "merchant_id": "PCM-006",
+    "name_en": "Fresh Lemon Stall – Waterfront Market",
+    "name_ar": "كشك الليمون – سوق الواجهة البحرية",
+    "has_trn": false,
+    "trn": null
+  },
+  {
+    "merchant_id": "PCM-007",
+    "name_en": "City Stationery",
+    "name_ar": "قرطاسية المدينة",
+    "has_trn": true,
+    "trn": "100800242984453"
+  },
+  {
+    "merchant_id": "PCM-008",
+    "name_en": "Marina Taxi Services",
+    "name_ar": "خدمات تاكسي مارينا",
+    "has_trn": false,
+    "trn": null
+  }
+]

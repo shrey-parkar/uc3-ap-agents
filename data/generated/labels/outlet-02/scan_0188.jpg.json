@@ -1,0 +1,89 @@
+{
+  "file_name": "outlet-02/scan_0188.jpg",
+  "sha256": "e953f6cff93fb8ef922af9548b8a2a949641e2fdd02f9ffaf62c8a5298d4d077",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Day to Day Store",
+          "name_ar_as_printed": "متجر داي تو داي",
+          "trn": "100828531413933",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "09-73715",
+          "number_normalised": "0973715",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "214.08",
+          "vat": "10.70",
+          "total": "224.78",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Fresh herbs",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "11.13",
+            "amount": "11.13",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Plumbing repair",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "169.93",
+            "amount": "169.93",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Bread rolls urgent",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "33.02",
+            "amount": "33.02",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

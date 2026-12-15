@@ -1,0 +1,17 @@
+{
+  "file_name": "outlet-06/supplier-catalogue-2027.pdf",
+  "sha256": "3a12f788147f13e733a0060a31d417967005b0f88cd9d10c9bb70c06e7546d7e",
+  "outlet_id": "outlet-06",
+  "split": "test",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "rejected",
+    "reason_code": "page_count"
+  },
+  "segments": [],
+  "seeded_problems": [
+    "too_many_pages"
+  ],
+  "notes": null
+}

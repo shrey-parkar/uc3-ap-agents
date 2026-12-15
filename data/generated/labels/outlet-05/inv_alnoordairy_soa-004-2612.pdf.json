@@ -1,0 +1,183 @@
+{
+  "file_name": "outlet-05/inv_alnoordairy_soa-004-2612.pdf",
+  "sha256": "6b0aee62bd12b50dec38d382be99c68b9667405941378948595ceb558c119232",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-004",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Al Noor Dairy Products LLC",
+          "name_ar_as_printed": "النور لمنتجات الألبان ذ.م.م",
+          "trn": "100180961863813",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": "AE149012231996704616156"
+        },
+        "document": {
+          "number": "SOA-004-2612",
+          "number_normalised": "SOA0042612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "15227.28",
+          "vat": "0.00",
+          "total": "15227.28",
+          "opening_balance": "15483.36",
+          "closing_balance": "15227.28"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-05",
+            "type": "invoice",
+            "reference": "AND-2026-7465",
+            "debit": "497.86",
+            "credit": "0.00",
+            "running_balance": "15981.22"
+          },
+          {
+            "date": "2026-11-20",
+            "type": "invoice",
+            "reference": "AND-2026-7472",
+            "debit": "983.98",
+            "credit": "0.00",
+            "running_balance": "16965.20"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00053",
+            "debit": "0.00",
+            "credit": "15483.36",
+            "running_balance": "1481.84"
+          },
+          {
+            "date": "2026-11-29",
+            "type": "invoice",
+            "reference": "AND-2026-7473",
+            "debit": "323.23",
+            "credit": "0.00",
+            "running_balance": "1805.07"
+          },
+          {
+            "date": "2026-12-02",
+            "type": "invoice",
+            "reference": "AND-2026-7478",
+            "debit": "1800.20",
+            "credit": "0.00",
+            "running_balance": "3605.27"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "AND-2026-7485",
+            "debit": "257.03",
+            "credit": "0.00",
+            "running_balance": "3862.30"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "AND-2026-7488",
+            "debit": "1059.64",
+            "credit": "0.00",
+            "running_balance": "4921.94"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "AND-2026-7525",
+            "debit": "355.45",
+            "credit": "0.00",
+            "running_balance": "5277.39"
+          },
+          {
+            "date": "2026-12-06",
+            "type": "invoice",
+            "reference": "AND-2026-7491",
+            "debit": "880.99",
+            "credit": "0.00",
+            "running_balance": "6158.38"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "invoice",
+            "reference": "AND-2026-7493",
+            "debit": "2120.84",
+            "credit": "0.00",
+            "running_balance": "8279.22"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "invoice",
+            "reference": "AND-2026-7496",
+            "debit": "1985.73",
+            "credit": "0.00",
+            "running_balance": "10264.95"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "invoice",
+            "reference": "AND-2026-7498",
+            "debit": "531.70",
+            "credit": "0.00",
+            "running_balance": "10796.65"
+          },
+          {
+            "date": "2026-12-09",
+            "type": "invoice",
+            "reference": "AND-2026-7502",
+            "debit": "718.11",
+            "credit": "0.00",
+            "running_balance": "11514.76"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "AND-2026-7503",
+            "debit": "2372.30",
+            "credit": "0.00",
+            "running_balance": "13887.06"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "AND-2026-7511",
+            "debit": "1340.22",
+            "credit": "0.00",
+            "running_balance": "15227.28"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

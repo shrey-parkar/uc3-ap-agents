@@ -1,0 +1,77 @@
+{
+  "file_name": "outlet-05/inv_greencycle_gcw2815-26.pdf",
+  "sha256": "459476ee42c44b47afc23e753108b5dfe6ecc16147947df4639ef9ef6eac9b86",
+  "outlet_id": "outlet-05",
+  "split": "test",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "needs_review",
+      "expected_flags": [
+        "VAT_MISMATCH"
+      ],
+      "creditor_id": "CR-019",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-08"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Green Cycle Waste Management LLC",
+          "name_ar_as_printed": null,
+          "trn": "100711997416473",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE129035032397643473199"
+        },
+        "document": {
+          "number": "GCW2815/26",
+          "number_normalised": "GCW281526",
+          "date": "2026-12-09",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "912.69",
+          "vat": "36.51",
+          "total": "949.20",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Waste collection monthly",
+            "quantity": "1",
+            "unit": "month",
+            "unit_price": "912.69",
+            "amount": "912.69",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "vat_mismatch"
+  ],
+  "notes": null
+}

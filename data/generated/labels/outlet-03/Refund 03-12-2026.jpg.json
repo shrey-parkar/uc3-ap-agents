@@ -1,0 +1,71 @@
+{
+  "file_name": "outlet-03/Refund 03-12-2026.jpg",
+  "sha256": "c4f5e4e93e83ed8700683b6b963686f8e714327b3f5a6548ab481b1130e6e2be",
+  "outlet_id": "outlet-03",
+  "split": "test",
+  "layout": "L07_refund_slip",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_credit",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_credit",
+        "supplier": {
+          "name_as_printed": "Quick Fix Plumbing",
+          "name_ar_as_printed": "كويك فيكس للسباكة",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "RF-3363",
+          "number_normalised": "RF3363",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "-53.63",
+          "vat": "0.00",
+          "total": "-53.63",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Refund: Printer paper and pens",
+            "quantity": "-1",
+            "unit": null,
+            "unit_price": "53.63",
+            "amount": "-53.63",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

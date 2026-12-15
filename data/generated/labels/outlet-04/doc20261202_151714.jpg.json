@@ -1,0 +1,80 @@
+{
+  "file_name": "outlet-04/doc20261202_151714.jpg",
+  "sha256": "1aac3a00f42fdcaac9f9469a1b0313373a82ef9e4cc2705eb8a86cadce1c366a",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Fresh Lemon Stall – Waterfront Market",
+          "name_ar_as_printed": "كشك الليمون – سوق الواجهة البحرية",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": null,
+          "number_normalised": null,
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "52.11",
+          "vat": "0.00",
+          "total": "52.11",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "13.16",
+            "amount": "13.16",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Ice bags",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "38.95",
+            "amount": "38.95",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

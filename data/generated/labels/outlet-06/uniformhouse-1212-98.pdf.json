@@ -1,0 +1,85 @@
+{
+  "file_name": "outlet-06/uniformhouse-1212-98.pdf",
+  "sha256": "9e2b7efd151c3b19418ff6d3d4eb76a6050a89943b725d734e03b304a0d0e124",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L10_plain_letter",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-018",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "0.50",
+          "due": "2026-12-12"
+        }
+      ],
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Uniform House Tailoring LLC",
+          "name_ar_as_printed": null,
+          "trn": "100855541844073",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE489020719631007046609"
+        },
+        "document": {
+          "number": "UH-01920",
+          "number_normalised": "UH01920",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "50% advance, balance on delivery",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "3068.79",
+          "vat": "153.44",
+          "total": "3222.23",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Waiter apron",
+            "quantity": "23",
+            "unit": "pc",
+            "unit_price": "52.37",
+            "amount": "1204.51",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Chef jacket embroidered",
+            "quantity": "19",
+            "unit": "pc",
+            "unit_price": "98.12",
+            "amount": "1864.28",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

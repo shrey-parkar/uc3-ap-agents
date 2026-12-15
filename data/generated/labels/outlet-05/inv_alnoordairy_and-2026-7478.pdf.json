@@ -1,0 +1,93 @@
+{
+  "file_name": "outlet-05/inv_alnoordairy_and-2026-7478.pdf",
+  "sha256": "1e858aea6fcb799bd9c8d2cad53b480f6fc947d0920de468fd0eb58ccff67c3d",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-004",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-31"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Al Noor Dairy Products LLC",
+          "name_ar_as_printed": "النور لمنتجات الألبان ذ.م.م",
+          "trn": "100180961863813",
+          "address": "Shed 9, Industrial Area 6, Sharjah, UAE",
+          "bank_iban_on_document": "AE149012231996704616156"
+        },
+        "document": {
+          "number": "AND-2026-7478",
+          "number_normalised": "AND20267478",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days, end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1714.48",
+          "vat": "85.72",
+          "total": "1800.20",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Butter unsalted 500g",
+            "quantity": "28",
+            "unit": "pc",
+            "unit_price": "18.40",
+            "amount": "515.20",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Labneh 1kg",
+            "quantity": "30",
+            "unit": "tub",
+            "unit_price": "15.36",
+            "amount": "460.80",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Full cream milk 2L",
+            "quantity": "68",
+            "unit": "btl",
+            "unit_price": "10.86",
+            "amount": "738.48",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

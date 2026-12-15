@@ -1,0 +1,93 @@
+{
+  "file_name": "outlet-02/scan_0829.pdf",
+  "sha256": "7a51c58066e5b32d0c1e3d6ce1cde13c565bdaea41f8a6875a7a960a58ca0507",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2647",
+          "number_normalised": "FF2647",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "495.19",
+          "vat": "24.76",
+          "total": "519.95",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Lemons",
+            "quantity": "22",
+            "unit": "kg",
+            "unit_price": "6.91",
+            "amount": "152.02",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Tomatoes",
+            "quantity": "39",
+            "unit": "kg",
+            "unit_price": "6.98",
+            "amount": "272.22",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Lettuce iceberg",
+            "quantity": "15",
+            "unit": "pc",
+            "unit_price": "4.73",
+            "amount": "70.95",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

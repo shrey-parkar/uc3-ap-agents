@@ -1,0 +1,80 @@
+{
+  "file_name": "outlet-03/Receipt 05-12-2026.jpg",
+  "sha256": "297cbb497bf6d7dcf9e087df56a6d3d767ad26e28751f57d34f62024f135037b",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Quick Fix Plumbing",
+          "name_ar_as_printed": "كويك فيكس للسباكة",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "30-98278",
+          "number_normalised": "3098278",
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "143.01",
+          "vat": "0.00",
+          "total": "143.01",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Plumbing repair",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "105.97",
+            "amount": "105.97",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Lemons and mint",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "37.04",
+            "amount": "37.04",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

@@ -1,0 +1,80 @@
+{
+  "file_name": "outlet-03/Receipt 12-12-2026.jpg",
+  "sha256": "17c054b7af7717494a2da610467c38d24a02f5e5eb0e4e5cadbfc2717dcfe371",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Day to Day Store",
+          "name_ar_as_printed": "متجر داي تو داي",
+          "trn": "100828531413933",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "82-98235",
+          "number_normalised": "8298235",
+          "date": "2026-12-12",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "183.16",
+          "vat": "9.16",
+          "total": "192.32",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Lemons and mint",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "37.70",
+            "amount": "37.70",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Plumbing repair",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "145.46",
+            "amount": "145.46",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

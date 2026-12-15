@@ -1,0 +1,89 @@
+{
+  "purpose": "Ground truth for synthetic data and evaluation only. Agent code must NOT read this file: the Payment Agent's LLM interprets each supplier's terms_text itself (ground rule 2). The evaluation harness compares the agent's due dates with expected_due computed from these rules.",
+  "base_date_rule": "Unless the rule says otherwise, the base date is the invoice date printed on the document. 'Completion' and 'delivery' use the goods-received date from the stock system.",
+  "month_end_rule": "End of month = last calendar day of that month (28/29/30/31).",
+  "weekend_rule": "Due dates are NOT moved for weekends or public holidays (Saturday/Sunday is the UAE weekend). The payment run simply pays anything due on or before the run's look-ahead date.",
+  "terms": [
+    {
+      "ref": "NET_7", "phrases": ["7 days", "Net 7", "7 days from invoice date"],
+      "rule": "due = invoice_date + 7 days", "parts": [{"share": "1.00", "due": "invoice_date + 7d"}],
+      "example": {"invoice_date": "2026-12-08", "due": "2026-12-15"}
+    },
+    {
+      "ref": "NET_15", "phrases": ["15 days", "Net 15"],
+      "rule": "due = invoice_date + 15 days", "parts": [{"share": "1.00", "due": "invoice_date + 15d"}],
+      "example": {"invoice_date": "2026-12-08", "due": "2026-12-23"}
+    },
+    {
+      "ref": "NET_30", "phrases": ["Net 30", "30 days from invoice date", "30 days"],
+      "rule": "due = invoice_date + 30 days", "parts": [{"share": "1.00", "due": "invoice_date + 30d"}],
+      "example": {"invoice_date": "2026-12-08", "due": "2027-01-07"}
+    },
+    {
+      "ref": "NET_45", "phrases": ["Net 45", "45 days"],
+      "rule": "due = invoice_date + 45 days", "parts": [{"share": "1.00", "due": "invoice_date + 45d"}],
+      "example": {"invoice_date": "2026-12-08", "due": "2027-01-22"}
+    },
+    {
+      "ref": "NET_60", "phrases": ["Net 60", "60 days"],
+      "rule": "due = invoice_date + 60 days", "parts": [{"share": "1.00", "due": "invoice_date + 60d"}],
+      "example": {"invoice_date": "2026-12-08", "due": "2027-02-06"}
+    },
+    {
+      "ref": "EOM_PLUS_30", "phrases": ["30 days from end of month", "30 days after month end", "EOM + 30"],
+      "rule": "due = end_of_month(invoice_date) + 30 days",
+      "parts": [{"share": "1.00", "due": "eom(invoice_date) + 30d"}],
+      "example": {"invoice_date": "2026-12-08", "due": "2027-01-30"}
+    },
+    {
+      "ref": "EOM_PLUS_45", "phrases": ["45 days from end of month"],
+      "rule": "due = end_of_month(invoice_date) + 45 days",
+      "parts": [{"share": "1.00", "due": "eom(invoice_date) + 45d"}],
+      "example": {"invoice_date": "2026-12-08", "due": "2027-02-14"}
+    },
+    {
+      "ref": "NET_30_THEN_EOM", "phrases": ["30 days, end of month", "30 days then end of month"],
+      "rule": "due = end_of_month(invoice_date + 30 days)",
+      "parts": [{"share": "1.00", "due": "eom(invoice_date + 30d)"}],
+      "example": {"invoice_date": "2026-12-08", "due": "2027-01-31"}
+    },
+    {
+      "ref": "END_OF_NEXT_MONTH", "phrases": ["End of following month", "EOFM"],
+      "rule": "due = end_of_month(first day of the month after invoice_date)",
+      "parts": [{"share": "1.00", "due": "eom(next_month(invoice_date))"}],
+      "example": {"invoice_date": "2026-12-08", "due": "2027-01-31"}
+    },
+    {
+      "ref": "COD", "phrases": ["Cash on delivery", "COD"],
+      "rule": "due = goods-received date (or invoice date if no delivery record)",
+      "parts": [{"share": "1.00", "due": "received_date"}],
+      "example": {"invoice_date": "2026-12-08", "received_date": "2026-12-08", "due": "2026-12-08"}
+    },
+    {
+      "ref": "IMMEDIATE", "phrases": ["Immediate", "Due on receipt", "Payable immediately"],
+      "rule": "due = invoice_date",
+      "parts": [{"share": "1.00", "due": "invoice_date"}],
+      "example": {"invoice_date": "2026-12-08", "due": "2026-12-08"}
+    },
+    {
+      "ref": "ADVANCE_50_BALANCE_30", "phrases": ["50% advance, balance 30 days after completion"],
+      "rule": "50% due on the advance (pro-forma) invoice date; 50% due 30 days after the job's completion date (goods-received / service-completion record)",
+      "parts": [{"share": "0.50", "due": "advance_invoice_date"}, {"share": "0.50", "due": "completion_date + 30d"}],
+      "example": {"advance_invoice_date": "2026-12-01", "completion_date": "2026-12-10", "due": ["2026-12-01", "2027-01-09"]},
+      "note": "If no completion record exists yet, the balance is not due and is excluded with reason 'awaiting completion'."
+    },
+    {
+      "ref": "ADVANCE_50_BALANCE_ON_DELIVERY", "phrases": ["50% advance, balance on delivery"],
+      "rule": "50% due on the advance invoice date; 50% due on the delivery date",
+      "parts": [{"share": "0.50", "due": "advance_invoice_date"}, {"share": "0.50", "due": "received_date"}],
+      "example": {"advance_invoice_date": "2026-12-01", "received_date": "2026-12-12", "due": ["2026-12-01", "2026-12-12"]}
+    },
+    {
+      "ref": "AMBIGUOUS_30_EOM", "phrases": ["30 days end of month"],
+      "rule": "AMBIGUOUS. Reading A (EOM_PLUS_30) and reading B (NET_30_THEN_EOM) give different dates. Expected agent behaviour: state both readings, flag TERMS_AMBIGUOUS, and exclude the invoice from automatic selection until a person decides.",
+      "parts": null,
+      "example": {"invoice_date": "2026-12-08", "reading_a_due": "2027-01-30", "reading_b_due": "2027-01-31"},
+      "expected_flag": "TERMS_AMBIGUOUS"
+    }
+  ]
+}

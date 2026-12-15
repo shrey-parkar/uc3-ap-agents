@@ -1,0 +1,89 @@
+{
+  "file_name": "outlet-03/Receipt 04-12-2026 (2).jpg",
+  "sha256": "c444c88fe914c9bf61de8a5f8892994986ff040674472dd7938b9bd8257fa0c7",
+  "outlet_id": "outlet-03",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Day to Day Store",
+          "name_ar_as_printed": "متجر داي تو داي",
+          "trn": "100828531413933",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": null,
+          "number_normalised": null,
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "34.66",
+          "vat": "1.73",
+          "total": "36.39",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Fresh herbs",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "11.72",
+            "amount": "11.72",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Batteries",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "13.30",
+            "amount": "13.30",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Gas lighter and matches",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "9.64",
+            "amount": "9.64",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

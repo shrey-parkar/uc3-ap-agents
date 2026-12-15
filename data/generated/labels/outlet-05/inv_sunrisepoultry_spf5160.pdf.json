@@ -1,0 +1,82 @@
+{
+  "file_name": "outlet-05/inv_sunrisepoultry_spf5160.pdf",
+  "sha256": "3c5d1c23785f1617fb75599b3d6770a3002bcf6a9ba8eed82d0d2fe6f4368423",
+  "outlet_id": "outlet-05",
+  "split": "test",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-021",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-18"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Sunrise Poultry Farms LLC",
+          "name_ar_as_printed": "مزارع الشروق للدواجن ذ.م.م",
+          "trn": "100776428524383",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": "AE309048833588724320448"
+        },
+        "document": {
+          "number": "SPF5160",
+          "number_normalised": "SPF5160",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "15 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "2220.67",
+          "vat": "111.03",
+          "total": "2331.70",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Eggs tray 30",
+            "quantity": "19",
+            "unit": "tray",
+            "unit_price": "18.63",
+            "amount": "353.97",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Whole chicken 1.1kg",
+            "quantity": "110",
+            "unit": "pc",
+            "unit_price": "16.97",
+            "amount": "1866.70",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

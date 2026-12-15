@@ -1,0 +1,87 @@
+{
+  "file_name": "outlet-06/WhatsApp Image 2026-12-02 at 19.52.51.jpeg",
+  "sha256": "83f5451d72b3adcdd087800df00a77e04d407ac26e3a1d216079024e37cfc786",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-010",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-31"
+        }
+      ],
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Pearl Linen & Laundry Services LLC",
+          "name_ar_as_printed": "اللؤلؤة لخدمات الغسيل والمفروشات ذ.م.م",
+          "trn": "100560412284263",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE549025867802481149662"
+        },
+        "document": {
+          "number": "PL-04026",
+          "number_normalised": "PL04026",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "End of following month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1075.56",
+          "vat": "53.78",
+          "total": "1129.34",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Chef uniform wash",
+            "quantity": "78",
+            "unit": "pc",
+            "unit_price": "7.90",
+            "amount": "616.20",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Napkins wash",
+            "quantity": "464",
+            "unit": "pc",
+            "unit_price": "0.99",
+            "amount": "459.36",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

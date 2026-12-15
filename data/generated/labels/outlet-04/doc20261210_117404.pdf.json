@@ -1,0 +1,151 @@
+{
+  "file_name": "outlet-04/doc20261210_117404.pdf",
+  "sha256": "1d756eeb7bbc186ee19d90bf036841e019b27fbac77bc9c55c96398d0296852d",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-005",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Golden Crust Bakery LLC",
+          "name_ar_as_printed": "مخبز جولدن كرست ذ.م.م",
+          "trn": "100315080592343",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": "AE329047530058886915345"
+        },
+        "document": {
+          "number": "SOA-005-2612",
+          "number_normalised": "SOA0052612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "5976.86",
+          "vat": "0.00",
+          "total": "5976.86",
+          "opening_balance": "691.65",
+          "closing_balance": "5976.86"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-03",
+            "type": "payment",
+            "reference": "PMT-00029",
+            "debit": "0.00",
+            "credit": "691.65",
+            "running_balance": "0.00"
+          },
+          {
+            "date": "2026-11-06",
+            "type": "invoice",
+            "reference": "GC4505",
+            "debit": "1109.54",
+            "credit": "0.00",
+            "running_balance": "1109.54"
+          },
+          {
+            "date": "2026-11-10",
+            "type": "payment",
+            "reference": "PMT-00042",
+            "debit": "0.00",
+            "credit": "1109.54",
+            "running_balance": "0.00"
+          },
+          {
+            "date": "2026-11-22",
+            "type": "invoice",
+            "reference": "GC4509",
+            "debit": "261.37",
+            "credit": "0.00",
+            "running_balance": "261.37"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00064",
+            "debit": "0.00",
+            "credit": "261.37",
+            "running_balance": "0.00"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "invoice",
+            "reference": "GC4510",
+            "debit": "1084.36",
+            "credit": "0.00",
+            "running_balance": "1084.36"
+          },
+          {
+            "date": "2026-12-01",
+            "type": "invoice",
+            "reference": "GC4519",
+            "debit": "512.01",
+            "credit": "0.00",
+            "running_balance": "1596.37"
+          },
+          {
+            "date": "2026-12-03",
+            "type": "invoice",
+            "reference": "GC4527",
+            "debit": "1156.35",
+            "credit": "0.00",
+            "running_balance": "2752.72"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "GC4531",
+            "debit": "349.37",
+            "credit": "0.00",
+            "running_balance": "3102.09"
+          },
+          {
+            "date": "2026-12-09",
+            "type": "invoice",
+            "reference": "GC4533",
+            "debit": "1444.77",
+            "credit": "0.00",
+            "running_balance": "4546.86"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "GC4539",
+            "debit": "1430.00",
+            "credit": "0.00",
+            "running_balance": "5976.86"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

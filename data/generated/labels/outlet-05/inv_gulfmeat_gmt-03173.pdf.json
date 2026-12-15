@@ -1,0 +1,84 @@
+{
+  "file_name": "outlet-05/inv_gulfmeat_gmt-03173.pdf",
+  "sha256": "cac6dfc7af15169c26759f8291dea18e943536769c0746402d76e054a76570f1",
+  "outlet_id": "outlet-05",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-002",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-31"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Gulf Meat Trading LLC",
+          "name_ar_as_printed": "الخليج لتجارة اللحوم ذ.م.م",
+          "trn": "100071516163283",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE159026047693668995949"
+        },
+        "document": {
+          "number": "GMT/03173",
+          "number_normalised": "GMT03173",
+          "date": "2026-12-01",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – JBR Walk",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "2478.92",
+          "vat": "123.95",
+          "total": "2602.87",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Beef tenderloin",
+            "quantity": "8",
+            "unit": "kg",
+            "unit_price": "119.96",
+            "amount": "959.68",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Minced beef",
+            "quantity": "38",
+            "unit": "kg",
+            "unit_price": "39.98",
+            "amount": "1519.24",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

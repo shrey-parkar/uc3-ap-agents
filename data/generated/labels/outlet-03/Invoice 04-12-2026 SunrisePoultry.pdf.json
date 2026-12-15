@@ -1,0 +1,86 @@
+{
+  "file_name": "outlet-03/Invoice 04-12-2026 SunrisePoultry.pdf",
+  "sha256": "a61fe64ced89e0100b8c315cc9d4b44ed460c7c2bebf6b5359508d6bdd281cea",
+  "outlet_id": "outlet-03",
+  "split": "test",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "needs_review",
+      "expected_flags": [
+        "WRONG_OUTLET"
+      ],
+      "creditor_id": "CR-021",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-19"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Sunrise Poultry Farms LLC",
+          "name_ar_as_printed": "مزارع الشروق للدواجن ذ.م.م",
+          "trn": "100776428524383",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": "AE309048833588724320448"
+        },
+        "document": {
+          "number": "SPF5163",
+          "number_normalised": "SPF5163",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "15 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1758.82",
+          "vat": "87.94",
+          "total": "1846.76",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Eggs tray 30",
+            "quantity": "28",
+            "unit": "tray",
+            "unit_price": "18.42",
+            "amount": "515.76",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Whole chicken 1.1kg",
+            "quantity": "91",
+            "unit": "pc",
+            "unit_price": "13.66",
+            "amount": "1243.06",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "wrong_outlet"
+  ],
+  "notes": null
+}

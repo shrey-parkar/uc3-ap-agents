@@ -1,0 +1,89 @@
+{
+  "file_name": "outlet-02/scan_0069.jpg",
+  "sha256": "82951560c7d613ed51753f0fa2d4e00ab58efbf2c6a2b3a3a3708836dad9e0c8",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Lulu Express (fictional branch)",
+          "name_ar_as_printed": "لولو إكسبريس",
+          "trn": "100796813576223",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "61-30476",
+          "number_normalised": "6130476",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "96.81",
+          "vat": "4.84",
+          "total": "101.65",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Cleaning cloths",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "20.39",
+            "amount": "20.39",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Tape and markers",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "27.01",
+            "amount": "27.01",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Printer paper and pens",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "49.41",
+            "amount": "49.41",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

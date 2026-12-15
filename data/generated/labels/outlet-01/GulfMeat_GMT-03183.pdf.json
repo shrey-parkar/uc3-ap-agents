@@ -1,0 +1,84 @@
+{
+  "file_name": "outlet-01/GulfMeat_GMT-03183.pdf",
+  "sha256": "dba9c585597ffda9740e31e334c04ea4c8a4742a51bc6225ff10d4e4daddfb56",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-002",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-05"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Gulf Meat Trading LLC",
+          "name_ar_as_printed": "الخليج لتجارة اللحوم ذ.م.م",
+          "trn": "100071516163283",
+          "address": "Unit B-7, Al Awir, Dubai, UAE",
+          "bank_iban_on_document": "AE159026047693668995949"
+        },
+        "document": {
+          "number": "GMT/03183",
+          "number_normalised": "GMT03183",
+          "date": "2026-12-06",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "2203.62",
+          "vat": "110.18",
+          "total": "2313.80",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Minced beef",
+            "quantity": "37",
+            "unit": "kg",
+            "unit_price": "32.01",
+            "amount": "1184.37",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Beef tenderloin",
+            "quantity": "9",
+            "unit": "kg",
+            "unit_price": "113.25",
+            "amount": "1019.25",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

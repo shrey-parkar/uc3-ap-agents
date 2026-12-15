@@ -1,0 +1,71 @@
+{
+  "file_name": "outlet-04/doc20261208_184740.jpg",
+  "sha256": "2ae8becb2615187c6d113da2ff254e088beaebaac0af69bfe8b258cc668539a5",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Al Safa Hardware",
+          "name_ar_as_printed": "الصفا للأدوات",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "22-18732",
+          "number_normalised": "2218732",
+          "date": "2026-12-08",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "11.42",
+          "vat": "0.00",
+          "total": "11.42",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Fresh herbs",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "11.42",
+            "amount": "11.42",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

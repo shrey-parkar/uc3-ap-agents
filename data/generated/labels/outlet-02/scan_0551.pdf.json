@@ -1,0 +1,94 @@
+{
+  "file_name": "outlet-02/scan_0551.pdf",
+  "sha256": "c52141cedf2b28ca6d4b99c85cd24628e40b86f2664e676bd1ff5139953678a3",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L04_arabic_first",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-007",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-02-02"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Emirates Dry Foods",
+          "name_ar_as_printed": "الإمارات لتجارة المواد الغذائية الجافة ذ.م.م",
+          "trn": "100171465378003",
+          "address": "Building 6, Jebel Ali Ind. 1, Dubai, UAE",
+          "bank_iban_on_document": "AE489032736071542139248"
+        },
+        "document": {
+          "number": "EDF4060/26",
+          "number_normalised": "EDF406026",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "60 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1542.58",
+          "vat": "77.13",
+          "total": "1619.71",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Sugar 50kg",
+            "quantity": "2",
+            "unit": "bag",
+            "unit_price": "159.98",
+            "amount": "319.96",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Flour 50kg",
+            "quantity": "6",
+            "unit": "bag",
+            "unit_price": "111.25",
+            "amount": "667.50",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Pasta penne 5kg",
+            "quantity": "18",
+            "unit": "pack",
+            "unit_price": "30.84",
+            "amount": "555.12",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date",
+    "supplier_name_variant"
+  ],
+  "notes": null
+}

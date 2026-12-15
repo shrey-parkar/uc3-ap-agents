@@ -1,0 +1,11 @@
+# Phase 2 synthetic-data generator. Versions used to produce the delivered set;
+# other versions still work but may produce different bytes (labels are always rebuilt together).
+reportlab==5.0.1
+arabic-reshaper==3.1.0
+python-bidi==0.6.12
+pymupdf==2.2
+opencv-python-headless==5.0.0.93
+numpy==2.5.3
+pikepdf==10.16.0
+pillow==13.0.0.post1
+pillow-heif==1.9.0

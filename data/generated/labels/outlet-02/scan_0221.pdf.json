@@ -1,0 +1,86 @@
+{
+  "file_name": "outlet-02/scan_0221.pdf",
+  "sha256": "fc2f024b3f3db3aba588a156c2da446a0021046a53e36c6ee9372732a3bb3468",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L06_thermal_receipt",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "Fresh Lemon Stall – Waterfront Market",
+          "name_ar_as_printed": "كشك الليمون – سوق الواجهة البحرية",
+          "trn": null,
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "80-32385",
+          "number_normalised": "8032385",
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "73.31",
+          "vat": "0.00",
+          "total": "73.31",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Batteries",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "19.49",
+            "amount": "19.49",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 2,
+            "description": "Lemons and mint",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "23.16",
+            "amount": "23.16",
+            "vat_rate": "0.00"
+          },
+          {
+            "line_no": 3,
+            "description": "Bread rolls urgent",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "30.66",
+            "amount": "30.66",
+            "vat_rate": "0.00"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

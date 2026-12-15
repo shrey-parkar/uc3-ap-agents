@@ -1,0 +1,127 @@
+{
+  "file_name": "outlet-02/scan_0409.pdf",
+  "sha256": "8797b3e4d5b3ecbb149f0b4461218af36e9a7904494dcc4d3a85eba5e3a285df",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L08_statement",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_statement",
+      "expected_status": "not_payable",
+      "expected_flags": [],
+      "creditor_id": "CR-003",
+      "duplicate_of": null,
+      "expected_due": null,
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_statement",
+        "supplier": {
+          "name_as_printed": "Blue Ocean Seafood LLC",
+          "name_ar_as_printed": null,
+          "trn": "100757511187273",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE829033114122351911769"
+        },
+        "document": {
+          "number": "SOA-003-2612",
+          "number_normalised": "SOA0032612",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC (all outlets)",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": {
+            "from": "2026-11-01",
+            "to": "2026-12-10"
+          }
+        },
+        "amounts": {
+          "subtotal": "10171.68",
+          "vat": "0.00",
+          "total": "10171.68",
+          "opening_balance": "9255.05",
+          "closing_balance": "10171.68"
+        },
+        "lines": [],
+        "field_confidence": {},
+        "statement_lines": [
+          {
+            "date": "2026-11-03",
+            "type": "payment",
+            "reference": "PMT-00027",
+            "debit": "0.00",
+            "credit": "5083.42",
+            "running_balance": "4171.63"
+          },
+          {
+            "date": "2026-11-10",
+            "type": "payment",
+            "reference": "PMT-00038",
+            "debit": "0.00",
+            "credit": "4171.63",
+            "running_balance": "0.00"
+          },
+          {
+            "date": "2026-11-13",
+            "type": "invoice",
+            "reference": "BO2547/26",
+            "debit": "1026.94",
+            "credit": "0.00",
+            "running_balance": "1026.94"
+          },
+          {
+            "date": "2026-11-23",
+            "type": "invoice",
+            "reference": "BO2552/26",
+            "debit": "2454.22",
+            "credit": "0.00",
+            "running_balance": "3481.16"
+          },
+          {
+            "date": "2026-11-24",
+            "type": "payment",
+            "reference": "PMT-00060",
+            "debit": "0.00",
+            "credit": "1026.94",
+            "running_balance": "2454.22"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "invoice",
+            "reference": "BO2556/26",
+            "debit": "2671.18",
+            "credit": "0.00",
+            "running_balance": "5125.40"
+          },
+          {
+            "date": "2026-12-06",
+            "type": "invoice",
+            "reference": "BO2557/26",
+            "debit": "1174.04",
+            "credit": "0.00",
+            "running_balance": "6299.44"
+          },
+          {
+            "date": "2026-12-10",
+            "type": "invoice",
+            "reference": "BO2565/26",
+            "debit": "3872.24",
+            "credit": "0.00",
+            "running_balance": "10171.68"
+          }
+        ]
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

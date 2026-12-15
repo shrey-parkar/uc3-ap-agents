@@ -1,0 +1,94 @@
+{
+  "file_name": "outlet-04/doc20261209_125185.jpg",
+  "sha256": "6af0238f9165daf264db722f42b0085a276aff5de48ec1f77a1fe6d35c452e2d",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-011",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-08"
+        }
+      ],
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "PackRight Packaging LLC",
+          "name_ar_as_printed": null,
+          "trn": "100961114142783",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE929034876706833408536"
+        },
+        "document": {
+          "number": "PR7343/26",
+          "number_normalised": "PR734326",
+          "date": "2026-12-09",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "Net 30",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "943.42",
+          "vat": "47.17",
+          "total": "990.59",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Paper bags kraft",
+            "quantity": "5",
+            "unit": "case",
+            "unit_price": "54.67",
+            "amount": "273.35",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Cling film 45cm",
+            "quantity": "4",
+            "unit": "roll",
+            "unit_price": "19.94",
+            "amount": "79.76",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Takeaway box large",
+            "quantity": "7",
+            "unit": "case",
+            "unit_price": "84.33",
+            "amount": "590.31",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

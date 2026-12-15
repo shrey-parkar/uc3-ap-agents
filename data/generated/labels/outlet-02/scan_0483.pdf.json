@@ -1,0 +1,93 @@
+{
+  "file_name": "outlet-02/scan_0483.pdf",
+  "sha256": "c0e016ef593b187207489288bff5ac95cec369fff5a58fd4e9470af309d65d6f",
+  "outlet_id": "outlet-02",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2691",
+          "number_normalised": "FF2691",
+          "date": "2026-12-05",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "316.44",
+          "vat": "15.82",
+          "total": "332.26",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Lettuce iceberg",
+            "quantity": "31",
+            "unit": "pc",
+            "unit_price": "3.58",
+            "amount": "110.98",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Parsley bunch",
+            "quantity": "42",
+            "unit": "bunch",
+            "unit_price": "1.63",
+            "amount": "68.46",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Cucumber",
+            "quantity": "25",
+            "unit": "kg",
+            "unit_price": "5.48",
+            "amount": "137.00",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

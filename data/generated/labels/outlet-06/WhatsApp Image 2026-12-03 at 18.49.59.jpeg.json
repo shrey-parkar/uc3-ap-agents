@@ -1,0 +1,94 @@
+{
+  "file_name": "outlet-06/WhatsApp Image 2026-12-03 at 18.49.59.jpeg",
+  "sha256": "d5a1b091060cd873683fdefa1c5e2ac6c7c514d3dcc79e5db28cd2eedf6d5f30",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": "L03_vat_per_line",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-022",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Oasis Fruits & Juices LLC",
+          "name_ar_as_printed": "الواحة للفواكه والعصائر ذ.م.م",
+          "trn": "100392662719793",
+          "address": "Warehouse 41, Mussafah M-12, Abu Dhabi, UAE",
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "OFJ-01183",
+          "number_normalised": "OFJ01183",
+          "date": "2026-12-03",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Sharjah Al Majaz",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "499.66",
+          "vat": "24.98",
+          "total": "524.64",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Fresh orange juice 1L",
+            "quantity": "22",
+            "unit": "btl",
+            "unit_price": "11.36",
+            "amount": "249.92",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Watermelon",
+            "quantity": "22",
+            "unit": "kg",
+            "unit_price": "2.93",
+            "amount": "64.46",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Mango fresh",
+            "quantity": "12",
+            "unit": "kg",
+            "unit_price": "15.44",
+            "amount": "185.28",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

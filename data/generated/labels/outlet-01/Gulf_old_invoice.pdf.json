@@ -1,0 +1,17 @@
+{
+  "file_name": "outlet-01/Gulf_old_invoice.pdf",
+  "sha256": "21949d15422c53675f371401218e7189f802a1988d13684c974386fcf8311726",
+  "outlet_id": "outlet-01",
+  "split": "test",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "rejected",
+    "reason_code": "damaged"
+  },
+  "segments": [],
+  "seeded_problems": [
+    "corrupted_file"
+  ],
+  "notes": null
+}

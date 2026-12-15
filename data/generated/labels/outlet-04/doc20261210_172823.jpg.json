@@ -1,0 +1,105 @@
+{
+  "file_name": "outlet-04/doc20261210_172823.jpg",
+  "sha256": "5466ef993db47355f8683d9548c4ae8583e81933f74f64c924960a18feefd262",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "phone_photo",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-003",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-25"
+        }
+      ],
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Blue Ocean Seafood LLC",
+          "name_ar_as_printed": null,
+          "trn": "100757511187273",
+          "address": "Office 305, Ras Al Khor, Dubai, UAE",
+          "bank_iban_on_document": "AE829033114122351911769"
+        },
+        "document": {
+          "number": "BO2565/26",
+          "number_normalised": "BO256526",
+          "date": "2026-12-10",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "15 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "3687.85",
+          "vat": "184.39",
+          "total": "3872.24",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Hammour fillet",
+            "quantity": "8",
+            "unit": "kg",
+            "unit_price": "89.00",
+            "amount": "712.00",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Calamari rings",
+            "quantity": "16",
+            "unit": "kg",
+            "unit_price": "30.19",
+            "amount": "483.04",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Shrimps 21/25",
+            "quantity": "17",
+            "unit": "kg",
+            "unit_price": "56.38",
+            "amount": "958.46",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 4,
+            "description": "Salmon fillet",
+            "quantity": "15",
+            "unit": "kg",
+            "unit_price": "102.29",
+            "amount": "1534.35",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "invoiced_not_received"
+  ],
+  "notes": null
+}

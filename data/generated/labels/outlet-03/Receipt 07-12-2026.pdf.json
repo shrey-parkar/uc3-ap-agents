@@ -1,0 +1,80 @@
+{
+  "file_name": "outlet-03/Receipt 07-12-2026.pdf",
+  "sha256": "2aba5ca14322400edad64959b6c108119247080edd2c20a81c7aedaace2b0db0",
+  "outlet_id": "outlet-03",
+  "split": "test",
+  "layout": "L06_thermal_receipt",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "petty_cash_receipt",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": null,
+      "duplicate_of": null,
+      "expected_due": null,
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "petty_cash_receipt",
+        "supplier": {
+          "name_as_printed": "City Stationery",
+          "name_ar_as_printed": "قرطاسية المدينة",
+          "trn": "100800242984453",
+          "address": null,
+          "bank_iban_on_document": null
+        },
+        "document": {
+          "number": "31-24652",
+          "number_normalised": "3124652",
+          "date": "2026-12-07",
+          "currency": "AED",
+          "addressed_to": null,
+          "references_invoice_no": null,
+          "payment_terms_as_printed": null,
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "49.60",
+          "vat": "2.48",
+          "total": "52.08",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Tape and markers",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "28.47",
+            "amount": "28.47",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Batteries",
+            "quantity": "1",
+            "unit": null,
+            "unit_price": "21.13",
+            "amount": "21.13",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

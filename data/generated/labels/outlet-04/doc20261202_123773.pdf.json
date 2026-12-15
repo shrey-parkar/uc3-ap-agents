@@ -1,0 +1,91 @@
+{
+  "file_name": "outlet-04/doc20261202_123773.pdf",
+  "sha256": "f2dfd279cec93a48248afe6ff3718188634be421753582dc54428e65bf2002dd",
+  "outlet_id": "outlet-04",
+  "split": "build",
+  "layout": "L02_modern_en",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-021",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-17"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Sunrise Poultry Farms LLC",
+          "name_ar_as_printed": "مزارع الشروق للدواجن ذ.م.م",
+          "trn": "100776428524383",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": "AE309048833588724320448"
+        },
+        "document": {
+          "number": "SPF5154",
+          "number_normalised": "SPF5154",
+          "date": "2026-12-02",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Abu Dhabi Corniche",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "15 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1808.69",
+          "vat": "90.43",
+          "total": "1899.12",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Eggs tray 30",
+            "quantity": "20",
+            "unit": "tray",
+            "unit_price": "15.95",
+            "amount": "319.00",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Chicken thighs boneless",
+            "quantity": "20",
+            "unit": "kg",
+            "unit_price": "25.19",
+            "amount": "503.80",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Whole chicken 1.1kg",
+            "quantity": "59",
+            "unit": "pc",
+            "unit_price": "16.71",
+            "amount": "985.89",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

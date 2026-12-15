@@ -1,0 +1,93 @@
+{
+  "file_name": "outlet-01/FreshFarms_FF-2697.pdf",
+  "sha256": "ef40f675e39af9a75a0d51681a251b85976bbdba8b1f8183140be29ef8736ccb",
+  "outlet_id": "outlet-01",
+  "split": "build",
+  "layout": "L01_bilingual_classic",
+  "visual": "digital",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-001",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2027-01-30"
+        }
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Fresh Farms Vegetables LLC",
+          "name_ar_as_printed": "مزارع فريش للخضروات ذ.م.م",
+          "trn": "100089615131033",
+          "address": "Plot 22, Al Qusais Industrial 2, Dubai, UAE",
+          "bank_iban_on_document": "AE729016381800645489201"
+        },
+        "document": {
+          "number": "FF-2697",
+          "number_normalised": "FF2697",
+          "date": "2026-12-06",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Dubai Marina",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "30 days from end of month",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "394.94",
+          "vat": "19.75",
+          "total": "414.69",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Parsley bunch",
+            "quantity": "32",
+            "unit": "bunch",
+            "unit_price": "1.11",
+            "amount": "35.52",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Cucumber",
+            "quantity": "14",
+            "unit": "kg",
+            "unit_price": "5.33",
+            "amount": "74.62",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 3,
+            "description": "Bell pepper mix",
+            "quantity": "20",
+            "unit": "kg",
+            "unit_price": "14.24",
+            "amount": "284.80",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [
+    "ambiguous_date"
+  ],
+  "notes": null
+}

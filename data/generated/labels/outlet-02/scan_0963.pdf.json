@@ -1,0 +1,85 @@
+{
+  "file_name": "outlet-02/scan_0963.pdf",
+  "sha256": "8edc1e2c55e5815a4c9a68203a408ec4968e41eaa62c2d59aed407876471ebd0",
+  "outlet_id": "outlet-02",
+  "split": "test",
+  "layout": "L02_modern_en",
+  "visual": "scanned",
+  "intake_expected": {
+    "result": "accepted",
+    "reason_code": null
+  },
+  "segments": [
+    {
+      "segment_no": 1,
+      "pages": [
+        1
+      ],
+      "category": "supplier_invoice",
+      "expected_status": "extracted",
+      "expected_flags": [],
+      "creditor_id": "CR-021",
+      "duplicate_of": null,
+      "expected_due": [
+        {
+          "share": "1.00",
+          "due": "2026-12-19"
+        }
+      ],
+      "acceptable_statuses": [
+        "needs_review"
+      ],
+      "fields": {
+        "schema_version": "1.0",
+        "category": "supplier_invoice",
+        "supplier": {
+          "name_as_printed": "Sunrise Poultry Farms LLC",
+          "name_ar_as_printed": "مزارع الشروق للدواجن ذ.م.م",
+          "trn": "100776428524383",
+          "address": "Block C, Dubai Investments Park, Dubai, UAE",
+          "bank_iban_on_document": "AE309048833588724320448"
+        },
+        "document": {
+          "number": "SPF5161",
+          "number_normalised": "SPF5161",
+          "date": "2026-12-04",
+          "currency": "AED",
+          "addressed_to": "Al Bahar Restaurants Group LLC – Downtown",
+          "references_invoice_no": null,
+          "payment_terms_as_printed": "15 days",
+          "statement_period": null
+        },
+        "amounts": {
+          "subtotal": "1403.64",
+          "vat": "70.18",
+          "total": "1473.82",
+          "opening_balance": null,
+          "closing_balance": null
+        },
+        "lines": [
+          {
+            "line_no": 1,
+            "description": "Whole chicken 1.1kg",
+            "quantity": "72",
+            "unit": "pc",
+            "unit_price": "14.72",
+            "amount": "1059.84",
+            "vat_rate": "0.05"
+          },
+          {
+            "line_no": 2,
+            "description": "Eggs tray 30",
+            "quantity": "20",
+            "unit": "tray",
+            "unit_price": "17.19",
+            "amount": "343.80",
+            "vat_rate": "0.05"
+          }
+        ],
+        "field_confidence": {}
+      }
+    }
+  ],
+  "seeded_problems": [],
+  "notes": null
+}

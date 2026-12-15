@@ -1,0 +1,17 @@
+{
+  "file_name": "outlet-06/WhatsApp Image 2026-12-06 at 9.15.02.png",
+  "sha256": "f95c97e9fd8d8b2b830a87dfeb3c5cba53087d89302728c43d988c73e42de303",
+  "outlet_id": "outlet-06",
+  "split": "build",
+  "layout": null,
+  "visual": "none",
+  "intake_expected": {
+    "result": "rejected",
+    "reason_code": "resolution"
+  },
+  "segments": [],
+  "seeded_problems": [
+    "tiny_image"
+  ],
+  "notes": null
+}

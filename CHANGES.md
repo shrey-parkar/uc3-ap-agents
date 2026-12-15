@@ -1,5 +1,38 @@
 # Changes
 
+## 0.4.1 (16 Dec 2026): keys mode (works without role assignments)
+
+The team has Contributor only, and role assignments from an admin are not available yet. Keys mode
+lets everything run without them. It is a switch, so going back to identities later changes no code.
+
+**Added**
+- `UC3_AUTH_MODE` in `infra/config.env` (`keys` now, `identity` later). Bicep param `authMode`.
+- Keys mode in `infra/modules/containerapps.bicep`: the deployment reads each service key itself
+  (`listKeys`) and stores it as a Container Apps secret of only the apps that need it (web and mocks:
+  registry only; api: storage + login key; invoice: storage, models, Document Intelligence; payment:
+  storage, models, email; follow-up: storage, email). The invoice job's queue trigger uses the storage
+  connection secret. Keys never appear in outputs, files or the repository.
+- Container registry admin login on in keys mode (apps pull images without AcrPull).
+- `services/common/uc3common/auth.py`: one place that picks identity or key for Storage, the models,
+  Document Intelligence and ACS email (HMAC-signed requests). SQL always uses the identity.
+- `scripts/rotate-keys.sh`: renews every key the apps use and redeploys (`--jwt` also renews the
+  login signing key).
+- `tests/test_keys_mode.py`: which app gets which key, key reads only in keys mode, no keys in outputs,
+  settings or logs, request signing, script behaviour.
+
+**Changed**
+- `deploy.sh`: in keys mode it checks the AI resources accept keys, keeps the existing login signing
+  key (or creates one), and no longer requires role assignments before `apps`.
+- `set-secrets.sh`: in keys mode lists each app's secrets by name instead of using Key Vault.
+- `status.sh`: shows the sign-in mode; `--prove` reads the result with the storage key in keys mode.
+- `roles.sh`: says role assignments are not needed in keys mode (`--emit` still works for later).
+- API deep check: "login-key" (Key Vault in identity mode, Container Apps secret in keys mode).
+- Docs: `DEPLOYMENT.md` (keys mode section and limitation), `PROJECT_CONTEXT.md`.
+
+**After applying this release** (Cloud Shell): `./scripts/deploy.sh infra --what-if`,
+`./scripts/deploy.sh infra`, `./scripts/deploy.sh images`, `./scripts/set-secrets.sh`,
+`./scripts/deploy.sh apps`, `./scripts/set-admin-password.sh`, `./scripts/status.sh --prove`.
+
 ## 0.4.0 (16 Dec 2026): database rebuilt as 20 tables
 
 The team asked for at most 20 tables. The 40-table design is replaced by the 20-table design in

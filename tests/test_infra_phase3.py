@@ -75,7 +75,7 @@ def test_no_role_assignments_in_bicep(arm):
 def test_security_settings_in_source():
     text = {p.name: p.read_text() for p in (INFRA / "modules").glob("*.bicep")}
     assert "azureADOnlyAuthentication: true" in text["sql.bicep"]
-    assert "adminUserEnabled: false" in text["acr.bicep"]
+    assert "param adminUserEnabled bool = false" in text["acr.bicep"]  # on only in keys mode
     assert "enableRbacAuthorization: true" in text["keyvault.bicep"]
     assert "allowBlobPublicAccess: false" in text["storage.bicep"]
     assert "minimumTlsVersion: 'TLS1_2'" in text["storage.bicep"]

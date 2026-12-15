@@ -31,6 +31,14 @@ param enableEventGrid bool = true
 param useAcrImages bool = false
 param imageTag string = 'latest'
 
+@description('identity = apps use managed identities + role assignments; keys = apps use service keys kept as Container Apps secrets (no role assignments needed).')
+@allowed([ 'identity', 'keys' ])
+param authMode string = 'identity'
+
+@description('Keys mode only: the login (JWT) signing key. deploy.sh reuses the current one or creates a new one; never stored in the repository.')
+@secure()
+param jwtSigningKey string = ''
+
 @description('Semicolon-separated addresses that may receive email.')
 param emailAllowList string = ''
 
@@ -89,7 +97,7 @@ module kv 'modules/keyvault.bicep' = {
 
 module acr 'modules/acr.bicep' = {
   name: 'acr'
-  params: { prefix: prefix, suffix: suffix, location: location, tags: tags }
+  params: { prefix: prefix, suffix: suffix, location: location, tags: tags, adminUserEnabled: authMode == 'keys' }
 }
 
 module acs 'modules/acs.bicep' = {
@@ -106,7 +114,13 @@ module apps 'modules/containerapps.bicep' = {
     workspaceName: mon.outputs.workspaceName
     appInsightsConnectionString: mon.outputs.appInsightsConnectionString
     useAcrImages: useAcrImages
+    acrName: acr.outputs.name
     acrLoginServer: acr.outputs.loginServer
+    authMode: authMode
+    jwtSigningKey: jwtSigningKey
+    foundryName: foundryName
+    docIntelName: docIntelName
+    acsName: acs.outputs.name
     imageTag: imageTag
     identities: {
       web: ids.outputs.web
@@ -157,5 +171,6 @@ output identityNames object = {
   followup: ids.outputs.followup.name
 }
 output eventGridEnabled bool = enableEventGrid
+output authMode string = authMode
 output useAcrImages bool = useAcrImages
 output imageTag string = imageTag

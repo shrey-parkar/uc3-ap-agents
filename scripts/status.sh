@@ -11,6 +11,7 @@ show_status() {
   step "Deployment"
   printf '   %-16s %s\n' "Web" "$(out webUrl)" "API" "$(out apiUrl)" \
     "Images" "$( [ "$(out useAcrImages)" = "True" ] && echo "ours ($(out imageTag))" || echo "placeholder (run deploy.sh images, then apps)")" \
+    "Sign-in mode" "$(out authMode)" \
     "Event Grid" "$( [ "$(out eventGridEnabled)" = "True" ] && echo on || echo "off (provider not registered yet)")" \
     "Email sender" "$(out emailSender)"
 
@@ -49,14 +50,15 @@ prove() {
   step "Result"
   local file; file="$(mktemp)"
   if az storage blob download --account-name "$(out storageName)" -c outputs -n _proof/latest.json \
-       -f "$file" --auth-mode login -o none --only-show-errors 2>/dev/null; then
+       -f "$file" --auth-mode "$(keys_mode && echo key || echo login)" -o none --only-show-errors 2>/dev/null; then
     python3 - "$file" <<'PY'
 import json, sys
 r = json.load(open(sys.argv[1]))
 icons = {"ok": "✅", "failed": "❌", "skipped": "⏭️ "}
 for s in r["steps"]:
     print(f"   {icons.get(s['status'], '?')} {s['step']:<26} {s['detail']}")
-print(f"\n   ran {r['ran_at']} · images {r['image_tag']} · tokens {r['tokens_in']} in / {r['tokens_out']} out · ₹{r['cost_inr']}")
+print(f"\n   sign-in mode {r.get('auth_mode', 'identity')}")
+print(f"   ran {r['ran_at']} · images {r['image_tag']} · tokens {r['tokens_in']} in / {r['tokens_out']} out · ₹{r['cost_inr']}")
 print("\n   " + ("✅ PROOF PASSED" if r["passed"] else "❌ PROOF FAILED: send this output to the project team"))
 PY
   else

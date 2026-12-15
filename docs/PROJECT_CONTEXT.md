@@ -3,7 +3,7 @@
 > **For any AI assistant or new teammate.** Read this whole file before writing code, answering design
 > questions or planning work. It records what the project is, every decision already made and why,
 > what is deployed in Azure, how work is released, and what comes next.
-> State as of **16 Dec 2026, release 0.4.0**. If the repository's `VERSION` is newer, read `CHANGES.md`
+> State as of **16 Dec 2026, release 0.4.1**. If the repository's `VERSION` is newer, read `CHANGES.md`
 > for what changed since.
 
 ---
@@ -110,7 +110,7 @@ in the database and capped per day in the app.
 - Repository: **`github.com/shrey-parkar/uc3-ap-agents`** (private).
 - Releases so far: 0.1.0 (Phase 1), 0.2.0 (Phase 2), **0.2.1** (baseline committed to GitHub),
   **0.3.0** (Phase 3 infrastructure), **0.3.1** (fixes from the first real deployment), **0.4.0** (database
-  rebuilt as 20 tables). See `CHANGES.md`.
+  rebuilt as 20 tables), **0.4.1** (keys mode: runs without role assignments). See `CHANGES.md`.
 - Each release is a full-snapshot zip, without `data/generated/uploads/` (rebuild with
   `python tools/gen/build.py`, byte-identical). Apply with `docs/UPDATING.md` (rsync `--delete`, commit,
   push). Hand edits not sent back are overwritten by the next release.
@@ -133,6 +133,10 @@ so parallel work agrees. Each person should understand and be able to explain th
 ---
 
 ## 4. Locked decisions
+
+- **Keys mode (0.4.1):** with only Contributor and no role assignments, apps use service keys as
+  Container Apps secrets (each app only its own; SQL still identity-only). Switch back with
+  `UC3_AUTH_MODE="identity"`. Rotate with `scripts/rotate-keys.sh` after the demo.
 
 | Area | Decision | Why / rejected alternative |
 |---|---|---|
@@ -235,13 +239,14 @@ one bank line failed (Al Bayan Gas, account closed).
 |---|---|---|
 | Preflight | `./scripts/preflight.sh` | ✅ 9/10 providers; **Microsoft.EventGrid not registered** |
 | Infrastructure (34 resources) | `./scripts/deploy.sh infra` | ✅ deployed, Event Grid trigger skipped |
-| Database | `./scripts/migrate.sh` | ✅ was 40 tables (0.3.1). **0.4.0: run `reset-db.sh` then `migrate.sh` → 20 tables**, 25 suppliers, 10 users, 222 history invoices, 888 GRN lines (369 GRNs), 5 identity DB users |
+| Database | `reset-db.sh` + `./scripts/migrate.sh` | ✅ **20 tables** (0.4.0), 25 suppliers, 10 users, 222 history invoices, 888 GRN lines (369 GRNs), 5 identity DB users |
 | Role file for admin | `./scripts/roles.sh --emit` → `roles-for-admin.sh` | ✅ **27 assignments**, sent to Ananya |
-| Images | `./scripts/deploy.sh images` | ✅ 4 images, tag `40259f47`; **rebuild after 0.4.0** (apps use the new table names) |
-| Role assignments | `bash roles-for-admin.sh` (by Ananya) | ⏳ **waiting** (Shrey is Contributor and cannot assign roles) |
+| Images | `./scripts/deploy.sh images` | ✅ rebuilt for 0.4.0; **rebuild again after 0.4.1** |
+| Sign-in mode | `UC3_AUTH_MODE` in `infra/config.env` | **keys** (0.4.1): runs without role assignments; a documented limitation. Role file (27 assignments) still with Ananya; if she runs it, switch to `identity` |
 | Register Event Grid | `az provider register -n Microsoft.EventGrid` (by Ananya) | ⏳ waiting; then re-run `deploy.sh infra` |
-| JWT key | `./scripts/set-secrets.sh` | after roles |
-| Switch apps to our images | `./scripts/deploy.sh apps` | after roles |
+| Keys mode in place | `./scripts/deploy.sh infra` (after `--what-if`), `deploy.sh images` | next (0.4.1) |
+| JWT key | `./scripts/set-secrets.sh` (keys mode: lists secrets) | after infra |
+| Switch apps to our images | `./scripts/deploy.sh apps` | after images |
 | Admin password | `./scripts/set-admin-password.sh` (login `admin@uc3-demo.test`) | after apps |
 | Proof | `./scripts/status.sh --prove` | after apps; Phase 3 finish line |
 | Email allow-list | `UC3_EMAIL_ALLOW_LIST` in `infra/config.env` | **empty**: need 3 team inboxes |
@@ -459,9 +464,10 @@ reset, with extras (Arabic supplier, bad file, ambiguous terms, cost dashboard).
 
 ## 20. Open questions and pending actions
 
-- **Ananya:** run `roles-for-admin.sh` (27 assignments); register Microsoft.EventGrid. (She said RBAC
+- **Ananya:** (optional now, keys mode runs without it) run `roles-for-admin.sh` (27 assignments); register Microsoft.EventGrid
+  (needed for the automatic upload trigger; until then Phase 5's API puts the queue message itself). (She said RBAC
   Administrator cannot be given on the resource group; running our script was accepted to try.)
-- **Team:** confirm the 20-table design; assign workstreams; GitHub usernames (add as collaborators);
+- **Team:** assign workstreams; GitHub usernames (add as collaborators);
   work emails for `UC3_DEVELOPERS`; 3 inboxes for `UC3_EMAIL_ALLOW_LIST`; second SQL admin if teammates
   run migrations.
 - **Uttam:** validator counts as validation?; weekly vs monthly demo batch (assumed weekly + setting);

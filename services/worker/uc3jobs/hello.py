@@ -16,12 +16,13 @@ log = logging.getLogger(__name__)
 def invoice_agent(settings: Settings) -> int:
     """Take every waiting message, log which blob it is about, record it, delete it."""
     from azure.storage.queue import QueueClient
-    from uc3common.identity import credential
+    from uc3common.auth import storage_credential
     from uc3common.sql import connect
 
     from .events import parse_blob_created
 
-    queue = QueueClient(settings.queue_url, settings.queue_name, credential=credential())
+    queue = QueueClient(settings.queue_url, settings.queue_name,
+                        credential=storage_credential(settings.storage_account))
     handled = rejected = 0
     with connect(settings) as conn:
         run_id = audit.start_run(conn, "invoice_agent", "queue")

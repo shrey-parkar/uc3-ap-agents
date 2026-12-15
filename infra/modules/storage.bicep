@@ -1,7 +1,7 @@
 // Storage account: 4 private Blob containers + the intake queue and its poison queue.
-// Apps reach it only with managed identities. Shared-key access stays enabled for now because
-// the Event Grid → queue delivery uses it; turning it off needs a role for Event Grid's own
-// identity (planned once role assignments are available).
+// Identity mode: apps reach it with managed identities. Keys mode: apps use the account key, kept
+// as a Container Apps secret. Shared-key access stays enabled for both (Event Grid → queue delivery
+// and keys mode need it); turning it off needs role assignments.
 
 @minLength(3)
 param prefix string

@@ -51,6 +51,24 @@ signed_in_user() { # prints "<objectId> <upn>"
   az ad signed-in-user show --query "[id, userPrincipalName]" -o tsv --only-show-errors | paste -sd' '
 }
 
+# identity | keys (infra/config.env). Keys mode: apps use service keys kept as Container Apps secrets.
+auth_mode() {
+  case "${UC3_AUTH_MODE:-identity}" in
+    identity|keys) echo "${UC3_AUTH_MODE:-identity}" ;;
+    *) die "UC3_AUTH_MODE in infra/config.env must be 'identity' or 'keys' (now '${UC3_AUTH_MODE}')." ;;
+  esac
+}
+keys_mode() { [ "$(auth_mode)" = "keys" ]; }
+
+# Keys mode needs key access switched on for the two AI resources (it is on by default).
+check_key_access() {
+  local name disabled
+  for name in "$UC3_FOUNDRY_NAME" "$UC3_DOCINT_NAME"; do
+    disabled="$(az cognitiveservices account show -g "$UC3_RG" -n "$name" --query properties.disableLocalAuth -o tsv --only-show-errors 2>/dev/null || true)"
+    [ "$disabled" != "true" ] || die "$name has key access switched off (disableLocalAuth). Keys mode needs it on: portal → $name → Keys and Endpoint, or ask the project team."
+  done
+}
+
 provider_registered() {
   [ "$(az provider show -n "$1" --query registrationState -o tsv --only-show-errors 2>/dev/null)" = "Registered" ]
 }

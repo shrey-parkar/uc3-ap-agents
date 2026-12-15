@@ -1,4 +1,4 @@
-"""Thin REST clients for the models and Document Intelligence, using Entra tokens only."""
+"""Thin REST clients for the models and Document Intelligence (Entra token or key: see uc3common.auth)."""
 from __future__ import annotations
 
 import time
@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import requests
 
-from uc3common.identity import SCOPE_COGNITIVE, bearer
+from uc3common.auth import docint_headers, openai_headers
 
 DOCINT_API_VERSION = "2024-11-30"
 
@@ -38,7 +38,7 @@ def ask(base_url: str, deployment: str, prompt: str, client_id: str | None = Non
     started = time.perf_counter()
     resp = requests.post(
         base_url.rstrip("/") + "/responses",
-        headers={"Authorization": f"Bearer {bearer(SCOPE_COGNITIVE, client_id)}"},
+        headers=openai_headers(client_id),
         json={"model": deployment, "input": prompt, "reasoning": {"effort": effort},
               "max_output_tokens": max_output_tokens},
         timeout=timeout,
@@ -50,7 +50,7 @@ def ask(base_url: str, deployment: str, prompt: str, client_id: str | None = Non
 
 def analyze_read(endpoint: str, pdf: bytes, client_id: str | None = None, timeout_s: int = 120) -> dict:
     """Run the prebuilt-read model and return {'pages': n, 'chars': n}."""
-    headers = {"Authorization": f"Bearer {bearer(SCOPE_COGNITIVE, client_id)}"}
+    headers = docint_headers(client_id)
     url = f"{endpoint.rstrip('/')}/documentintelligence/documentModels/prebuilt-read:analyze"
     resp = requests.post(url, params={"api-version": DOCINT_API_VERSION},
                          headers={**headers, "Content-Type": "application/pdf"}, data=pdf, timeout=60)

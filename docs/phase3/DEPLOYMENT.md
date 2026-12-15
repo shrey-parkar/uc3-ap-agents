@@ -70,7 +70,23 @@ you as its Entra admin (no SQL password exists), Key Vault, a container registry
 Services Email with an Azure-managed sender domain, and the Container Apps environment with 4 apps
 and 4 jobs.
 
-## 5. Role assignments (you or your admin)
+## 5. Role assignments (you or your admin), or keys mode
+
+`infra/config.env` has a switch, **`UC3_AUTH_MODE`**:
+
+| | `identity` | `keys` (current setting) |
+|---|---|---|
+| How apps reach Storage, models, Document Intelligence, email, registry | managed identities + role assignments | service keys, kept as Container Apps secrets |
+| Needs an admin | yes, once (this step) | no: Contributor is enough |
+| SQL | managed identities | managed identities (same) |
+| Login signing key | Key Vault | Container Apps secret of the API |
+
+**Keys mode: skip this step.** `deploy.sh` reads each key inside Azure (the deployment's own
+`listKeys`) and gives each app only the keys it needs (see the table in "Keys mode" below). To
+switch back later: set `UC3_AUTH_MODE="identity"`, have the roles assigned (below), then run
+`./scripts/deploy.sh infra`, `./scripts/set-secrets.sh`, `./scripts/deploy.sh apps`.
+
+**Identity mode:**
 
 ```bash
 ./scripts/roles.sh --dry-run    # shows every assignment; changes nothing
@@ -89,7 +105,9 @@ assignments, only inside this resource group. Roles can take **up to 10 minutes*
 ```bash
 ./scripts/set-secrets.sh
 ```
-Creates 64 random bytes directly in Key Vault. The value is never shown.
+Identity mode: creates 64 random bytes directly in Key Vault. The value is never shown.
+Keys mode: nothing to create (deploy.sh keeps the key as a secret of the API app); the script lists
+which secrets each app has, by name only.
 
 ## 7. The database
 
@@ -143,6 +161,33 @@ Intelligence, and send one test email through ACS to the first allow-listed addr
 
 ---
 
+## Keys mode
+
+Known limitation: the team has Contributor only, and role assignments were not available, so the
+apps use service keys. What each app receives:
+
+| App / job | Keys |
+|---|---|
+| web, mock accounting, mock stock | registry only |
+| api | registry, storage, login signing key |
+| invoice job | registry, storage (+ queue trigger), models, Document Intelligence |
+| payment job | registry, storage, models, email |
+| follow-up job | registry, storage, email |
+| proof job | registry, storage, models, Document Intelligence, email |
+
+How the risk is limited: keys are read inside Azure by the deployment and stored only as Container
+Apps secrets (encrypted; never in the repository, a file, a log, an output or chat); each app gets
+only the keys above; SQL stays identity-only with the audit trail and approvals append-only.
+Container registry admin login is on (needed to pull images without AcrPull).
+
+**Rotate the keys** after the demo, or at once if one may have leaked:
+```bash
+./scripts/rotate-keys.sh          # storage, models, Document Intelligence, email, registry
+./scripts/rotate-keys.sh --jwt    # also a new login signing key (everyone signs in again)
+```
+It renews key 1 of each service and redeploys, so the apps pick up the new keys (a few minutes of
+errors in between).
+
 ## Updating later
 
 | Change | Commands |
@@ -161,6 +206,8 @@ Intelligence, and send one test email through ACS to the first allow-listed addr
 | `MissingSubscriptionRegistration` | a provider is not registered | admin: `az provider register -n <name>` |
 | `… already exists` / name not available | a global name is taken | change `UC3_PREFIX` in `infra/config.env` |
 | `Forbidden` / 403 right after roles.sh | roles not applied yet | wait 10 minutes, re-run |
+| `MissingKey: … is not set` in a log (keys mode) | the app was deployed before keys mode | `./scripts/deploy.sh apps` |
+| `… has key access switched off (disableLocalAuth)` | that AI resource refuses keys | portal → the resource → enable key access, or ask the project team |
 | `TasksOperationsNotAllowed` (images) | the subscription blocks registry builds | tell the project team: images get built another way |
 | `Login failed` in migrate.sh | you are not the SQL admin | the person who ran `deploy.sh infra` runs it |
 | Cloud Shell disconnected | 20 minutes idle | reopen, `cd ~/uc3-ap-agents`, re-run the same command |

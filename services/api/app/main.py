@@ -39,11 +39,25 @@ def check_sql() -> str:
 
 def check_blob() -> str:
     from azure.storage.blob import BlobServiceClient
-    from uc3common.identity import credential
+    from uc3common.auth import storage_credential
 
-    svc = BlobServiceClient(settings.blob_url, credential=credential())
+    svc = BlobServiceClient(settings.blob_url, credential=storage_credential(settings.storage_account))
     names = [b.name for b in svc.get_container_client("documents").list_blobs(results_per_page=1)][:1]
     return f"documents container readable ({'not empty' if names else 'empty'})"
+
+
+def check_login_key() -> str:
+    """Identity mode: the JWT signing key is in Key Vault. Keys mode: it is a Container Apps secret."""
+    from uc3common import auth
+
+    if auth.keys_mode():
+        import os
+
+        n = len(os.environ.get("JWT_SIGNING_KEY", ""))
+        if n < 40:
+            raise RuntimeError("JWT_SIGNING_KEY missing or too short (keys mode)")
+        return "jwt-signing-key present (Container Apps secret)"
+    return check_key_vault()
 
 
 def check_key_vault() -> str:
@@ -57,7 +71,9 @@ def check_key_vault() -> str:
 
 @app.get("/")
 def root() -> dict:
-    return {"service": "ap-api", "phase": 3, "version": settings.image_tag}
+    from uc3common.auth import mode
+
+    return {"service": "ap-api", "phase": 3, "version": settings.image_tag, "auth_mode": mode()}
 
 
 @app.get("/health")
@@ -68,5 +84,5 @@ def health() -> dict:
 
 @app.get("/health/deep")
 def health_deep() -> dict:
-    checks = [_check("sql", check_sql), _check("blob", check_blob), _check("keyvault", check_key_vault)]
+    checks = [_check("sql", check_sql), _check("blob", check_blob), _check("login-key", check_login_key)]
     return {"status": "ok" if all(c["ok"] for c in checks) else "degraded", "checks": checks}

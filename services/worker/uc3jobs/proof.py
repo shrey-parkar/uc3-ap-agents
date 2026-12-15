@@ -1,4 +1,5 @@
-"""The Phase 3 proof: every connection the agents will need, tested with the real identities.
+"""The Phase 3 proof: every connection the agents will need, tested the way the agents connect
+(managed identities, or service keys in keys mode; SQL always with the identity).
 
 Results go to the log and to outputs/_proof/latest.json (read by scripts/status.sh --prove).
 Exit code 0 only if every check passed (a skipped check, e.g. no email address yet, is not a failure).
@@ -38,7 +39,7 @@ def _step(results: list, name: str, fn) -> object:
 def run(settings: Settings) -> int:
     from azure.storage.blob import BlobServiceClient
     from azure.storage.queue import QueueClient
-    from uc3common.identity import credential
+    from uc3common import auth
     from uc3common.sql import connect
 
     from . import ai, email
@@ -55,7 +56,7 @@ def run(settings: Settings) -> int:
         _step(results, "sql: read master data",
               lambda: f"{conn.cursor().execute('SELECT COUNT(*) FROM accounting.suppliers').fetchone()[0]} suppliers")
 
-    blob_svc = BlobServiceClient(settings.blob_url, credential=credential(invoice_id))
+    blob_svc = BlobServiceClient(settings.blob_url, credential=auth.storage_credential(settings.storage_account, invoice_id))
     outputs = blob_svc.get_container_client("outputs")
 
     def blob_roundtrip() -> str:
@@ -68,7 +69,8 @@ def run(settings: Settings) -> int:
     _step(results, "blob: read documents",
           lambda: f"{sum(1 for _ in blob_svc.get_container_client('documents').list_blobs())} files in documents/")
 
-    queue = QueueClient(settings.queue_url, settings.queue_name, credential=credential(invoice_id))
+    queue = QueueClient(settings.queue_url, settings.queue_name,
+                        credential=auth.storage_credential(settings.storage_account, invoice_id))
     _step(results, "queue: peek", lambda: f"{len(queue.peek_messages(max_messages=5))} message(s) waiting")
 
     tokens_in = tokens_out = 0
@@ -106,6 +108,7 @@ def run(settings: Settings) -> int:
     failed = [r for r in results if r["status"] == "failed"]
     summary = {
         "ran_at": started_at.isoformat(),
+        "auth_mode": auth.mode(),
         "image_tag": settings.image_tag,
         "passed": not failed,
         "tokens_in": tokens_in,

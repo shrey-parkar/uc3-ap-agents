@@ -32,6 +32,19 @@ prepare_parameters() {
     export UC3_ENABLE_EVENTGRID=false
     warn "Microsoft.EventGrid not registered: skipping the upload trigger this time."
   fi
+  UC3_AUTH_MODE="$(auth_mode)"; export UC3_AUTH_MODE
+  if keys_mode; then
+    check_key_access
+    # Reuse the login signing key the API already has, so a redeploy doesn't sign everyone out.
+    # It only ever lives in this process and in the API's Container Apps secrets.
+    UC3_JWT_SIGNING_KEY="$(az containerapp secret show -n "${UC3_PREFIX}-api" -g "$UC3_RG" \
+      --secret-name jwt-signing-key --query value -o tsv --only-show-errors 2>/dev/null || true)"
+    if [ -z "$UC3_JWT_SIGNING_KEY" ] || [ "${UC3_NEW_JWT:-}" = "1" ]; then
+      UC3_JWT_SIGNING_KEY="$(openssl rand -base64 64 | tr -d '\n')"
+      info "New login signing key created (kept only as a Container Apps secret of the API)."
+    fi
+    export UC3_JWT_SIGNING_KEY
+  fi
   # Don't switch running apps back to placeholder images on an infra-only re-run.
   if [ -z "${UC3_USE_ACR_IMAGES:-}" ]; then
     if [ "$(out useAcrImages)" = "True" ] || [ "$(out useAcrImages)" = "true" ]; then
@@ -48,11 +61,13 @@ deploy_infra() {
   local verb="create"
   [ "$WHAT_IF" = "true" ] && verb="what-if"
   step "Infrastructure ($verb) → $UC3_RG"
+  info "Sign-in mode: $UC3_AUTH_MODE$(keys_mode && echo " (service keys as Container Apps secrets; SQL still uses identities)")"
   info "SQL admin: $UC3_SQL_ADMIN_LOGIN · Event Grid: $UC3_ENABLE_EVENTGRID · images: $([ "$UC3_USE_ACR_IMAGES" = true ] && echo "ours ($UC3_IMAGE_TAG)" || echo placeholder)"
   if [ "$verb" = "what-if" ]; then
     az deployment group what-if -g "$UC3_RG" -n "$UC3_DEPLOYMENT_NAME" \
       --parameters infra/main.bicepparam --mode Incremental --only-show-errors
     echo; info "Nothing was changed. If the list looks right: ./scripts/deploy.sh infra"
+    keys_mode && info "Azure hides secret values in this preview. Still, share screenshots of the summary only, not of 'secrets' lines."
     return
   fi
   info "This takes 10-20 minutes the first time. Progress: portal → $UC3_RG → Deployments."
@@ -108,14 +123,14 @@ deploy_apps() {
     az acr repository show-tags -n "$acr" --repository "uc3/$name" -o tsv --only-show-errors 2>/dev/null | grep -qx "$tag" || missing+=("$name")
   done
   [ ${#missing[@]} -eq 0 ] || die "Images for tag $tag not built yet (${missing[*]}). Run: ./scripts/deploy.sh images"
-  roles_in_place || die "Role assignments are missing (apps could not pull their images). Run ./scripts/roles.sh first (you or Ananya)."
+  keys_mode || roles_in_place || die "Role assignments are missing (apps could not pull their images). Run ./scripts/roles.sh first (you or Ananya), or use keys mode (UC3_AUTH_MODE=\"keys\" in infra/config.env)."
   export UC3_USE_ACR_IMAGES=true UC3_IMAGE_TAG="$tag"
   WHAT_IF="false" deploy_infra
   step "Health checks (first start can take a minute)"
   local bad=0
   wait_healthy "web" "$(out webUrl)/health" || bad=1
   wait_healthy "api" "$(out apiUrl)/health" || bad=1
-  info "API deep check (SQL, Blob, Key Vault):"
+  info "API deep check (SQL, Blob, login key):"
   curl -fsS --max-time 60 "$(out apiUrl)/health/deep" | python3 -m json.tool || bad=1
   [ "$bad" -eq 0 ] || die "Some checks failed. Send this output to the project team."
   ok "Apps running on images $tag. Open $(out webUrl)"
@@ -126,6 +141,6 @@ case "$MODE" in
   infra)  deploy_infra ;;
   images) build_images ;;
   apps)   deploy_apps ;;
-  all)    deploy_infra; roles_in_place || die "Run ./scripts/roles.sh, wait 10 minutes, then ./scripts/deploy.sh images && ./scripts/deploy.sh apps"
+  all)    deploy_infra; keys_mode || roles_in_place || die "Run ./scripts/roles.sh, wait 10 minutes, then ./scripts/deploy.sh images && ./scripts/deploy.sh apps"
           build_images; deploy_apps ;;
 esac

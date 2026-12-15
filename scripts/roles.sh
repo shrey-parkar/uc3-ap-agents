@@ -13,6 +13,10 @@ case "$MODE" in assign|--dry-run|--emit) ;; *) sed -n '2,9p' "$0"; exit 2 ;; esa
 
 require_login
 require_infra
+if keys_mode; then
+  warn "UC3_AUTH_MODE is 'keys': the apps don't need these role assignments right now."
+  info "This list is only needed to switch back to identity mode (UC3_AUTH_MODE=\"identity\")."
+fi
 
 step "Looking up identities and resources"
 ST_ID="$(out storageId)"

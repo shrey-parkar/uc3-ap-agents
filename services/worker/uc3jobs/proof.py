@@ -23,11 +23,22 @@ log = logging.getLogger(__name__)
 SAMPLE_PDF = Path(__file__).parent / "sample" / "sample_invoice.pdf"
 
 
+def _describe(value: object) -> str:
+    if value is None:
+        return "done"
+    if isinstance(value, (int, float)):
+        return str(value)
+    return type(value).__name__
+
+
 def _step(results: list, name: str, fn) -> object:
     started = time.perf_counter()
     try:
         value = fn()
-        status, detail = ("skipped", value[1]) if isinstance(value, tuple) and value[0] == "skipped" else ("ok", value)
+        if isinstance(value, tuple) and value[0] == "skipped":
+            status, detail = "skipped", value[1]
+        else:  # always text: a connection object here once stopped the result file being saved
+            status, detail = "ok", value if isinstance(value, str) else _describe(value)
     except Exception as exc:
         status, detail, value = "failed", f"{type(exc).__name__}: {str(exc)[:300]}", None
     ms = round((time.perf_counter() - started) * 1000)
@@ -122,10 +133,10 @@ def run(settings: Settings) -> int:
                          error="; ".join(r["step"] for r in failed) or None)
         conn.close()
     try:
-        body = json.dumps(summary, indent=2, ensure_ascii=False).encode()
+        body = json.dumps(summary, indent=2, ensure_ascii=False, default=str).encode()
         outputs.upload_blob("_proof/latest.json", body, overwrite=True)
         outputs.upload_blob(f"_proof/proof-{started_at:%Y%m%dT%H%M%SZ}.json", body, overwrite=True)
     except Exception as exc:
-        log.warning("could not save proof result: %s", type(exc).__name__)
+        log.warning("could not save proof result: %s: %s", type(exc).__name__, str(exc)[:200])
     log.info("PROOF %s: %d step(s) failed", "PASSED" if not failed else "FAILED", len(failed))
     return 1 if failed else 0

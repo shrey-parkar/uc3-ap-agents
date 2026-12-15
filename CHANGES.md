@@ -1,5 +1,17 @@
 # Changes
 
+## 0.4.2 (16 Dec 2026): fix from the first keys-mode deployment
+
+**Fixed**
+- `status.sh --prove` said "The proof needs our images" although the apps ran our images: Azure CLI
+  printed the deployment output as `true`, and the script only accepted `True`. `status.sh`,
+  `set-secrets.sh` and `rotate-keys.sh` now accept both (deploy.sh already did). New test.
+- `status.sh --prove`: downloads the result to a new file (az refused to overwrite the empty temp
+  file), shows the real error if the download fails, and installs the log-analytics extension without asking.
+- Proof job: the result file `outputs/_proof/latest.json` was not saved, because one step's detail
+  was a database connection object, which cannot be written as JSON. Details are now always text. The
+  proof itself was unaffected (it logged `PROOF PASSED: 0 step(s) failed`). New test.
+
 ## 0.4.1 (16 Dec 2026): keys mode (works without role assignments)
 
 The team has Contributor only, and role assignments from an admin are not available yet. Keys mode

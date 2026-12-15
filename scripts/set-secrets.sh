@@ -15,7 +15,7 @@ if keys_mode; then
   step "Keys mode: secrets of each app (names only)"
   [ "${1:-}" != "--rotate" ] || die "In keys mode use ./scripts/rotate-keys.sh (it renews the keys and redeploys)."
   info "deploy.sh puts the keys in place itself; there is nothing to create here."
-  if [ "$(out useAcrImages)" != "True" ]; then
+  if ! [[ "$(out useAcrImages)" =~ ^[Tt]rue$ ]]; then
     info "Apps still run placeholder images; the secrets appear after ./scripts/deploy.sh apps."
   fi
   for kind in appNames.web appNames.api appNames.mockAccounting jobNames.invoice jobNames.payment jobNames.followup jobNames.proof; do

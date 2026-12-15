@@ -10,16 +10,16 @@ require_infra
 show_status() {
   step "Deployment"
   printf '   %-16s %s\n' "Web" "$(out webUrl)" "API" "$(out apiUrl)" \
-    "Images" "$( [ "$(out useAcrImages)" = "True" ] && echo "ours ($(out imageTag))" || echo "placeholder (run deploy.sh images, then apps)")" \
+    "Images" "$( [[ "$(out useAcrImages)" =~ ^[Tt]rue$ ]] && echo "ours ($(out imageTag))" || echo "placeholder (run deploy.sh images, then apps)")" \
     "Sign-in mode" "$(out authMode)" \
-    "Event Grid" "$( [ "$(out eventGridEnabled)" = "True" ] && echo on || echo "off (provider not registered yet)")" \
+    "Event Grid" "$( [[ "$(out eventGridEnabled)" =~ ^[Tt]rue$ ]] && echo on || echo "off (provider not registered yet)")" \
     "Email sender" "$(out emailSender)"
 
   step "Health"
   for pair in "web|$(out webUrl)/health" "api|$(out apiUrl)/health"; do
     if curl -fsS --max-time 60 "${pair#*|}" >/dev/null 2>&1; then ok "${pair%%|*}"; else fail "${pair%%|*} not answering (${pair#*|})"; fi
   done
-  if [ "$(out useAcrImages)" = "True" ]; then
+  if [[ "$(out useAcrImages)" =~ ^[Tt]rue$ ]]; then
     info "API deep check:"; curl -fsS --max-time 60 "$(out apiUrl)/health/deep" | python3 -m json.tool || true
   fi
 
@@ -33,7 +33,7 @@ show_status() {
 }
 
 prove() {
-  [ "$(out useAcrImages)" = "True" ] || die "The proof needs our images. Run ./scripts/deploy.sh images and ./scripts/deploy.sh apps first."
+  [[ "$(out useAcrImages)" =~ ^[Tt]rue$ ]] || die "The proof needs our images. Run ./scripts/deploy.sh images and ./scripts/deploy.sh apps first."
   local job exec status _
   job="$(out jobNames.proof)"
   step "Starting $job"
@@ -48,9 +48,10 @@ prove() {
   info "finished: ${status:-unknown}"
 
   step "Result"
-  local file; file="$(mktemp)"
+  local dir file
+  dir="$(mktemp -d)"; file="$dir/latest.json"   # a new path: az may refuse to overwrite an existing file
   if az storage blob download --account-name "$(out storageName)" -c outputs -n _proof/latest.json \
-       -f "$file" --auth-mode "$(keys_mode && echo key || echo login)" -o none --only-show-errors 2>/dev/null; then
+       -f "$file" --auth-mode "$(keys_mode && echo key || echo login)" -o none --only-show-errors 2>"$dir/err"; then
     python3 - "$file" <<'PY'
 import json, sys
 r = json.load(open(sys.argv[1]))
@@ -62,12 +63,15 @@ print(f"   ran {r['ran_at']} · images {r['image_tag']} · tokens {r['tokens_in'
 print("\n   " + ("✅ PROOF PASSED" if r["passed"] else "❌ PROOF FAILED: send this output to the project team"))
 PY
   else
-    warn "Could not read outputs/_proof/latest.json (your Blob role may still be propagating). Job logs:"
+    warn "Could not read outputs/_proof/latest.json: $(head -c 300 "$dir/err")"
+    info "Job finished '$status': Succeeded means every check passed (the job exits with an error if any fails)."
+    info "Job logs:"
+    az extension add --name log-analytics --only-show-errors >/dev/null 2>&1 || true
     az monitor log-analytics query -w "$(out workspaceCustomerId)" --only-show-errors -o tsv --analytics-query \
       "ContainerAppConsoleLogs_CL | where ContainerJobName_s == '$job' | where TimeGenerated > ago(30m) | project TimeGenerated, Log_s | order by TimeGenerated asc" \
       || info "Logs appear in Log Analytics after a few minutes: portal → $job → Execution history → Console logs"
   fi
-  rm -f "$file"
+  rm -rf "$dir"
 }
 
 case "${1:-}" in

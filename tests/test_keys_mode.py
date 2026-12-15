@@ -177,3 +177,22 @@ def test_scripts_handle_both_modes():
                  "acr credential renew"):
         assert what in rotate
     assert all(" -o none" in l for l in rotate.splitlines() if re.search(r"renew |regenerate", l) and l.startswith("az "))
+
+
+def test_scripts_read_booleans_in_any_case():
+    # az prints Bicep booleans as 'true' or 'True' depending on the CLI version (0.4.1 bug in status.sh).
+    for p in (ROOT / "scripts").glob("*.sh"):
+        for line in p.read_text().splitlines():
+            if re.search(r'= "True" \]', line):
+                assert '= "true" ]' in line, (p.name, line)
+
+
+def test_proof_step_details_are_always_json_text():
+    from uc3jobs import proof
+
+    results = []
+    proof._step(results, "sql: connect", lambda: object())
+    proof._step(results, "sql: start run", lambda: 2)
+    proof._step(results, "email", lambda: ("skipped", "no list"))
+    json.dumps(results)  # must not raise
+    assert [r["detail"] for r in results] == ["object", "2", "no list"]

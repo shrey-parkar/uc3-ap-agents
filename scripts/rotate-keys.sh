@@ -28,7 +28,7 @@ az acr credential renew -n "$(out acrName)" --password-name password -o none --o
 [ "${1:-}" = "--jwt" ] && export UC3_NEW_JWT=1
 
 step "Redeploying so the apps receive the new keys"
-if [ "$(out useAcrImages)" = "True" ]; then
+if [[ "$(out useAcrImages)" =~ ^[Tt]rue$ ]]; then
   "$REPO_ROOT/scripts/deploy.sh" apps
 else
   "$REPO_ROOT/scripts/deploy.sh" infra

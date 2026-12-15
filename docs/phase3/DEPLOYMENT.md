@@ -97,7 +97,14 @@ Creates 64 random bytes directly in Key Vault. The value is never shown.
 ./scripts/migrate.sh
 ```
 Opens the SQL firewall for this Cloud Shell only, runs every migration and seed not yet applied,
-creates one database user per managed identity, closes the firewall, then prints row counts.
+creates one database user per managed identity, closes the firewall, then prints row counts
+(expect 20 tables).
+
+To start the database again from empty (for example when a release replaces the design, as 0.4.0 did):
+```bash
+./scripts/reset-db.sh   # asks you to type the database name; only generated data is lost
+./scripts/migrate.sh
+```
 
 ## 8. Build the images (about 15 minutes)
 
@@ -143,6 +150,7 @@ Intelligence, and send one test email through ACS to the first allow-listed addr
 | New release zip | apply it (`docs/UPDATING.md`), then `./scripts/deploy.sh images && ./scripts/deploy.sh apps` |
 | Infrastructure change in a release | `./scripts/deploy.sh infra --what-if`, then `./scripts/deploy.sh infra` |
 | New migration in a release | `./scripts/migrate.sh` |
+| Release that replaces the database design (0.4.0) | `./scripts/reset-db.sh`, `./scripts/migrate.sh`, then rebuild images |
 | Event Grid provider registered later | `./scripts/deploy.sh infra` (adds the trigger) |
 
 ## When something fails

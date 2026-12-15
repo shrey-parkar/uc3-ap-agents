@@ -1,6 +1,6 @@
 """Model prices (USD per 1M tokens) and the cost of one call in rupees.
 
-Phase 4 moves these numbers into settings.app_settings so a price change is a row update.
+Phase 4 moves these numbers into core.settings so a price change is a row update.
 """
 from __future__ import annotations
 

@@ -33,8 +33,8 @@ def check_sql() -> str:
     from uc3common.sql import connect
 
     with connect(settings) as conn:
-        n = conn.cursor().execute("SELECT COUNT(*) FROM accounting.creditors").fetchone()[0]
-    return f"{n} creditors"
+        n = conn.cursor().execute("SELECT COUNT(*) FROM accounting.suppliers").fetchone()[0]
+    return f"{n} suppliers"
 
 
 def check_blob() -> str:

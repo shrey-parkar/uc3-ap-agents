@@ -26,7 +26,7 @@ def check_allowed(to: list[str], allow_list: list[str]) -> None:
 
 def send(endpoint: str, sender: str, to: list[str], subject: str, text: str,
          allow_list: list[str], client_id: str | None = None) -> str:
-    """Send a plain-text email; returns the ACS operation id (stored in workflow.notifications)."""
+    """Send a plain-text email; returns the ACS operation id (stored in audit.audit_events, action email.sent)."""
     check_allowed(to, allow_list)
     resp = requests.post(
         f"{endpoint.rstrip('/')}/emails:send",

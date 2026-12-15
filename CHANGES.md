@@ -1,5 +1,38 @@
 # Changes
 
+## 0.4.0 (16 Dec 2026): database rebuilt as 20 tables
+
+The team asked for at most 20 tables. The 40-table design is replaced by the 20-table design in
+`UC3_DB_Design_20_Tables.pdf`, with every money and approval rule still enforced by the database.
+All data in the database is generated, so the database is emptied and rebuilt.
+
+**Changed**
+- `db/migrations/V001…V009` rewritten: 20 tables in 7 schemas (`core`, `accounting`, `intake`, `stock`,
+  `workflow`, `agent`, `audit`). Old schemas `auth` and `settings` are gone (now `core`).
+- New rules in the database: approvals only by accountants (FK on user + role), tied to the bank-file
+  hash, approval slots 1 and 2, reject reason ≥ 15 characters; triggers for "approved needs 2 approvals",
+  "approvals only while pending" and "bank file fixed after submission"; marked paid only by the owner
+  after download; `invoices.in_batch_version_id` (one live batch per invoice); `amount_settled ≤ total`;
+  one live batch version; `dedupe_key` on audit events.
+- All money is positive (credit notes too); `doc_type` / `line_type` / `source_type` says the direction.
+- `tools/build_seed_sql.py` (S001) and `tools/gen/build.py` (S002) write the new tables. Company details
+  are now rows in `core.settings`. Generated documents and labels are unchanged, byte for byte.
+- `scripts/migrate.sh`: prints counts of the new tables, stops with a hint if it does not find exactly 20,
+  and denies `UPDATE`/`DELETE` on `workflow.approvals` too.
+- `scripts/set-admin-password.sh`, the API and mock health checks, the worker (`uc3jobs/audit.py`,
+  `proof.py`, `hello.py`) use the new table names. `audit.py` gains `checkpoint()` and `tool_call()`.
+- `data/master/status_machines.json`: machines for files, documents, invoices and batch versions.
+
+**Added**
+- `scripts/reset-db.sh`: empties the database (only the app's schemas; asks you to type the database
+  name first) so `migrate.sh` can rebuild it.
+- `docs/DB_CONTEXT.md`: the 20 tables for coders and AI assistants.
+- `tests/test_database_20.py`: exact table list, seed columns, seed counts, money rules present, no code
+  left using the old tables, append-only grants, reset safety.
+
+**After applying this release** (Cloud Shell): `./scripts/reset-db.sh`, `./scripts/migrate.sh`,
+`./scripts/deploy.sh images`.
+
 ## 0.3.1 (15 Dec 2026): fixes from the first real deployment
 
 **Fixed**

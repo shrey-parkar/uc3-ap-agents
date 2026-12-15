@@ -42,20 +42,31 @@ IF DATABASE_PRINCIPAL_ID('$name') IS NULL CREATE USER [$name] FROM EXTERNAL PROV
 ALTER ROLE db_datareader ADD MEMBER [$name];
 ALTER ROLE db_datawriter ADD MEMBER [$name];
 GRANT EXECUTE TO [$name];
-DENY UPDATE, DELETE ON SCHEMA::audit TO [$name];   -- the audit trail is append-only
+DENY UPDATE, DELETE ON SCHEMA::audit TO [$name];          -- the audit trail is append-only
+DENY UPDATE, DELETE ON OBJECT::workflow.approvals TO [$name]; -- approve/reject decisions are append-only
 GO
 SQL
 done
 sql_file "$USERS_SQL" >/tmp/migrate.out 2>&1 || { cat /tmp/migrate.out >&2; die "Creating database users failed."; }
 rm -f "$USERS_SQL"
-ok "5 identity users (api, mocks, invoice, payment, followup): read/write, audit append-only"
+ok "5 identity users (api, mocks, invoice, payment, followup): read/write; audit and approvals append-only"
 info "Phase 4 narrows these to the exact tables each part needs."
 
 step "What's in the database"
+tables="$(sql_value "SELECT COUNT(*) FROM sys.tables t JOIN sys.schemas s ON s.schema_id = t.schema_id WHERE s.name <> 'dbo'")"
 printf '   %-26s %s\n' \
-  "tables" "$(sql_value "SELECT COUNT(*) FROM sys.tables t JOIN sys.schemas s ON s.schema_id = t.schema_id WHERE s.name <> 'dbo'")" \
-  "suppliers (creditors)" "$(sql_value "SELECT COUNT(*) FROM accounting.creditors")" \
-  "users" "$(sql_value "SELECT COUNT(*) FROM auth.users")" \
-  "history invoices" "$(sql_value "SELECT COUNT(*) FROM accounting.ap_documents")" \
-  "goods received notes" "$(sql_value "SELECT COUNT(*) FROM stock.goods_received")"
-ok "Database ready. Next: ./scripts/deploy.sh images"
+  "tables (expect 20)" "$tables" \
+  "outlets" "$(sql_value "SELECT COUNT(*) FROM core.outlets")" \
+  "users" "$(sql_value "SELECT COUNT(*) FROM core.users")" \
+  "settings" "$(sql_value "SELECT COUNT(*) FROM core.settings")" \
+  "suppliers" "$(sql_value "SELECT COUNT(*) FROM accounting.suppliers")" \
+  "supplier aliases" "$(sql_value "SELECT COUNT(*) FROM accounting.supplier_aliases")" \
+  "history invoices" "$(sql_value "SELECT COUNT(*) FROM accounting.invoices")" \
+  "history payments" "$(sql_value "SELECT COUNT(*) FROM accounting.payments")" \
+  "goods received (lines)" "$(sql_value "SELECT COUNT(*) FROM stock.goods_received_lines")" \
+  "goods received (GRNs)" "$(sql_value "SELECT COUNT(DISTINCT grn_number) FROM stock.goods_received_lines")"
+if [ "$tables" != "20" ]; then
+  warn "Expected 20 tables. If the old 40-table design is still there, run ./scripts/reset-db.sh first, then this script again."
+  exit 1
+fi
+ok "Database ready (20 tables). Next: ./scripts/deploy.sh images"

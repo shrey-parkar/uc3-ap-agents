@@ -29,13 +29,13 @@ def invoice_agent(settings: Settings) -> int:
             try:
                 blob = parse_blob_created(msg.content)
                 log.info("new blob %s/%s (event %s)", blob.container, blob.blob_path, blob.event_id)
-                audit.event(conn, "invoice-agent", "phase3.blob_seen", object_type="blob",
-                            object_id=blob.blob_path[-60:])
+                audit.event(conn, "invoice-agent", "phase3.blob_seen", entity="blob",
+                            entity_id=blob.blob_path[-60:])
                 handled += 1
             except ValueError as exc:
                 log.warning("unreadable message %s: %s", msg.id, exc)
                 audit.event(conn, "invoice-agent", "phase3.bad_message", outcome="error",
-                            details={"message_id": msg.id})
+                            new={"message_id": msg.id})
                 rejected += 1
             queue.delete_message(msg)
         audit.finish_run(conn, run_id, "succeeded")

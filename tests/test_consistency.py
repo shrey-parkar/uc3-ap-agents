@@ -43,7 +43,7 @@ def test_status_machines_match_sql_checks():
 
 def test_recon_difference_types_match_sql():
     bodies = dict(table_bodies())
-    sql_types = check_list(bodies["workflow.recon_differences"], "diff_type")
+    sql_types = check_list(bodies["workflow.batch_lines"], "diff_type")
     assert sorted(sql_types) == sorted(d["code"] for d in FLAGS["reconciliation_difference_types"])
 
 

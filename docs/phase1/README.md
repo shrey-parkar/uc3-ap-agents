@@ -9,7 +9,7 @@ resource exists or any document is generated.
 | --- | --- | --- | --- |
 | 1.1 | Master data: 6 outlets, 25 suppliers, banks, company, unknown supplier, petty-cash merchants | `data/master/*.json`, source in `tools/master_data_source.py` | [01_master_data.md](01_master_data.md) |
 | 1.2 | Payment-terms catalogue (ground truth) | `data/master/payment_terms.json` | [02_payment_terms.md](02_payment_terms.md) |
-| 1.3 | SQL schemas: 8 schemas, 40 tables | `db/migrations/V001–V009`, `db/seed/S001` | [03_database.md](03_database.md) |
+| 1.3 | SQL schemas: 7 schemas, 20 tables (since 0.4.0; was 40) | `db/migrations/V001–V009`, `db/seed/S001` | [03_database.md](03_database.md) |
 | 1.4 | Status machines and approval rules | `data/master/status_machines.json` | [04_status_machines.md](04_status_machines.md) |
 | 1.5 | Flag catalogue (23 flags, 7 reconciliation difference types) | `data/master/flags.json` | [05_flags.md](05_flags.md) |
 | 1.6 | Fixed extraction structure | `schemas/extraction.schema.json` | [06_extraction_schema.md](06_extraction_schema.md) |
@@ -18,6 +18,10 @@ resource exists or any document is generated.
 | 1.9 | Ground-truth label format | `schemas/label.schema.json` | [09_labels.md](09_labels.md) |
 
 ## Changes from the Phase 0 design
+
+> Written for the 40-table design. Release 0.4.0 keeps these ideas in 20 tables: files + documents,
+> credit notes in `accounting.invoices` (positive amounts, `doc_type`), bank details on the supplier
+> with old values in `audit_events`. See `docs/DB_CONTEXT.md`.
 
 - **Segments.** One uploaded file can hold several documents (e.g. two invoices in one PDF).
   `intake.documents` now tracks the *file*; `intake.document_segments` tracks each logical

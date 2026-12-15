@@ -1,6 +1,6 @@
 """mock-accounting / mock-stock, Phase 3 version: one image, two apps (SERVICE_NAME decides).
 
-Phase 4 adds the real endpoints (creditors, ap-documents, goods-received …).
+Phase 4 adds the real endpoints (suppliers, invoices, goods-received …).
 """
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ log = setup(settings.service_name)
 app = FastAPI(title=f"UC3 {settings.service_name}", version=settings.image_tag)
 
 COUNT_QUERY = {
-    "mock-accounting": "SELECT COUNT(*) FROM accounting.creditors",
-    "mock-stock": "SELECT COUNT(*) FROM stock.goods_received",
+    "mock-accounting": "SELECT COUNT(*) FROM accounting.suppliers",
+    "mock-stock": "SELECT COUNT(*) FROM stock.goods_received_lines",
 }
 
 

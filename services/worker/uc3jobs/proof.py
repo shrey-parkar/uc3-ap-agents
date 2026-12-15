@@ -53,7 +53,7 @@ def run(settings: Settings) -> int:
     if conn is not None:
         run_id = _step(results, "sql: start run", lambda: audit.start_run(conn, "invoice_agent", "manual"))
         _step(results, "sql: read master data",
-              lambda: f"{conn.cursor().execute('SELECT COUNT(*) FROM accounting.creditors').fetchone()[0]} creditors")
+              lambda: f"{conn.cursor().execute('SELECT COUNT(*) FROM accounting.suppliers').fetchone()[0]} suppliers")
 
     blob_svc = BlobServiceClient(settings.blob_url, credential=credential(invoice_id))
     outputs = blob_svc.get_container_client("outputs")

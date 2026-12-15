@@ -25,11 +25,11 @@ sql_open_firewall
 SQL_FILE="$(mktemp -p /dev/shm 2>/dev/null || mktemp)"
 chmod 600 "$SQL_FILE"
 cat >"$SQL_FILE" <<SQL
-UPDATE auth.users
+UPDATE core.users
    SET password_hash = '$HASH', is_active = 1, failed_attempts = 0, locked_until = NULL,
        password_changed_at = SYSUTCDATETIME()
  WHERE role = 'admin';
-INSERT INTO audit.events (actor_type, actor_id, action, object_type, object_id, outcome)
+INSERT INTO audit.audit_events (actor_type, actor_id, action, entity, entity_id, outcome)
 VALUES ('system', 'set-admin-password.sh', 'user.password_set', 'user', 'admin', 'ok');
 SQL
 sql_file "$SQL_FILE" >/dev/null || { rm -f "$SQL_FILE"; die "Could not update the admin user."; }

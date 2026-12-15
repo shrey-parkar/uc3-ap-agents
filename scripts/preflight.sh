@@ -90,6 +90,6 @@ fi
 
 echo
 if [ "$BLOCKERS" -gt 0 ]; then
-  die "$BLOCKERS problem(s) above must be fixed before deploying. Send the output to Claude."
+  die "$BLOCKERS problem(s) above must be fixed before deploying. Send this output to the project team."
 fi
 ok "Ready. Next: ./scripts/deploy.sh infra --what-if"

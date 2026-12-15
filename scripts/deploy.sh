@@ -75,10 +75,10 @@ build_images() {
     if ! az acr build -r "$acr" -t "uc3/$name:$tag" -f "services/$name/Dockerfile" services \
          --only-show-errors --no-logs -o none 2>/tmp/acr-build.err; then
       if grep -q "TasksOperationsNotAllowed" /tmp/acr-build.err; then
-        die "This subscription does not allow ACR builds (TasksOperationsNotAllowed). Send this to Claude: images will be built another way."
+        die "This subscription does not allow ACR builds (TasksOperationsNotAllowed). Send this to the project team: images will be built another way."
       fi
       cat /tmp/acr-build.err >&2
-      die "Build of $name failed. Full log: az acr task logs -r $acr (send the output to Claude)."
+      die "Build of $name failed. Full log: az acr task logs -r $acr (send the output to the project team)."
     fi
     ok "uc3/$name:$tag"
   done
@@ -117,7 +117,7 @@ deploy_apps() {
   wait_healthy "api" "$(out apiUrl)/health" || bad=1
   info "API deep check (SQL, Blob, Key Vault):"
   curl -fsS --max-time 60 "$(out apiUrl)/health/deep" | python3 -m json.tool || bad=1
-  [ "$bad" -eq 0 ] || die "Some checks failed. Send this output to Claude."
+  [ "$bad" -eq 0 ] || die "Some checks failed. Send this output to the project team."
   ok "Apps running on images $tag. Open $(out webUrl)"
 }
 

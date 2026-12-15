@@ -3,11 +3,13 @@
 # Needs Owner, User Access Administrator or Role Based Access Control Administrator on the
 # resource group: if you only have Contributor, send this repository to your admin.
 #   ./scripts/roles.sh --dry-run   list what would be assigned (changes nothing)
+#   ./scripts/roles.sh --emit      write roles-for-admin.sh: one plain `az` command per assignment,
+#                                  for an admin to review and run (needs no repository or setup)
 #   ./scripts/roles.sh             assign (skips assignments that already exist)
 source "$(dirname "$0")/lib.sh"
 
-DRY_RUN="false"
-[ "${1:-}" = "--dry-run" ] && DRY_RUN="true"
+MODE="${1:-assign}"
+case "$MODE" in assign|--dry-run|--emit) ;; *) sed -n '2,9p' "$0"; exit 2 ;; esac
 
 require_login
 require_infra
@@ -76,8 +78,41 @@ for line in "${PLAN[@]}"; do
   printf '   %-34s %-38s %s\n' "$label" "$role" "$(short_scope "$scope")"
 done
 
-if [ "$DRY_RUN" = "true" ]; then
-  echo; info "Dry run: nothing was changed. To apply: ./scripts/roles.sh"
+if [ "$MODE" = "--dry-run" ]; then
+  echo; info "Dry run: nothing was changed. To apply: ./scripts/roles.sh (or --emit for an admin)"
+  exit 0
+fi
+
+if [ "$MODE" = "--emit" ]; then
+  OUT_FILE="$REPO_ROOT/roles-for-admin.sh"
+  {
+    echo "#!/usr/bin/env bash"
+    echo "# UC3 Accounts-Payable Agents: role assignments for resource group $UC3_RG"
+    echo "# Generated $(date -u +%Y-%m-%dT%H:%MZ) by scripts/roles.sh --emit. ${#PLAN[@]} assignments."
+    echo "#"
+    echo "# Every command below only ADDS one role assignment, and every scope is inside $UC3_RG."
+    echo "# Nothing is deleted or changed. Run in Azure Cloud Shell (Bash):  bash roles-for-admin.sh"
+    echo "# Re-running is safe: an assignment that already exists is reported and skipped."
+    echo
+    echo 'ok=0; skipped=0'
+    echo 'assign() { # assign <who> <objectId> <principalType> <role> <scope>'
+    echo '  if [ "$(az role assignment list --scope "$5" --query "[?principalId=='"'"'$2'"'"' && roleDefinitionName=='"'"'$4'"'"'] | length(@)" -o tsv)" != "0" ]; then'
+    echo '    echo "   already there: $1 → $4"; skipped=$((skipped+1)); return; fi'
+    echo '  az role assignment create --assignee-object-id "$2" --assignee-principal-type "$3" --role "$4" --scope "$5" -o none \'
+    echo '    && { echo "✅ $1 → $4"; ok=$((ok+1)); } || echo "❌ $1 → $4 (see message above)"'
+    echo '}'
+    echo
+    for line in "${PLAN[@]}"; do
+      IFS='|' read -r label pid ptype role scope <<<"$line"
+      printf 'assign "%s" "%s" "%s" "%s" \\\n       "%s"\n' "$label" "$pid" "$ptype" "$role" "$scope"
+    done
+    echo
+    echo 'echo; echo "Done: $ok created, $skipped already in place."'
+  } > "$OUT_FILE"
+  chmod +x "$OUT_FILE"
+  ok "Wrote $OUT_FILE (${#PLAN[@]} assignments)"
+  info "Download it: Cloud Shell toolbar → Manage files → Download → uc3-ap-agents/roles-for-admin.sh"
+  info "Your admin runs it in their own Cloud Shell: bash roles-for-admin.sh"
   exit 0
 fi
 

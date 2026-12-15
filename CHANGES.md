@@ -1,5 +1,21 @@
 # Changes
 
+## 0.3.1 (15 Dec 2026): fixes from the first real deployment
+
+**Fixed**
+- Supplier CR-011 had the aliases `PackRight` and `Packright`. Azure SQL compares text ignoring case,
+  so S001 broke the unique alias rule. The second alias is now `PACKRIGHT PKG`; master data and
+  `S001` regenerated (documents and `S002` unchanged, byte for byte). New test: aliases must be unique
+  ignoring case.
+- `scripts/lib.sh`, `scripts/preflight.sh`: recognise go-sqlcmd's version line (`Version: v1.11.0` on its own line).
+  Before, migrate.sh installed sqlcmd and then wrongly reported "Could not install sqlcmd".
+- `scripts/lib.sh`: removed `-f 65001` (go-sqlcmd has no code-page option; it reads UTF-8 already).
+- `scripts/migrate.sh`: shows sqlcmd's own message when the first connection fails.
+
+**Added**
+- `scripts/roles.sh --emit`: writes `roles-for-admin.sh`, one plain `az` command per assignment with
+  real ids, for an admin to review and run in their own Cloud Shell without the repository.
+
 ## 0.3.0 (15 Dec 2026): Phase 3, Azure infrastructure
 
 Everything needed to deploy from Azure Cloud Shell, plus small placeholder apps that prove every

@@ -41,14 +41,14 @@ cat infra/config.env
 ```
 To change something (for example the email allow-list), use the Cloud Shell editor:
 `code infra/config.env`, edit, **Ctrl+S**, close. Then commit and push the change
-(`git commit -am "Update settings" && git push`) and tell Claude, so the next release keeps it.
+(`git commit -am "Update settings" && git push`) and tell the project team, so the next release keeps it.
 
 ## 3. Preflight (creates nothing)
 
 ```bash
 ./scripts/preflight.sh
 ```
-Every line should be ✅ or ⚠️. Any ❌ stops here: send the output to Claude.
+Every line should be ✅ or ⚠️. Any ❌ stops here: send the output to the project team.
 
 ## 4. Infrastructure (Bicep)
 
@@ -76,8 +76,12 @@ and 4 jobs.
 ./scripts/roles.sh --dry-run    # shows every assignment; changes nothing
 ./scripts/roles.sh              # creates them (skips any that exist)
 ```
-With only Contributor you will get *AuthorizationFailed*. Then your admin runs the same two
-commands in their own Cloud Shell, from a clone of this repository. The script only creates role
+With only Contributor you will get *AuthorizationFailed*. Instead, write a plain script for your admin:
+```bash
+./scripts/roles.sh --emit       # writes roles-for-admin.sh with every assignment spelled out
+```
+Download it (Cloud Shell toolbar → Manage files → Download → `uc3-ap-agents/roles-for-admin.sh`)
+and send it to your admin, who runs `bash roles-for-admin.sh` in their own Cloud Shell. The script only creates role
 assignments, only inside this resource group. Roles can take **up to 10 minutes** to apply.
 
 ## 6. The JWT signing key
@@ -145,11 +149,11 @@ Intelligence, and send one test email through ACS to the first allow-listed addr
 
 | Message | Meaning | What to do |
 |---|---|---|
-| `AuthorizationFailed` | your role does not allow it | send the output to Claude / your admin |
+| `AuthorizationFailed` | your role does not allow it | send the output to the project team / your admin |
 | `MissingSubscriptionRegistration` | a provider is not registered | admin: `az provider register -n <name>` |
 | `… already exists` / name not available | a global name is taken | change `UC3_PREFIX` in `infra/config.env` |
 | `Forbidden` / 403 right after roles.sh | roles not applied yet | wait 10 minutes, re-run |
-| `TasksOperationsNotAllowed` (images) | the subscription blocks registry builds | tell Claude: images get built another way |
+| `TasksOperationsNotAllowed` (images) | the subscription blocks registry builds | tell the project team: images get built another way |
 | `Login failed` in migrate.sh | you are not the SQL admin | the person who ran `deploy.sh infra` runs it |
 | Cloud Shell disconnected | 20 minutes idle | reopen, `cd ~/uc3-ap-agents`, re-run the same command |
 | a data-location error for Communication Services | `India` not accepted | set `UC3_ACS_DATA_LOCATION` to another value Azure suggests in the error, re-run |

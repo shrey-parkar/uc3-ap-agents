@@ -86,3 +86,18 @@ def test_flag_codes_unique_and_actions_defined():
     for f in flags["flags"]:
         assert f["severity"] in flags["severity_levels"]
         assert set(f["actions"]) <= set(flags["resolution_actions"]), f["code"]
+
+
+def test_aliases_unique_ignoring_case():
+    """Azure SQL compares text case-insensitively (CI collation), so 'PackRight' and 'Packright'
+    would break UQ_creditor_aliases_alias. Found on the first real migration."""
+    import json
+    from collections import defaultdict
+    from pathlib import Path
+    suppliers = json.loads((Path(__file__).resolve().parents[1] / "data/master/suppliers.json").read_text())
+    seen = defaultdict(list)
+    for s in suppliers:
+        for a in s["aliases"]:
+            seen[a.strip().casefold()].append(s["creditor_id"])
+    clashes = {k: v for k, v in seen.items() if len(v) > 1}
+    assert not clashes, clashes

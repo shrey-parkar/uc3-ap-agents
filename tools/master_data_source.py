@@ -93,7 +93,7 @@ SUPPLIERS = [
      "category": "laundry", "terms_text": "End of following month", "terms_ref": "END_OF_NEXT_MONTH",
      "invoice_prefix": "PL-", "bilingual": True, "bank": "902"},
     {"name_en": "PackRight Packaging LLC", "name_ar": "باك رايت للتغليف ذ.م.م",
-     "aliases": ["PackRight", "Pack Right Packaging", "Packright"],
+     "aliases": ["PackRight", "Pack Right Packaging", "PACKRIGHT PKG"],
      "category": "packaging", "terms_text": "Net 30", "terms_ref": "NET_30",
      "invoice_prefix": "PR", "bilingual": False, "bank": "903"},
     {"name_en": "CoolTech Kitchen Maintenance LLC", "name_ar": "كول تك لصيانة المطابخ ذ.م.م",

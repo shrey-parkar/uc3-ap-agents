@@ -51,7 +51,7 @@ The `--exclude` lines protect Git's own folder and your local, rebuildable files
 
 ## Rules
 
-- Change files only through releases, or tell Claude what you changed so the next zip includes it.
+- Change files only through releases, or tell whoever builds the releases what you changed so the next zip includes it.
   A hand edit that is not sent back is overwritten by the next sync.
 - Check `git status` before committing. A long list of deletions you did not expect means the
   wrong zip was used. Stop and run `git checkout -- . && git clean -fd` to undo the sync.

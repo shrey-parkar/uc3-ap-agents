@@ -57,7 +57,7 @@ icons = {"ok": "✅", "failed": "❌", "skipped": "⏭️ "}
 for s in r["steps"]:
     print(f"   {icons.get(s['status'], '?')} {s['step']:<26} {s['detail']}")
 print(f"\n   ran {r['ran_at']} · images {r['image_tag']} · tokens {r['tokens_in']} in / {r['tokens_out']} out · ₹{r['cost_inr']}")
-print("\n   " + ("✅ PROOF PASSED" if r["passed"] else "❌ PROOF FAILED: send this output to Claude"))
+print("\n   " + ("✅ PROOF PASSED" if r["passed"] else "❌ PROOF FAILED: send this output to the project team"))
 PY
   else
     warn "Could not read outputs/_proof/latest.json (your Blob role may still be propagating). Job logs:"

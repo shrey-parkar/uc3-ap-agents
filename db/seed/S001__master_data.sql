@@ -76,7 +76,7 @@ INSERT INTO accounting.creditor_aliases (creditor_id, alias) VALUES
 (N'CR-010', N'اللؤلؤة للغسيل'),
 (N'CR-011', N'PackRight'),
 (N'CR-011', N'Pack Right Packaging'),
-(N'CR-011', N'Packright'),
+(N'CR-011', N'PACKRIGHT PKG'),
 (N'CR-012', N'CoolTech'),
 (N'CR-012', N'Cool Tech Kitchen'),
 (N'CR-012', N'Cooltech Maintenance'),

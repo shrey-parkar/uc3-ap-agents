@@ -13,8 +13,9 @@ sql_open_firewall
 sqlcmd_base -Q "IF OBJECT_ID('dbo.schema_migrations') IS NULL
   CREATE TABLE dbo.schema_migrations (
     version    VARCHAR(100) NOT NULL CONSTRAINT PK_schema_migrations PRIMARY KEY,
-    applied_at DATETIME2(3) NOT NULL CONSTRAINT DF_schema_migrations_at DEFAULT SYSUTCDATETIME());" >/dev/null \
-  || die "Could not connect as $(az account show --query user.name -o tsv). If it says 'Login failed', you are not the SQL admin: the person who ran deploy.sh infra is."
+    applied_at DATETIME2(3) NOT NULL CONSTRAINT DF_schema_migrations_at DEFAULT SYSUTCDATETIME());" >/tmp/migrate.out 2>&1 \
+  || { cat /tmp/migrate.out >&2
+       die "Could not connect as $(az account show --query user.name -o tsv) (message above). 'Login failed' means you are not the SQL admin: the person who ran deploy.sh infra is."; }
 ok "Connected with your Entra login (no SQL password exists)"
 
 step "Migrations and seeds"
@@ -25,7 +26,7 @@ for f in db/migrations/V*.sql db/seed/S*.sql; do
     info "$v already applied"; continue
   fi
   info "applying $v …"
-  sql_file "$f" >/tmp/migrate.out 2>&1 || { cat /tmp/migrate.out >&2; die "$v failed. Nothing after it ran. Send the error to Claude."; }
+  sql_file "$f" >/tmp/migrate.out 2>&1 || { cat /tmp/migrate.out >&2; die "$v failed. Nothing after it ran. Send this error to the project team."; }
   sqlcmd_base -Q "INSERT INTO dbo.schema_migrations (version) VALUES ('$v');" >/dev/null
   ok "$v"
   applied=$((applied + 1))

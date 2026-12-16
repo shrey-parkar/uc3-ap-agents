@@ -60,7 +60,7 @@ def plan() -> list[tuple[str, str, str]]:
     """(file, split, model) jobs: prebuilt-read for every accepted build file; all four models for the
     15 comparison files (all of them are build files)."""
     rows = list(csv.DictReader((ROOT / "data/generated/manifest.csv").open(encoding="utf-8")))
-    compare = set((ROOT / "data/generated/di_comparison_sample.txt").read_text().split())
+    compare = set((ROOT / "data/generated/di_comparison_sample.txt").read_text(encoding="utf-8").split())
     jobs = []
     for r in rows:
         if r["split"] != "build" or r["intake"] not in ("accepted", "duplicate"):

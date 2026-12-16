@@ -22,8 +22,8 @@ def paths():
 
 
 def test_status_machines_copy_is_identical():
-    a = json.loads((ROOT / "data/master/status_machines.json").read_text())
-    b = json.loads((ROOT / "services/common/uc3common/books/status_machines.json").read_text())
+    a = json.loads((ROOT / "data/master/status_machines.json").read_text(encoding="utf-8"))
+    b = json.loads((ROOT / "services/common/uc3common/books/status_machines.json").read_text(encoding="utf-8"))
     assert a == b, "copy data/master/status_machines.json to services/common/uc3common/books/"
 
 
@@ -68,5 +68,5 @@ def test_each_job_has_its_package(paths, monkeypatch):
 
 
 def test_api_route_modules_are_included():
-    main = (ROOT / "services/api/app/main.py").read_text()
+    main = (ROOT / "services/api/app/main.py").read_text(encoding="utf-8")
     assert "include_router(review_router)" in main and "include_router(batches_router)" in main

@@ -94,7 +94,7 @@ def test_aliases_unique_ignoring_case():
     import json
     from collections import defaultdict
     from pathlib import Path
-    suppliers = json.loads((Path(__file__).resolve().parents[1] / "data/master/suppliers.json").read_text())
+    suppliers = json.loads((Path(__file__).resolve().parents[1] / "data/master/suppliers.json").read_text(encoding="utf-8"))
     seen = defaultdict(list)
     for s in suppliers:
         for a in s["aliases"]:

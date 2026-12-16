@@ -73,7 +73,7 @@ def test_no_role_assignments_in_bicep(arm):
 
 
 def test_security_settings_in_source():
-    text = {p.name: p.read_text() for p in (INFRA / "modules").glob("*.bicep")}
+    text = {p.name: p.read_text(encoding="utf-8") for p in (INFRA / "modules").glob("*.bicep")}
     assert "azureADOnlyAuthentication: true" in text["sql.bicep"]
     assert "param adminUserEnabled bool = false" in text["acr.bicep"]  # on only in keys mode
     assert "enableRbacAuthorization: true" in text["keyvault.bicep"]
@@ -87,7 +87,7 @@ def test_security_settings_in_source():
 
 
 def test_roles_script_covers_the_access_plan():
-    roles = (SCRIPTS / "roles.sh").read_text()
+    roles = (SCRIPTS / "roles.sh").read_text(encoding="utf-8")
     expected = [
         ("api", "Storage Queue Data Message Sender"), ("api", "Key Vault Secrets User"),
         ("invoice", "Storage Blob Data Reader"), ("invoice", "Storage Queue Data Message Processor"),
@@ -112,7 +112,7 @@ SECRET_PATTERNS = [
 @pytest.mark.parametrize("path", sorted([*INFRA.rglob("*.bicep*"), INFRA / "config.env", *SCRIPTS.glob("*.sh"),
                                          *(ROOT / "services").rglob("*.py")]), ids=lambda p: p.name)
 def test_no_secrets_in_source(path):
-    text = path.read_text()
+    text = path.read_text(encoding="utf-8")
     for pat in SECRET_PATTERNS:
         assert not pat.search(text), f"possible secret in {path.relative_to(ROOT)}: {pat.pattern}"
 

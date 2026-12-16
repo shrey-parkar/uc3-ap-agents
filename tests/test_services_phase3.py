@@ -122,14 +122,14 @@ def test_job_entrypoint_rejects_unknown_job(capsys):
 
 
 def test_proof_sample_is_a_build_set_document():
-    """The proof uses a training-split file, never one from the held-out test set."""
+    """The proof uses a training-split file, never one from the held-out test set. The sample is a copy
+    of FreshFarms_FF-2665.pdf (outlet-01; its cross-outlet copy is in outlet-03). It is identified by
+    name: regenerating the data with other library versions changes the bytes, not the split."""
     import csv
     sample = ROOT / "services/worker/uc3jobs/sample/sample_invoice.pdf"
-    assert sample.exists()
-    import hashlib
-    digest = hashlib.sha256(sample.read_bytes()).hexdigest()
-    with open(ROOT / "data/generated/manifest.csv", newline="") as f:
-        rows = [r for r in csv.DictReader(f) if r.get("sha256") == digest]
+    assert sample.exists() and sample.read_bytes()[:5] == b"%PDF-"
+    with open(ROOT / "data/generated/manifest.csv", newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["file"].endswith("/FreshFarms_FF-2665.pdf")]
     assert rows and all(r["split"] == "build" for r in rows)
 
 

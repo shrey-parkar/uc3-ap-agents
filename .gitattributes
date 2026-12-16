@@ -1,0 +1,22 @@
+# Same line endings for everyone (Windows laptops, Cloud Shell, GitHub runners).
+# Text files are stored with LF; shell scripts must stay LF or bash cannot run them.
+* text=auto eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files: never touch their bytes (a changed byte changes the SHA-256 the tests check).
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tif binary
+*.tiff binary
+*.heic binary
+*.gz binary
+*.zip binary
+*.xlsx binary
+*.docx binary
+*.ttf binary
+*.otf binary
+*.ico binary

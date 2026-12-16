@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "services" / "worker"))
 
 from uc3common import auth  # noqa: E402
 
-CA = (ROOT / "infra" / "modules" / "containerapps.bicep").read_text()
+CA = (ROOT / "infra" / "modules" / "containerapps.bicep").read_text(encoding="utf-8")
 
 # The plan in the docs and in the chat: which secrets each app or job receives.
 EXPECTED_SECRETS = {
@@ -66,17 +66,17 @@ def test_keys_are_only_read_in_keys_mode():
 
 
 def test_no_key_in_outputs():
-    outputs = [l for p in (ROOT / "infra").rglob("*.bicep") for l in p.read_text().splitlines()
+    outputs = [l for p in (ROOT / "infra").rglob("*.bicep") for l in p.read_text(encoding="utf-8").splitlines()
                if l.startswith("output ")]
     assert outputs
     assert not any(re.search(r"(?i)listKeys|listCredentials|jwt|secret|key\b", l) for l in outputs), outputs
 
 
 def test_switch_in_config_and_params():
-    assert re.search(r'^UC3_AUTH_MODE="(keys|identity)"', (ROOT / "infra" / "config.env").read_text(), re.M)
-    params = (ROOT / "infra" / "main.bicepparam").read_text()
+    assert re.search(r'^UC3_AUTH_MODE="(keys|identity)"', (ROOT / "infra" / "config.env").read_text(encoding="utf-8"), re.M)
+    params = (ROOT / "infra" / "main.bicepparam").read_text(encoding="utf-8")
     assert "readEnvironmentVariable('UC3_AUTH_MODE', 'identity')" in params
-    main = (ROOT / "infra" / "main.bicep").read_text()
+    main = (ROOT / "infra" / "main.bicep").read_text(encoding="utf-8")
     assert "@secure()\nparam jwtSigningKey string" in main
     assert "adminUserEnabled: authMode == 'keys'" in main
 
@@ -154,25 +154,25 @@ def test_email_signs_the_exact_bytes_it_sends(monkeypatch):
 
 
 def test_settings_never_hold_keys():
-    text = (ROOT / "services" / "common" / "uc3common" / "settings.py").read_text()
+    text = (ROOT / "services" / "common" / "uc3common" / "settings.py").read_text(encoding="utf-8")
     for name in ("STORAGE_ACCOUNT_KEY", "OPENAI_API_KEY", "DOCINT_KEY", "ACS_KEY", "JWT_SIGNING_KEY"):
         assert name not in text
 
 
 def test_no_code_logs_or_returns_key_values():
     for p in (ROOT / "services").rglob("*.py"):
-        for line in p.read_text().splitlines():
+        for line in p.read_text(encoding="utf-8").splitlines():
             if re.search(r"log\w*\.(info|warning|error|debug|exception)\(", line):
                 assert not re.search(r"_KEY|api-key|AccountKey|jwt", line, re.I), (p.name, line)
 
 
 def test_scripts_handle_both_modes():
     scripts = ROOT / "scripts"
-    deploy = (scripts / "deploy.sh").read_text()
+    deploy = (scripts / "deploy.sh").read_text(encoding="utf-8")
     assert "keys_mode || roles_in_place" in deploy and "check_key_access" in deploy
     assert "--secret-name jwt-signing-key" in deploy
-    assert "--auth-mode \"$(keys_mode && echo key || echo login)\"" in (scripts / "status.sh").read_text()
-    rotate = (scripts / "rotate-keys.sh").read_text()
+    assert "--auth-mode \"$(keys_mode && echo key || echo login)\"" in (scripts / "status.sh").read_text(encoding="utf-8")
+    rotate = (scripts / "rotate-keys.sh").read_text(encoding="utf-8")
     for what in ("storage account keys renew", "cognitiveservices account keys regenerate", "communication regenerate-key",
                  "acr credential renew"):
         assert what in rotate
@@ -182,7 +182,7 @@ def test_scripts_handle_both_modes():
 def test_scripts_read_booleans_in_any_case():
     # az prints Bicep booleans as 'true' or 'True' depending on the CLI version (0.4.1 bug in status.sh).
     for p in (ROOT / "scripts").glob("*.sh"):
-        for line in p.read_text().splitlines():
+        for line in p.read_text(encoding="utf-8").splitlines():
             if re.search(r'= "True" \]', line):
                 assert '= "true" ]' in line, (p.name, line)
 

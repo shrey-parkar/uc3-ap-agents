@@ -1,5 +1,36 @@
 # Changes
 
+## 0.5.0 (16 Dec 2026): Phases 4 and 5 (sign-in, users, mock systems, upload page, intake gate)
+
+**Added**
+- ap-api: sign-in (bcrypt, lockout after 5 failures for 15 min, 8-hour JWT sessions, uniform
+  error for unknown users), sign-out, change own password; admin user management (set password +
+  activate, deactivate, unlock); `/outlets`; `POST /uploads/files` and `GET /uploads/files`.
+- Intake gate (`services/api/app/gate.py`): 14 content checks with reason codes that match the
+  generated test data; HEIC → JPEG; claim-first duplicate handling with the unique indexes
+  (`services/api/app/intake.py`); blobs written once under
+  `documents/<outlet_id>/<yyyy-mm>/<UPL-code>/<F-code>.<ext>`; queue message per file.
+- Without Event Grid (not registered yet) ap-api sends the "new file" queue message itself
+  (`API_SENDS_QUEUE_MESSAGE`, set by Bicep from `enableEventGrid`).
+- Mock accounting (`/suppliers…`) and mock stock (`/grns`) read endpoints; money as exact strings.
+- Website: React + Vite app (Sign in, Upload with folder drop and batching, Uploaded files, Users,
+  My account), built in the image; nginx passes `/api/` to ap-api (same origin, no CORS) and sets
+  security headers (CSP, no framing).
+- `db/migrations/V010__phase4_settings.sql`: sign-in settings (no new tables).
+- Team: `docs/TEAM.md`, `docs/CONTRACT.md` (Phases 6-9), `.github/CODEOWNERS`,
+  `.github/workflows/tests.yml` (tests and web build on every pull request).
+- Tests: API sign-in, roles, uploads, duplicates, races, storage failure, all 265 generated files
+  through the API; mocks; website build and limits. 183 tests.
+
+**Changed**
+- Worker: reads ap-api's messages (`uc3.FileReceived`, `uc3.CrossOutletCopy`); the placeholder
+  Invoice job logs `phase5.file_seen`.
+- Docs: `PROJECT_CONTEXT.md` (phase plan now 0-11, blob layout), `README.md`, `docs/phase45/README.md`.
+
+**After applying this release** (Cloud Shell): `./scripts/migrate.sh` (adds V010),
+`./scripts/deploy.sh images`, `./scripts/deploy.sh apps`. Then follow "Trying it live" in
+`docs/phase45/README.md`.
+
 ## 0.4.2 (16 Dec 2026): fix from the first keys-mode deployment
 
 **Fixed**

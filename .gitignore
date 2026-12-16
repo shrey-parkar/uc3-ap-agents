@@ -13,3 +13,5 @@ data/generated/uploads/
 
 # Generated for the Azure admin by scripts/roles.sh --emit (contains ids, not secrets)
 roles-for-admin.sh
+node_modules/
+dist/

@@ -1,0 +1,22 @@
+# Who reviews changes to which folder. GitHub asks these people to review each pull request.
+# Replace the commented lines with real GitHub usernames once the team confirms the split
+# (docs/TEAM.md), then remove the leading '#'.
+
+# Default: everything not listed below (infra, scripts, database, API, shared code, docs).
+*                                   @shrey-parkar
+
+# Invoice Agent + Review screen (Phases 6-7)
+# /services/worker/uc3jobs/invoice/  @TEAMMATE-1
+# /services/web/app/src/pages/Review* @TEAMMATE-1
+
+# Payment Agent + follow-up + Approvals (Phases 8-9)
+# /services/worker/uc3jobs/payment/  @TEAMMATE-2
+# /services/worker/uc3jobs/followup/ @TEAMMATE-2
+
+# Web screens (all phases)
+# /services/web/                     @TEAMMATE-3
+
+# Shared contracts: changes need the lead's review
+/docs/CONTRACT.md                   @shrey-parkar
+/db/                                @shrey-parkar
+/infra/                             @shrey-parkar

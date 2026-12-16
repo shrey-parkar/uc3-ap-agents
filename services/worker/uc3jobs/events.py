@@ -14,6 +14,8 @@ class NewBlob:
     blob_path: str
     url: str
     event_id: str
+    event_type: str = "Microsoft.Storage.BlobCreated"
+    file_code: str | None = None   # set when ap-api sent the message (uc3.FileReceived / uc3.CrossOutletCopy)
 
 
 def decode_message(content: str) -> dict:
@@ -35,11 +37,13 @@ def parse_blob_created(content: str) -> NewBlob:
             raise ValueError("expected exactly one event per message")
         event = event[0]
     event_type = event.get("eventType") or event.get("type")
-    if event_type not in ("Microsoft.Storage.BlobCreated", "uc3.CrossOutletCopy"):
+    if event_type not in ("Microsoft.Storage.BlobCreated", "uc3.FileReceived", "uc3.CrossOutletCopy"):
         raise ValueError(f"unexpected event type {event_type!r}")
     url = event.get("data", {}).get("url", "")
     path = unquote(urlparse(url).path).lstrip("/")
     container, _, blob_path = path.partition("/")
     if not container or not blob_path:
         raise ValueError("event has no blob url")
-    return NewBlob(container=container, blob_path=blob_path, url=url, event_id=str(event.get("id", "")))
+    file_code = (event.get("uc3") or {}).get("file_code")
+    return NewBlob(container=container, blob_path=blob_path, url=url, event_id=str(event.get("id", "")),
+                   event_type=event_type, file_code=file_code)

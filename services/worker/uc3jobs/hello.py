@@ -1,4 +1,4 @@
-"""Phase 3 versions of the three jobs: prove the trigger, the identity and the database work.
+"""Placeholder versions of the three jobs: prove the trigger, the identity and the database work.
 
 Phase 4 (Invoice Agent) and Phase 6 (Payment Agent, follow-up) replace these.
 """
@@ -30,8 +30,10 @@ def invoice_agent(settings: Settings) -> int:
             try:
                 blob = parse_blob_created(msg.content)
                 log.info("new blob %s/%s (event %s)", blob.container, blob.blob_path, blob.event_id)
-                audit.event(conn, "invoice-agent", "phase3.blob_seen", entity="blob",
-                            entity_id=blob.blob_path[-60:])
+                # Phase 5 placeholder: the file stays 'queued' in intake.files; the real Invoice Agent
+                # (Phase 6) processes it, and its housekeeping re-queues files this placeholder saw.
+                audit.event(conn, "invoice-agent", "phase5.file_seen", entity="file" if blob.file_code else "blob",
+                            entity_id=blob.file_code or blob.blob_path[-60:], new={"event_type": blob.event_type})
                 handled += 1
             except ValueError as exc:
                 log.warning("unreadable message %s: %s", msg.id, exc)

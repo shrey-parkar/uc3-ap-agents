@@ -1,0 +1,6 @@
+# Keep build uploads small and reproducible (az acr build sends this folder).
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+web/app/node_modules
+web/app/dist

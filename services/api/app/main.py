@@ -1,21 +1,20 @@
-"""ap-api, Phase 3 version: proves the API can reach SQL, Blob and Key Vault with its identity.
-
-Phase 4 replaces this with the real API (login, intake gate, review, approvals).
-"""
+"""ap-api: sign-in and users (Phase 4), uploads and the intake gate (Phase 5), health checks."""
 from __future__ import annotations
 
 import time
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
 from uc3common.settings import get_settings
 from uc3common.telemetry import setup
 
+from .routes import router
+
 settings = get_settings()
 log = setup(settings.service_name)
 app = FastAPI(title="UC3 ap-api", version=settings.image_tag)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"])
+# No CORS: the browser reaches the API through the website's own address (nginx /api/ proxy).
+app.include_router(router)
 
 
 def _check(name: str, fn) -> dict:
@@ -50,30 +49,17 @@ def check_login_key() -> str:
     """Identity mode: the JWT signing key is in Key Vault. Keys mode: it is a Container Apps secret."""
     from uc3common import auth
 
-    if auth.keys_mode():
-        import os
+    from .security import signing_key
 
-        n = len(os.environ.get("JWT_SIGNING_KEY", ""))
-        if n < 40:
-            raise RuntimeError("JWT_SIGNING_KEY missing or too short (keys mode)")
-        return "jwt-signing-key present (Container Apps secret)"
-    return check_key_vault()
-
-
-def check_key_vault() -> str:
-    from azure.keyvault.secrets import SecretClient
-    from uc3common.identity import credential
-
-    client = SecretClient(settings.key_vault_uri, credential())
-    client.get_secret("jwt-signing-key")  # value is never returned or logged
-    return "jwt-signing-key present"
+    signing_key()  # raises if missing or too short; the value is never returned
+    return "jwt-signing-key present (" + ("Container Apps secret" if auth.keys_mode() else "Key Vault") + ")"
 
 
 @app.get("/")
 def root() -> dict:
     from uc3common.auth import mode
 
-    return {"service": "ap-api", "phase": 3, "version": settings.image_tag, "auth_mode": mode()}
+    return {"service": "ap-api", "phase": 5, "version": settings.image_tag, "auth_mode": mode()}
 
 
 @app.get("/health")

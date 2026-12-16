@@ -103,17 +103,17 @@ def test_http_health_endpoints(svc, monkeypatch):
     fastapi_testclient = pytest.importorskip("fastapi.testclient")
     monkeypatch.delenv("APPLICATIONINSIGHTS_CONNECTION_STRING", raising=False)
     sys.path.insert(0, str(ROOT / "services" / svc))
-    sys.modules.pop("app", None)
-    sys.modules.pop("app.main", None)
+    for m in [m for m in sys.modules if m == "app" or m.startswith("app.")]:
+        sys.modules.pop(m)
     try:
         module = importlib.import_module("app.main")
         client = fastapi_testclient.TestClient(module.app)
         assert client.get("/health").json() == {"status": "ok"}
-        assert client.get("/").json()["phase"] == 3
+        assert client.get("/").json()["phase"] >= 3
     finally:
         sys.path.remove(str(ROOT / "services" / svc))
-        sys.modules.pop("app", None)
-        sys.modules.pop("app.main", None)
+        for m in [m for m in sys.modules if m == "app" or m.startswith("app.")]:
+            sys.modules.pop(m)
 
 
 def test_job_entrypoint_rejects_unknown_job(capsys):
@@ -131,3 +131,12 @@ def test_proof_sample_is_a_build_set_document():
     with open(ROOT / "data/generated/manifest.csv", newline="") as f:
         rows = [r for r in csv.DictReader(f) if r.get("sha256") == digest]
     assert rows and all(r["split"] == "build" for r in rows)
+
+
+def test_event_from_ap_api():
+    msg = {"id": "m-1", "eventType": "uc3.FileReceived",
+           "data": {"url": "https://acct.blob.core.windows.net/documents/outlet-01/2026-12/UPL-20261216-ABCDEF/F-000001.pdf"},
+           "uc3": {"file_code": "F-000001"}}
+    blob = parse_blob_created(json.dumps(msg))
+    assert blob.container == "documents" and blob.blob_path.endswith("F-000001.pdf")
+    assert blob.event_type == "uc3.FileReceived" and blob.file_code == "F-000001"

@@ -15,7 +15,7 @@ Design: see the Phase 0 architecture doc (shared separately) and `docs/`.
 | `data/master/` | Master data (company, outlets, suppliers, banks), payment-terms catalogue, flag catalogue, status machines |
 | `data/samples/` | Small example files (e.g. a valid bank bulk-upload file) |
 | `data/generated/` | Phase 2 synthetic documents: outlet upload folders, labels, manifest, problem register, mock-system history |
-| `db/migrations/` | T-SQL migrations for Azure SQL, run in order V001 → V009 |
+| `db/migrations/` | T-SQL migrations for Azure SQL (20 tables), run in order V001 → V010 |
 | `db/seed/` | Generated seed data (do not edit by hand) |
 | `schemas/` | JSON Schemas: the fixed extraction structure and the ground-truth label format, with examples |
 | `tools/` | Generators and validators (master data, seed SQL, bank file, SQL lint) |
@@ -24,7 +24,8 @@ Design: see the Phase 0 architecture doc (shared separately) and `docs/`.
 | `scripts/` | Cloud Shell scripts: preflight, deploy, roles, secrets, migrate, status |
 | `services/` | Container images: web, api, mock systems, worker (all jobs) |
 | `tests/` | Automated checks that everything above agrees |
-| `docs/phase1/` … `docs/phase3/` | Design documents per phase (Phase 2 = how the data was generated; Phase 3 = how to deploy) |
+| `docs/phase1/` … `docs/phase45/` | Design documents per phase (Phase 2 = how the data was generated; Phase 3 = how to deploy; Phases 4-5 = sign-in and uploads) |
+| `docs/TEAM.md`, `docs/CONTRACT.md` | Who does what, and what each part receives and produces |
 
 ## Phase status
 
@@ -33,8 +34,10 @@ Design: see the Phase 0 architecture doc (shared separately) and `docs/`.
 | 0 – Design and approvals | Doc written; awaiting AI Team review |
 | 1 – Data design | Delivered |
 | 2 – Synthetic data | Delivered |
-| 3 – Azure foundation | **Delivered** (0.3.0): Bicep, deploy scripts, placeholder apps, proof job |
-| 4 – Intake + Invoice Agent | Next (includes the Document Intelligence 15-sample comparison) |
+| 3 – Azure foundation | **Delivered** (0.3.0–0.4.2): proof passed in Azure (keys mode) |
+| 4 – Backend: API, sign-in, users, mock systems | **Delivered** (0.5.0) |
+| 5 – Upload page and intake gate | **Delivered** (0.5.0) |
+| 6–11 – Agents, review, approvals, evaluation, hardening | Next: see `docs/TEAM.md` and `docs/CONTRACT.md` |
 
 ## Quick start
 

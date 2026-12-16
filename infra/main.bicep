@@ -142,6 +142,7 @@ module apps 'modules/containerapps.bicep' = {
     acsEndpoint: acs.outputs.endpoint
     emailSender: acs.outputs.senderAddress
     emailAllowList: emailAllowList
+    enableEventGrid: enableEventGrid
   }
 }
 

@@ -3,7 +3,7 @@
 > **For any AI assistant or new teammate.** Read this whole file before writing code, answering design
 > questions or planning work. It records what the project is, every decision already made and why,
 > what is deployed in Azure, how work is released, and what comes next.
-> State as of **16 Dec 2026, release 0.4.1**. If the repository's `VERSION` is newer, read `CHANGES.md`
+> State as of **16 Dec 2026, release 0.5.0**. If the repository's `VERSION` is newer, read `CHANGES.md`
 > for what changed since.
 
 ---
@@ -110,7 +110,8 @@ in the database and capped per day in the app.
 - Repository: **`github.com/shrey-parkar/uc3-ap-agents`** (private).
 - Releases so far: 0.1.0 (Phase 1), 0.2.0 (Phase 2), **0.2.1** (baseline committed to GitHub),
   **0.3.0** (Phase 3 infrastructure), **0.3.1** (fixes from the first real deployment), **0.4.0** (database
-  rebuilt as 20 tables), **0.4.1** (keys mode: runs without role assignments). See `CHANGES.md`.
+  rebuilt as 20 tables), **0.4.1** (keys mode: runs without role assignments), **0.4.2** (proof fixes; Phase 3 proof
+  passed), **0.5.0** (Phases 4 + 5: sign-in, users, mocks, upload page, intake gate; team files). See `CHANGES.md`.
 - Each release is a full-snapshot zip, without `data/generated/uploads/` (rebuild with
   `python tools/gen/build.py`, byte-identical). Apply with `docs/UPDATING.md` (rsync `--delete`, commit,
   push). Hand edits not sent back are overwritten by the next release.
@@ -199,9 +200,9 @@ ignores and never touches their resources.
 1. Outlet staff log in and upload a folder of files (any size, any time).
 2. **ap-api** runs the 14-check intake gate (browser checks are only for speed; the server decides),
    claims the file by SHA-256 hash in SQL, writes the original to
-   `documents/<OUTLET>/<upload yyyy-mm>/<UPL-code>/<D-code>.<ext>` and records it.
-3. **Event Grid** puts one message per new blob on `new-documents`. ap-api enqueues messages itself for
-   cross-outlet copies.
+   `documents/<outlet_id>/<upload yyyy-mm>/<UPL-code>/<F-code>.<ext>` and records it in `intake.files`.
+3. **Event Grid** puts one message per new blob on `new-documents` (until Event Grid is registered,
+   ap-api sends that message itself). ap-api always enqueues messages for cross-outlet copies.
 4. **Invoice Agent** job wakes (KEDA), takes messages until the queue is empty or 15 min, and per file:
    Document Intelligence Read → LLM classifies and splits into segments → prebuilt model per segment →
    LLM extracts with per-field confidence → supplier match → duplicate checks under a per-supplier lock →
@@ -288,7 +289,7 @@ touch bank files) and, in Phase 6, a role for ap-api to start the payment job (R
 ## 7. Blob layout
 
 ```
-documents/<OUTLET>/<upload yyyy-mm>/<UPL-code>/<D-code>.<ext>   originals; written once by ap-api only
+documents/<outlet_id>/<upload yyyy-mm>/<UPL-code>/<F-code>.<ext>   originals; written once by ap-api only
 outputs/<OUTLET>/<doc yyyy-mm>/AP_IMPORT_<OUTLET>_<yyyy-mm>.xlsx rebuilt after every change
 outputs/petty-cash/PETTY_CASH_<yyyy-mm>.xlsx                    one tab per outlet + summary
 outputs/batches/<batch>/v<n>/BANK_…csv, APPROVAL_…pdf/.xlsx, RECON_…xlsx, SOA/<CR-xxx>.pdf   written once
@@ -446,12 +447,15 @@ image serves both mocks (`SERVICE_NAME`). Settings reach containers as environme
 | 0 | Architecture, decision records (Claude doc "AP Agents – Phase 0 Architecture and Decision Records") | Done; awaiting review |
 | 1 | Master data, terms, flags, state machines, schema, bank file format, extraction/label schemas | Done (0.1.0) |
 | 2 | Synthetic documents, labels, history | Done (0.2.0) |
-| 3 | Azure infrastructure, scripts, placeholder apps, proof | Deployed; waiting for roles → apps → proof |
-| 4 | Intake API + Invoice Agent; Document Intelligence 15-sample comparison; first accuracy numbers | Next (after the database decision) |
-| 5 | Web app (React): upload, review queue, dashboards | Planned |
-| 6 | Payment Agent + follow-up; ap-api role to start the payment job | Planned |
-| 7 | Approval, download, mark-paid, close-out end to end; `draft → on_hold` transition | Planned |
-| 8 | Evaluation on the 53 held-out files, hardening, demo, stop/cleanup script | Planned |
+| 3 | Azure infrastructure, scripts, placeholder apps, proof | **Done** (0.3.0–0.4.2): proof passed 16 Dec 2026 in keys mode |
+| 4 | Backend: API, sign-in (bcrypt, lockout, JWT), users admin, mock accounting and stock services | **Built** (0.5.0) |
+| 5 | Upload page and intake gate (14 checks, hash claim, duplicates, blob + queue) | **Built** (0.5.0) |
+| 6 | Invoice Agent (DI comparison, extraction, checks, booking, Excel outputs) + housekeeping | Next: track 1 (`docs/TEAM.md`) |
+| 7 | Review screen | Track 1 |
+| 8 | Payment Agent + reconciliation + approval pack | Track 2 |
+| 9 | Approval workflow, bank file download, mark paid, close | Track 2 |
+| 10 | Evaluation on the 53 held-out files | Everyone |
+| 11 | Hardening, narrower database permissions, demo, stop/cleanup script | Lead |
 
 ## 19. Evaluation and demo
 

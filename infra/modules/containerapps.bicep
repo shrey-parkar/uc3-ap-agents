@@ -42,6 +42,8 @@ param docIntelEndpoint string
 param acsEndpoint string
 param emailSender string
 param emailAllowList string
+@description('true when Event Grid puts BlobCreated messages on the queue; otherwise ap-api sends them.')
+param enableEventGrid bool
 
 var placeholderApp = 'mcr.microsoft.com/k8se/quickstart:latest'
 var placeholderJob = 'mcr.microsoft.com/k8se/quickstart-jobs:latest'
@@ -214,6 +216,7 @@ resource api 'Microsoft.App/containerApps@2025-01-01' = {
           env: concat(commonEnv, [
             { name: 'AZURE_CLIENT_ID', value: identities.api.clientId }
             { name: 'SERVICE_NAME', value: 'ap-api' }
+            { name: 'API_SENDS_QUEUE_MESSAGE', value: enableEventGrid ? 'false' : 'true' }
           ], envStorage, envJwt)
         }
       ]

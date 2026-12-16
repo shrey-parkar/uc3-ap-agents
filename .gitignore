@@ -15,3 +15,6 @@ data/generated/uploads/
 roles-for-admin.sh
 node_modules/
 dist/
+
+# infra/config.env holds resource names only (no secrets) and must be in git
+!infra/config.env

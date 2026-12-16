@@ -1,11 +1,13 @@
-# Phase 2 synthetic-data generator. Versions used to produce the delivered set;
-# other versions still work but may produce different bytes (labels are always rebuilt together).
-reportlab==5.0.1
-arabic-reshaper==3.1.0
-python-bidi==0.6.12
-pymupdf==2.2
-opencv-python-headless==5.0.0.93
-numpy==2.5.3
-pikepdf==10.16.0
-pillow==13.0.0.post1
-pillow-heif==1.9.0
+# Phase 2 synthetic-data generator. No exact versions: the generated files can differ by a few bytes
+# between library versions, but the labels and manifest are always rebuilt together with the files,
+# so every test still holds. (The first set was produced with reportlab 5.0, pymupdf 2.2, opencv 5.0,
+# numpy 2.5, pikepdf 10.16, pillow 13.0, pillow-heif 1.9.)
+reportlab>=4.2
+arabic-reshaper>=3.0
+python-bidi>=0.4
+pymupdf>=1.24
+opencv-python-headless>=4.9
+numpy>=1.26
+pikepdf>=8.0
+pillow>=10.4
+pillow-heif>=0.18

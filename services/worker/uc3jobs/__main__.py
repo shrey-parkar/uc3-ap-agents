@@ -19,9 +19,14 @@ def main(argv: list[str]) -> int:
     if job == "proof":
         from .proof import run
         return run(settings)
-    from . import hello
-    return {"invoice-agent": hello.invoice_agent, "payment-agent": hello.payment_agent,
-            "followup": hello.followup}[job](settings)
+    # One package per job, each owned by one person (docs/WORK_PLAN.md).
+    if job == "invoice-agent":
+        from .invoice import run
+    elif job == "payment-agent":
+        from .payment import run
+    else:
+        from .followup import run
+    return run(settings)
 
 
 if __name__ == "__main__":

@@ -25,7 +25,7 @@ Design: see the Phase 0 architecture doc (shared separately) and `docs/`.
 | `services/` | Container images: web, api, mock systems, worker (all jobs) |
 | `tests/` | Automated checks that everything above agrees |
 | `docs/phase1/` … `docs/phase45/` | Design documents per phase (Phase 2 = how the data was generated; Phase 3 = how to deploy; Phases 4-5 = sign-in and uploads) |
-| `docs/TEAM.md`, `docs/CONTRACT.md` | Who does what, and what each part receives and produces |
+| `docs/WORK_PLAN.md`, `docs/CONTRACT.md` | Who does what (4 tracks, folder owners, GitHub and deploy flow), and what each part receives and produces |
 
 ## Phase status
 
@@ -37,7 +37,7 @@ Design: see the Phase 0 architecture doc (shared separately) and `docs/`.
 | 3 – Azure foundation | **Delivered** (0.3.0–0.4.2): proof passed in Azure (keys mode) |
 | 4 – Backend: API, sign-in, users, mock systems | **Delivered** (0.5.0) |
 | 5 – Upload page and intake gate | **Delivered** (0.5.0) |
-| 6–11 – Agents, review, approvals, evaluation, hardening | Next: see `docs/TEAM.md` and `docs/CONTRACT.md` |
+| 6–11 – Agents, review, approvals, evaluation, hardening | In progress by 4 tracks: `docs/WORK_PLAN.md` |
 
 ## Quick start
 

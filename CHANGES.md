@@ -1,5 +1,35 @@
 # Changes
 
+## 0.6.0 (16 Dec 2026): team scaffold, the last zip release
+
+From now on all work arrives as GitHub pull requests (docs/WORK_PLAN.md).
+
+**Added**
+- `docs/WORK_PLAN.md`: four tracks (P1 platform, P2 Invoice Agent, P3 Payment Agent, P4 screens),
+  folder ownership, the full repository tree with owners, GitHub workflow, deploy flow, day-by-day plan,
+  Claude Project setup, pull-request checklist.
+- `services/common/uc3common/books/`: the only code that writes business tables. `base.py`
+  (transactions, status-move checks from the status machines, audit rows) works; the domain modules
+  have agreed signatures for P2 and P3 to fill in.
+- One package per job: `uc3jobs/invoice/`, `payment/`, `followup/` (still the placeholders);
+  `routes_review.py` and `routes_batches.py` for P4, already included by `main.py`.
+- `tools/capture_di.py` + `scripts/capture-di.sh`: record Document Intelligence results for the build
+  files into `data/fixtures/di/` (about ₹35), so the Invoice Agent can be built offline.
+- `changes/unreleased/` (one note per pull request instead of editing CHANGES.md), `tools/eval/README.md`.
+- Tests for the scaffold (202 tests in total).
+
+**Fixed**
+- GitHub Actions failed at "Install dependencies": `requirements-gen.txt` pinned exact versions
+  that are not on public PyPI. It now gives minimum versions only.
+
+**Changed**
+- `docs/PROJECT_CONTEXT.md` rewritten for the team (state, decision log with dates, keys mode,
+  Azure access, phase owners); `docs/CONTRACT.md` (books functions, route owners, JSON shapes, evaluation);
+  `.github/CODEOWNERS` (per-file owners); `docs/TEAM.md` points to the work plan.
+
+**After applying this release** (Cloud Shell): commit and push; `./scripts/deploy.sh images` and
+`./scripts/deploy.sh apps` (worker and API code moved; behaviour unchanged). No database change.
+
 ## 0.5.0 (16 Dec 2026): Phases 4 and 5 (sign-in, users, mock systems, upload page, intake gate)
 
 **Added**

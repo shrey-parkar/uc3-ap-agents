@@ -1,5 +1,8 @@
 # Updating the repository from a release zip
 
+> **Not used any more (0.6.0).** Changes now arrive as GitHub pull requests; deploy with `git pull` in
+> Cloud Shell (`docs/WORK_PLAN.md` §5). This page is kept for history.
+
 Every release zip is a **full snapshot** of the repository: every file, in its final place.
 There is nothing to place by hand. One sync command makes the repository match the zip:
 it adds new files, overwrites changed ones and removes files the release deleted.

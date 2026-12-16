@@ -1,22 +1,35 @@
-# Who reviews changes to which folder. GitHub asks these people to review each pull request.
-# Replace the commented lines with real GitHub usernames once the team confirms the split
-# (docs/TEAM.md), then remove the leading '#'.
+# Who reviews changes to which folder (docs/WORK_PLAN.md §2). GitHub asks these people to review
+# each pull request. P1 replaces the placeholders with real GitHub usernames and removes the '#'.
 
-# Default: everything not listed below (infra, scripts, database, API, shared code, docs).
-*                                   @shrey-parkar
+# Default owner: everything not listed below.
+*                                                   @shrey-parkar
 
-# Invoice Agent + Review screen (Phases 6-7)
-# /services/worker/uc3jobs/invoice/  @TEAMMATE-1
-# /services/web/app/src/pages/Review* @TEAMMATE-1
+# P2 Invoice Agent
+# /services/worker/uc3jobs/invoice/                 @P2-USERNAME
+# /services/common/uc3common/books/documents.py     @P2-USERNAME
+# /services/common/uc3common/books/invoices.py      @P2-USERNAME
+# /services/common/uc3common/books/reviews.py       @P2-USERNAME
+# /tools/eval/score_invoice.py                      @P2-USERNAME
 
-# Payment Agent + follow-up + Approvals (Phases 8-9)
-# /services/worker/uc3jobs/payment/  @TEAMMATE-2
-# /services/worker/uc3jobs/followup/ @TEAMMATE-2
+# P3 Payment Agent and close
+# /services/worker/uc3jobs/payment/                 @P3-USERNAME
+# /services/worker/uc3jobs/followup/closeout.py     @P3-USERNAME
+# /services/worker/uc3jobs/followup/reminders.py    @P3-USERNAME
+# /services/common/uc3common/books/batches.py       @P3-USERNAME
+# /services/common/uc3common/books/approvals.py     @P3-USERNAME
+# /services/common/uc3common/books/payments.py      @P3-USERNAME
+# /tools/eval/score_payment.py                      @P3-USERNAME
 
-# Web screens (all phases)
-# /services/web/                     @TEAMMATE-3
+# P4 Screens and evaluation report
+# /services/web/                                    @P4-USERNAME
+# /services/api/app/routes_review.py                @P4-USERNAME
+# /services/api/app/routes_batches.py               @P4-USERNAME
+# /tools/eval/export.py                             @P4-USERNAME
+# /tools/eval/report.py                             @P4-USERNAME
 
-# Shared contracts: changes need the lead's review
-/docs/CONTRACT.md                   @shrey-parkar
-/db/                                @shrey-parkar
-/infra/                             @shrey-parkar
+# Shared contracts and platform: always the lead
+/docs/CONTRACT.md                                   @shrey-parkar
+/db/                                                @shrey-parkar
+/infra/                                             @shrey-parkar
+/scripts/                                           @shrey-parkar
+/.github/                                           @shrey-parkar

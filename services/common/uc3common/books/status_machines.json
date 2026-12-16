@@ -1,0 +1,315 @@
+{
+  "purpose": "Allowed status moves for the 20-table design (release 0.4.0). The API enforces these (permission/validation code); the database enforces the money and approval rules with CHECKs, unique indexes, foreign keys and two triggers. tests/test_consistency.py checks the state names match the SQL CHECK lists.",
+  "machines": {
+    "intake.files.processing_status": {
+      "meaning": "The FILE's journey. Rejected files, exact re-uploads and cross-outlet copies are 'not_applicable' from the start. Business meaning lives on documents.",
+      "states": [
+        "receiving",
+        "queued",
+        "processing",
+        "done",
+        "error",
+        "upload_failed",
+        "not_applicable"
+      ],
+      "transitions": [
+        {
+          "from": "receiving",
+          "to": "queued",
+          "by": "ap-api",
+          "when": "file written to Blob and the queue message sent"
+        },
+        {
+          "from": "receiving",
+          "to": "upload_failed",
+          "by": "followup (housekeeping)",
+          "when": "stuck longer than receiving_timeout_minutes; frees the hash"
+        },
+        {
+          "from": "queued",
+          "to": "processing",
+          "by": "invoice-agent",
+          "when": "job takes the queue message"
+        },
+        {
+          "from": "processing",
+          "to": "done",
+          "by": "invoice-agent",
+          "when": "every document in the file has a final status"
+        },
+        {
+          "from": "processing",
+          "to": "queued",
+          "by": "invoice-agent",
+          "when": "attempt failed; the queue will redeliver (resumes from agent_runs.checkpoint_json)"
+        },
+        {
+          "from": "processing",
+          "to": "error",
+          "by": "invoice-agent",
+          "when": "attempts exhausted or unreadable"
+        },
+        {
+          "from": "error",
+          "to": "queued",
+          "by": "accountant (retry)",
+          "when": "manual retry from the review screen"
+        }
+      ]
+    },
+    "intake.documents.status": {
+      "meaning": "Outcome of one logical document inside a file.",
+      "states": [
+        "processing",
+        "extracted",
+        "needs_review",
+        "reviewer_fixed",
+        "duplicate_blocked",
+        "not_payable",
+        "rejected",
+        "error"
+      ],
+      "transitions": [
+        {
+          "from": "processing",
+          "to": "extracted",
+          "by": "invoice-agent",
+          "when": "no flags"
+        },
+        {
+          "from": "processing",
+          "to": "needs_review",
+          "by": "invoice-agent",
+          "when": "any blocking flag (a review_items row exists)"
+        },
+        {
+          "from": "processing",
+          "to": "duplicate_blocked",
+          "by": "invoice-agent",
+          "when": "duplicate found (duplicate_of_document_id set)"
+        },
+        {
+          "from": "processing",
+          "to": "not_payable",
+          "by": "invoice-agent",
+          "when": "sales document, statement or other non-payable type"
+        },
+        {
+          "from": "processing",
+          "to": "error",
+          "by": "invoice-agent",
+          "when": "could not be processed"
+        },
+        {
+          "from": "needs_review",
+          "to": "reviewer_fixed",
+          "by": "accountant",
+          "when": "all open review items resolved with fix/accept/map/override"
+        },
+        {
+          "from": "needs_review",
+          "to": "duplicate_blocked",
+          "by": "accountant",
+          "when": "confirms a duplicate"
+        },
+        {
+          "from": "needs_review",
+          "to": "rejected",
+          "by": "accountant",
+          "when": "reject_document"
+        },
+        {
+          "from": "duplicate_blocked",
+          "to": "reviewer_fixed",
+          "by": "accountant",
+          "when": "override_duplicate with reason"
+        },
+        {
+          "from": "error",
+          "to": "processing",
+          "by": "invoice-agent",
+          "when": "retry"
+        }
+      ]
+    },
+    "accounting.invoices.status": {
+      "meaning": "Invoice, credit note or petty-cash document in the books. Only 'open' or 'partially_paid' can enter a payment run; in_batch_version_id is set exactly while 'in_batch'.",
+      "states": [
+        "draft",
+        "open",
+        "on_hold",
+        "in_batch",
+        "partially_paid",
+        "paid",
+        "duplicate",
+        "void"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "open",
+          "by": "invoice-agent / accountant",
+          "when": "document extracted or reviewer_fixed"
+        },
+        {
+          "from": "draft",
+          "to": "duplicate",
+          "by": "invoice-agent / accountant",
+          "when": "duplicate confirmed"
+        },
+        {
+          "from": "draft",
+          "to": "void",
+          "by": "accountant",
+          "when": "document rejected"
+        },
+        {
+          "from": "open",
+          "to": "on_hold",
+          "by": "accountant",
+          "when": "hold with reason (review_items row, blocks_payment = 1)"
+        },
+        {
+          "from": "on_hold",
+          "to": "open",
+          "by": "accountant",
+          "when": "hold released"
+        },
+        {
+          "from": "open",
+          "to": "in_batch",
+          "by": "payment-agent",
+          "when": "selected in a version (pay line, or credit note proposed)"
+        },
+        {
+          "from": "partially_paid",
+          "to": "in_batch",
+          "by": "payment-agent",
+          "when": "remaining balance selected"
+        },
+        {
+          "from": "in_batch",
+          "to": "open",
+          "by": "payment-agent / followup",
+          "when": "version rejected or invalidated, or bank line failed (nothing settled yet)"
+        },
+        {
+          "from": "in_batch",
+          "to": "partially_paid",
+          "by": "payment-agent / followup",
+          "when": "version rejected/invalidated or line failed, but part was settled earlier"
+        },
+        {
+          "from": "in_batch",
+          "to": "on_hold",
+          "by": "accountant",
+          "when": "hold placed after selection (invalidates the version)"
+        },
+        {
+          "from": "in_batch",
+          "to": "paid",
+          "by": "followup",
+          "when": "owner marked paid and the line succeeded; amount_settled = total"
+        },
+        {
+          "from": "in_batch",
+          "to": "partially_paid",
+          "by": "followup",
+          "when": "only part of the balance was paid (e.g. 50% advance)"
+        },
+        {
+          "from": "open",
+          "to": "paid",
+          "by": "followup",
+          "when": "a credit note fully used by allocations, or a petty-cash entry booked as already paid"
+        }
+      ]
+    },
+    "workflow.batch_versions.status": {
+      "meaning": "One version of a payment run. Versions are never edited back: a rejection or an invalidating change makes a NEW version. Only one version is live at a time (UX_versions_one_live).",
+      "states": [
+        "preparing",
+        "needs_attention",
+        "pending_approval",
+        "rejected",
+        "invalidated",
+        "approved",
+        "marked_paid",
+        "archived"
+      ],
+      "transitions": [
+        {
+          "from": "preparing",
+          "to": "pending_approval",
+          "by": "payment-agent",
+          "when": "validator passed, files written (bank_file_sha256 set), email sent"
+        },
+        {
+          "from": "preparing",
+          "to": "needs_attention",
+          "by": "payment-agent",
+          "when": "validator still failing after 2 tries"
+        },
+        {
+          "from": "needs_attention",
+          "to": "invalidated",
+          "by": "payment-agent / owner",
+          "when": "replaced by a new version or cancelled"
+        },
+        {
+          "from": "preparing",
+          "to": "invalidated",
+          "by": "payment-agent",
+          "when": "Run now or a change arrived while preparing"
+        },
+        {
+          "from": "pending_approval",
+          "to": "approved",
+          "by": "accountant",
+          "when": "second approve row (slot 2) from a different accountant; trigger checks"
+        },
+        {
+          "from": "pending_approval",
+          "to": "rejected",
+          "by": "accountant",
+          "when": "a reject row with a reason (>= 15 chars); trigger checks"
+        },
+        {
+          "from": "pending_approval",
+          "to": "invalidated",
+          "by": "payment-agent",
+          "when": "owner Run now, a hold, or a bank change on a selected supplier"
+        },
+        {
+          "from": "approved",
+          "to": "invalidated",
+          "by": "payment-agent",
+          "when": "hold or bank change after approval forces a rebuild"
+        },
+        {
+          "from": "approved",
+          "to": "marked_paid",
+          "by": "owner",
+          "when": "after downloading the bank file (downloaded_at set); paid_by_role = owner"
+        },
+        {
+          "from": "marked_paid",
+          "to": "archived",
+          "by": "followup",
+          "when": "payments, allocations and invoice statuses updated; outputs archived"
+        }
+      ]
+    }
+  },
+  "approval_rules": [
+    "Two approvals from two different users with role 'accountant' on the same version: UQ_approvals_one_per_user + slots 1 and 2 (UX_approvals_slot) + FK (user_id, user_role) -> core.users(user_id, role) + CK user_role = 'accountant'.",
+    "Accountants only approve or reject; the Payment Agent prepares every version, so both accountants can always approve.",
+    "Each decision is tied to the exact bank file: FK (batch_version_id, bank_file_sha256) -> workflow.batch_versions.",
+    "A rejection needs a reason of at least 15 characters; the version becomes 'rejected' and the agent builds a new version (trigger_kind 'rejection'). Earlier approvals stay as history and do not count for the new version.",
+    "Approvals can be recorded only while the version is 'pending_approval' (trigger TR_approvals_only_pending).",
+    "A version can become 'approved' only with two approve rows and no reject row (trigger TR_batch_versions_rules).",
+    "Only the owner marks paid, only after 'approved' and the bank-file download: FK (marked_paid_by, paid_by_role) + CK paid_by_role = 'owner' + CK downloaded_at + trigger.",
+    "Approvals are append-only: app identities are denied UPDATE and DELETE on workflow.approvals.",
+    "No agent has a row in core.users, so no agent can approve, reject, download the bank file or mark paid."
+  ]
+}

@@ -12,13 +12,13 @@
  /tools/eval/score_invoice.py                      @DhanshreeOG
 
 # P3 Payment Agent and close
- /services/worker/uc3jobs/payment/                 @ananya
- /services/worker/uc3jobs/followup/closeout.py     @ananya
- /services/worker/uc3jobs/followup/reminders.py    @ananya
- /services/common/uc3common/books/batches.py       @ananya
- /services/common/uc3common/books/approvals.py     @ananya
- /services/common/uc3common/books/payments.py      @ananya
- /tools/eval/score_payment.py                      @ananya
+ /services/worker/uc3jobs/payment/                 @ananyaladda-parkar
+ /services/worker/uc3jobs/followup/closeout.py     @ananyaladda-parkar
+ /services/worker/uc3jobs/followup/reminders.py    @ananyaladda-parkar
+ /services/common/uc3common/books/batches.py       @ananyaladda-parkar
+ /services/common/uc3common/books/approvals.py     @ananyaladda-parkar
+ /services/common/uc3common/books/payments.py      @ananyaladda-parkar
+ /tools/eval/score_payment.py                      @ananyaladda-parkar
 
 # P4 Screens and evaluation report
  /services/web/                                    @ritesh-parkar

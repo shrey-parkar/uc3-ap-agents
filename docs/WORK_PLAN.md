@@ -3,6 +3,11 @@
 > Shared by all four Claude threads. Read together with `docs/PROJECT_CONTEXT.md` (everything about
 > the project), `docs/CONTRACT.md` (what each part receives and produces) and `docs/DB_CONTEXT.md`
 > (the 20 tables). State: release **0.6.0**, 16 Dec 2026. Phases 0-5 are done and live in Azure.
+>
+> **Stage A first (16 Dec decision):** everything is built and tested on our laptops using the real
+> Azure services, then deployed (Stage B). `docs/LOCAL_PLAN.md` replaces §5 and §7 of this file until
+> then; "dev run" below means running it yourself on localhost against the real services. Ownership (§1–2), steps (§6), GitHub (§4)
+> and the PR checklist (§9) are unchanged.
 
 ---
 
@@ -378,13 +383,15 @@ agreed in the stand-up and written into `docs/CONTRACT.md` first.
 ## 8. Claude Project: shared context, one thread per person
 
 1. Create a **Claude Project** "UC3 AP Agents". Add to the project's knowledge: `docs/PROJECT_CONTEXT.md`,
-   `docs/WORK_PLAN.md`, `docs/CONTRACT.md`, `docs/DB_CONTEXT.md` (and, if your plan shows **Add content →
+   `docs/WORK_PLAN.md`, `docs/CONTRACT.md`, `docs/DB_CONTEXT.md`, `docs/LOCAL_PLAN.md` (and, if your plan shows **Add content →
    GitHub**, connect the repository so Claude can read the real code; refresh it after merges).
    If the project cannot be shared between your accounts, each person creates the same project in their
    own account with the same four files.
 2. Project instructions (paste into the project's custom instructions):
    > You are helping one member of a 4-person intern team build UC3 Accounts-Payable Agents on Azure.
-   > Follow docs/PROJECT_CONTEXT.md, docs/WORK_PLAN.md and docs/CONTRACT.md exactly. Only change files
+   > Follow docs/PROJECT_CONTEXT.md, docs/WORK_PLAN.md, docs/LOCAL_PLAN.md and docs/CONTRACT.md exactly.
+   > We are in Stage A: everything runs on laptops (localhost) using the real Azure services; nothing
+   > is deployed until the Stage A gate (LOCAL_PLAN §8). Only change files
    > that the member owns (WORK_PLAN §2); propose anything else as a separate pull request for its owner.
    > Always give complete files with their full repository path, plus tests and the git commands; never
    > zips or fragments. Never ask for, print or store keys or passwords. Ground rule 2: worker model +

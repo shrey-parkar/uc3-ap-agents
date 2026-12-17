@@ -5,6 +5,8 @@
 > the repository and in Azure, every decision made (what, why, when), and what comes next.
 > Who does what and how work reaches GitHub and Azure: **`docs/WORK_PLAN.md`**. The 20 tables:
 > **`docs/DB_CONTEXT.md`**. What each part receives and produces: **`docs/CONTRACT.md`**.
+> **Current stage: Stage A, the whole project runs on our laptops using the real Azure services;
+> Azure hosting comes after (Stage B). How: `docs/LOCAL_PLAN.md` (it overrides WORK_PLAN §5 and §7).**
 > State as of **16 Dec 2026, release 0.6.0**. If `VERSION` is newer, read `CHANGES.md` and
 > `changes/unreleased/` for what changed since.
 
@@ -21,7 +23,10 @@
    table, a shared module, the contract) is proposed in its own pull request to the owner.
 4. **Do not re-open locked decisions** (section 4) unless the lead agrees.
 5. **Never put a key, password, token or connection string** in code, files, logs, chat or the repo.
+   Stage A exception: a person's own git-ignored `.env.local` on their own laptop, keys handed over in
+   person only and rotated after Stage A (`docs/LOCAL_PLAN.md` §2).
 6. **Deployment to Azure runs only from Azure Cloud Shell, by the lead**, with the scripts in `scripts/`.
+   In Stage A nothing new is deployed (`docs/LOCAL_PLAN.md`).
 7. **The model reasons; code checks and writes.** Agent tools only read and calculate. Writes happen
    through `services/common/uc3common/books/` after the validator passes. No tool may approve, reject,
    mark paid, upload to a bank, change bank details or delete.

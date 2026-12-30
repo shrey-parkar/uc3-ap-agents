@@ -1,0 +1,15 @@
+{
+  // Terminal → Run Task… : the same commands as `python dev.py …` (uses the Python VS Code has selected).
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "UC3: setup", "type": "shell", "command": "${command:python.interpreterPath}", "args": ["dev.py", "setup"], "problemMatcher": [] },
+    { "label": "UC3: check (proof)", "type": "shell", "command": "${command:python.interpreterPath}", "args": ["dev.py", "check"], "problemMatcher": [] },
+    { "label": "UC3: database check (read-only)", "type": "shell", "command": "${command:python.interpreterPath}", "args": ["dev.py", "db-check"], "problemMatcher": [] },
+    { "label": "UC3: start API + mock + web", "type": "shell", "command": "${command:python.interpreterPath}", "args": ["dev.py", "start"], "isBackground": true, "problemMatcher": [] },
+    { "label": "UC3: Invoice Agent (P2)", "type": "shell", "command": "${command:python.interpreterPath}", "args": ["dev.py", "start", "invoice"], "isBackground": true, "problemMatcher": [] },
+    { "label": "UC3: Payment Agent (P3)", "type": "shell", "command": "${command:python.interpreterPath}", "args": ["dev.py", "start", "payment"], "isBackground": true, "problemMatcher": [] },
+    { "label": "UC3: payment run now (P3)", "type": "shell", "command": "${command:python.interpreterPath}", "args": ["dev.py", "run-payment"], "problemMatcher": [] },
+    { "label": "UC3: follow-up job (P4, only one)", "type": "shell", "command": "${command:python.interpreterPath}", "args": ["dev.py", "start", "followup"], "isBackground": true, "problemMatcher": [] },
+    { "label": "UC3: tests (offline)", "type": "shell", "command": "${command:python.interpreterPath}", "args": ["dev.py", "test"], "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] }
+  ]
+}

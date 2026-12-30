@@ -56,7 +56,6 @@ def run(settings: Settings) -> int:
     from . import ai, email
 
     invoice_id = os.environ.get("INVOICE_CLIENT_ID") or None
-    payment_id = os.environ.get("PAYMENT_CLIENT_ID") or None
     results: list[dict] = []
     started_at = datetime.now(timezone.utc)
 
@@ -86,7 +85,7 @@ def run(settings: Settings) -> int:
 
     tokens_in = tokens_out = 0
     cost = Decimal("0")
-    for deployment in (settings.worker_deployment, settings.reasoner_deployment):
+    for deployment in (settings.model_deployment,):
         reply = _step(results, f"model: {deployment}",
                       lambda d=deployment: ai.ask(settings.openai_base_url, d, "Reply with OK", invoice_id))
         if reply is not None:
@@ -106,15 +105,13 @@ def run(settings: Settings) -> int:
         results[-1]["detail"] = f"prebuilt-read: {di['pages']} page(s), {di['chars']} characters"
 
     def send_email():
-        if not settings.email_allow_list:
-            return ("skipped", "EMAIL_ALLOW_LIST is empty: add team addresses to infra/config.env and redeploy")
-        op = email.send(settings.acs_endpoint, settings.email_sender, settings.email_allow_list[:1],
-                        "UC3 AP Agents: Phase 3 test email",
-                        "This is the Phase 3 deployment test. No action needed.",
-                        settings.email_allow_list, payment_id)
-        return f"sent to 1 allow-listed address (operation {op})"
+        if not settings.email_allow_list or not settings.smtp_user:
+            return ("skipped", "EMAIL_ALLOW_LIST or SMTP_USER is empty (infra/config.env or .env.local)")
+        msg_id = email.send(settings, settings.email_allow_list[:1], "UC3 AP Agents: deployment test email",
+                            "This is the deployment test. No action needed.")
+        return f"sent to 1 allow-listed address (Message-ID {msg_id})"
 
-    _step(results, "email: ACS send", send_email)
+    _step(results, "email: SMTP send", send_email)
 
     failed = [r for r in results if r["status"] == "failed"]
     summary = {

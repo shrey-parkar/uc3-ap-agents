@@ -40,11 +40,13 @@ SETTINGS = [
 ]
 
 USERS = (
-    [(f"staff.outlet0{i}@uc3-demo.test", f"Outlet {i} Staff", "staff", f"outlet-0{i}") for i in range(1, 7)]
-    + [("accountant.a@uc3-demo.test", "Accountant A", "accountant", None),
-       ("accountant.b@uc3-demo.test", "Accountant B", "accountant", None),
-       ("owner@uc3-demo.test", "Owner", "owner", None),
-       ("admin@uc3-demo.test", "Admin", "admin", None)]
+    [(f"staff.outlet0{i}@uc3-demo.test", name, "staff", f"outlet-0{i}") for i, name in enumerate(
+        ["Omar Al Mansoori", "Fatima Al Zaabi", "Khalid Al Hashimi", "Mariam Al Suwaidi", "Yousef Al Nuaimi",
+         "Aisha Al Ketbi"], start=1)]
+    + [("accountant.a@uc3-demo.test", "Layla Al Marzouqi", "accountant", None),
+       ("accountant.b@uc3-demo.test", "Hamad Al Shamsi", "accountant", None),
+       ("owner@uc3-demo.test", "Rashid Al Bahar", "owner", None),
+       ("admin@uc3-demo.test", "Saeed Al Falasi", "admin", None)]
 )
 
 

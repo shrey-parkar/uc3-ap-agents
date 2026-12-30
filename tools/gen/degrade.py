@@ -9,6 +9,11 @@ import io
 import zipfile
 
 import cv2
+
+# Same bytes on every machine: OpenCV's multi-threaded and OpenCL paths can round differently run to run
+# (seen on Windows), which changes the scanned PDFs' bytes but not what they show.
+cv2.setNumThreads(1)
+cv2.ocl.setUseOpenCL(False)
 import numpy as np
 import pikepdf
 import pymupdf

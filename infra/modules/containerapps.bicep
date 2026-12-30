@@ -2,11 +2,13 @@
 // Until our images are built (useAcrImages = false), every app and job runs Microsoft's public
 // quickstart image, so the first infrastructure deploy needs no registry access at all.
 //
-// authMode = 'identity': apps reach Storage, models, Document Intelligence, email and the registry
+// authMode = 'identity': apps reach Storage, the model, Document Intelligence and the registry
 //   with their managed identities (needs the role assignments in scripts/roles.sh).
 // authMode = 'keys': the deployment reads each service key itself (listKeys) and stores it as a
 //   Container Apps secret of only the apps that need it. Keys never leave Azure and never appear in
 //   outputs, files or the repository. SQL uses managed identities in both modes.
+// Email is SMTP (team Gmail, app password) in both modes: the password is a Container Apps secret of
+// only the jobs that send email (payment, followup, proof). No Event Grid, no ACS (20 Dec 2026).
 
 @minLength(3)
 param prefix string
@@ -26,7 +28,6 @@ param authMode string
 param jwtSigningKey string
 param foundryName string
 param docIntelName string
-param acsName string
 
 param identities object // web, api, mocks, invoice, payment, followup → { id, clientId, ... }
 
@@ -34,16 +35,18 @@ param sqlServerFqdn string
 param sqlDatabase string
 param storageName string
 param queueName string
+param paymentQueueName string
 param keyVaultUri string
 param openAiBaseUrl string
-param workerDeployment string
-param reasonerDeployment string
+param modelDeployment string
 param docIntelEndpoint string
-param acsEndpoint string
+param smtpHost string
+param smtpPort string
+param smtpUser string
+@secure()
+param smtpPassword string
 param emailSender string
 param emailAllowList string
-@description('true when Event Grid puts BlobCreated messages on the queue; otherwise ap-api sends them.')
-param enableEventGrid bool
 
 var placeholderApp = 'mcr.microsoft.com/k8se/quickstart:latest'
 var placeholderJob = 'mcr.microsoft.com/k8se/quickstart-jobs:latest'
@@ -78,9 +81,6 @@ resource foundryRes 'Microsoft.CognitiveServices/accounts@2024-10-01' existing =
 resource docIntelRes 'Microsoft.CognitiveServices/accounts@2024-10-01' existing = {
   name: docIntelName
 }
-resource acsRes 'Microsoft.Communication/communicationServices@2023-04-01' existing = {
-  name: acsName
-}
 resource acrRes 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
   name: acrName
 }
@@ -88,8 +88,8 @@ resource acrRes 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
 // Which secrets each app or job gets:
 //   web: registry · api: registry, storage, login key · mocks: registry
 //   invoice: registry, storage (+ queue trigger), models, Document Intelligence
-//   payment: registry, storage, models, email · followup: registry, storage, email
-//   proof: registry, storage, models, Document Intelligence, email
+//   payment: registry, storage (+ queue trigger), model, SMTP password · followup: registry, storage, SMTP password
+//   proof: registry, storage, model, Document Intelligence, SMTP password
 var secretAcr = useKeys && useAcrImages ? [ { name: 'acr-password', value: acrRes.listCredentials().passwords[0].value } ] : []
 var secretStorage = useKeys ? [ { name: 'storage-key', value: stRes.listKeys().keys[0].value } ] : []
 var secretStorageConn = useKeys
@@ -102,14 +102,14 @@ var secretStorageConn = useKeys
   : []
 var secretOpenAi = useKeys ? [ { name: 'openai-key', value: foundryRes.listKeys().key1 } ] : []
 var secretDocInt = useKeys ? [ { name: 'docint-key', value: docIntelRes.listKeys().key1 } ] : []
-var secretAcs = useKeys ? [ { name: 'acs-key', value: acsRes.listKeys().primaryKey } ] : []
+var secretSmtp = empty(smtpPassword) ? [] : [ { name: 'smtp-password', value: smtpPassword } ]
 var secretJwt = useKeys ? [ { name: 'jwt-signing-key', value: jwtSigningKey } ] : []
 
 // Environment variables that point at those secrets (Container Apps injects the value).
 var envStorage = useKeys ? [ { name: 'STORAGE_ACCOUNT_KEY', secretRef: 'storage-key' } ] : []
 var envOpenAi = useKeys ? [ { name: 'OPENAI_API_KEY', secretRef: 'openai-key' } ] : []
 var envDocInt = useKeys ? [ { name: 'DOCINT_KEY', secretRef: 'docint-key' } ] : []
-var envAcs = useKeys ? [ { name: 'ACS_KEY', secretRef: 'acs-key' } ] : []
+var envSmtp = empty(smtpPassword) ? [] : [ { name: 'SMTP_PASSWORD', secretRef: 'smtp-password' } ]
 var envJwt = useKeys ? [ { name: 'JWT_SIGNING_KEY', secretRef: 'jwt-signing-key' } ] : []
 
 resource env 'Microsoft.App/managedEnvironments@2025-01-01' = {
@@ -140,18 +140,21 @@ var commonEnv = [
   { name: 'SQL_DATABASE', value: sqlDatabase }
   { name: 'STORAGE_ACCOUNT', value: storageName }
   { name: 'QUEUE_NAME', value: queueName }
+  { name: 'PAYMENT_QUEUE_NAME', value: paymentQueueName }
   { name: 'KEY_VAULT_URI', value: keyVaultUri }
   { name: 'OPENAI_BASE_URL', value: openAiBaseUrl }
-  { name: 'WORKER_DEPLOYMENT', value: workerDeployment }
-  { name: 'REASONER_DEPLOYMENT', value: reasonerDeployment }
+  { name: 'MODEL_DEPLOYMENT', value: modelDeployment }
   { name: 'DOCINT_ENDPOINT', value: docIntelEndpoint }
-  { name: 'ACS_ENDPOINT', value: acsEndpoint }
+  { name: 'SMTP_HOST', value: smtpHost }
+  { name: 'SMTP_PORT', value: smtpPort }
+  { name: 'SMTP_USER', value: smtpUser }
   { name: 'EMAIL_SENDER', value: emailSender }
   { name: 'EMAIL_ALLOW_LIST', value: emailAllowList }
   { name: 'MOCK_ACCOUNTING_URL', value: 'http://${mockAccName}' }
   { name: 'MOCK_STOCK_URL', value: 'http://${mockStockName}' }
   { name: 'IMAGE_TAG', value: imageTag }
   { name: 'UC3_AUTH_MODE', value: authMode }
+  { name: 'WEB_URL', value: 'https://${prefix}-web.${env.properties.defaultDomain}' }
 ]
 
 // How an app pulls its image: nothing (placeholder image), its identity, or the registry's admin user.
@@ -216,7 +219,6 @@ resource api 'Microsoft.App/containerApps@2025-01-01' = {
           env: concat(commonEnv, [
             { name: 'AZURE_CLIENT_ID', value: identities.api.clientId }
             { name: 'SERVICE_NAME', value: 'ap-api' }
-            { name: 'API_SENDS_QUEUE_MESSAGE', value: enableEventGrid ? 'false' : 'true' }
           ], envStorage, envJwt)
         }
       ]
@@ -358,15 +360,37 @@ resource jobPayment 'Microsoft.App/jobs@2025-01-01' = {
     environmentId: env.id
     workloadProfileName: 'Consumption'
     configuration: {
-      triggerType: 'Schedule'
+      triggerType: 'Event'
       replicaTimeout: 3600
       replicaRetryLimit: 0
       registries: registriesFor(useAcrImages, useKeys, acrLoginServer, acrName, identities.payment.id)
-      secrets: concat(secretAcr, secretStorage, secretOpenAi, secretAcs)
-      scheduleTriggerConfig: {
-        cronExpression: '0 5 * * 1' // Monday 05:00 UTC = 09:00 UAE; the owner's "Run now" starts it manually
+      secrets: concat(secretAcr, secretStorage, secretStorageConn, secretOpenAi, secretSmtp)
+      // Started by a message on payment-runs: the follow-up job's weekly trigger (Monday 09:00 UAE),
+      // the owner's Run now (ap-api), or the next version after a rejection. One run at a time.
+      eventTriggerConfig: {
         parallelism: 1
         replicaCompletionCount: 1
+        scale: {
+          minExecutions: 0
+          maxExecutions: 1
+          pollingInterval: 30
+          rules: [
+            union(
+              {
+                name: 'payment-runs'
+                type: 'azure-queue'
+                metadata: {
+                  accountName: storageName
+                  queueName: paymentQueueName
+                  queueLength: '1'
+                }
+              },
+              useKeys
+                ? { auth: [ { secretRef: 'storage-connection', triggerParameter: 'connection' } ] }
+                : { identity: identities.payment.id }
+            )
+          ]
+        }
       }
     }
     template: {
@@ -379,7 +403,7 @@ resource jobPayment 'Microsoft.App/jobs@2025-01-01' = {
           env: concat(commonEnv, [
             { name: 'AZURE_CLIENT_ID', value: identities.payment.clientId }
             { name: 'SERVICE_NAME', value: 'payment-agent' }
-          ], envStorage, envOpenAi, envAcs)
+          ], envStorage, envOpenAi, envSmtp)
         }
       ]
     }
@@ -399,9 +423,9 @@ resource jobFollowup 'Microsoft.App/jobs@2025-01-01' = {
       replicaTimeout: 600
       replicaRetryLimit: 0
       registries: registriesFor(useAcrImages, useKeys, acrLoginServer, acrName, identities.followup.id)
-      secrets: concat(secretAcr, secretStorage, secretAcs)
+      secrets: concat(secretAcr, secretStorage, secretSmtp)
       scheduleTriggerConfig: {
-        cronExpression: '*/15 * * * *' // housekeeping every 15 min; reminders once a day at 09:00 UAE
+        cronExpression: '*/15 * * * *' // housekeeping, weekly payment trigger, close-out, reminders (once a day each)
         parallelism: 1
         replicaCompletionCount: 1
       }
@@ -416,16 +440,15 @@ resource jobFollowup 'Microsoft.App/jobs@2025-01-01' = {
           env: concat(commonEnv, [
             { name: 'AZURE_CLIENT_ID', value: identities.followup.clientId }
             { name: 'SERVICE_NAME', value: 'followup' }
-          ], envStorage, envAcs)
+          ], envStorage, envSmtp)
         }
       ]
     }
   }
 }
 
-// The Phase 3 proof: started by `status.sh --prove`. It carries the invoice-agent identity
-// (storage, queue, models, Document Intelligence, SQL) and the payment-agent identity (email),
-// so it tests exactly the access the real agents will use.
+// The proof: started by `status.sh --prove`. It carries the invoice-agent identity (storage, queue,
+// model, Document Intelligence, SQL) and the payment-agent identity, and sends one SMTP test email.
 resource jobProof 'Microsoft.App/jobs@2025-01-01' = {
   name: '${prefix}-job-proof'
   location: location
@@ -445,7 +468,7 @@ resource jobProof 'Microsoft.App/jobs@2025-01-01' = {
       replicaTimeout: 600
       replicaRetryLimit: 0
       registries: registriesFor(useAcrImages, useKeys, acrLoginServer, acrName, identities.invoice.id)
-      secrets: concat(secretAcr, secretStorage, secretOpenAi, secretDocInt, secretAcs)
+      secrets: concat(secretAcr, secretStorage, secretOpenAi, secretDocInt, secretSmtp)
       manualTriggerConfig: {
         parallelism: 1
         replicaCompletionCount: 1
@@ -463,7 +486,7 @@ resource jobProof 'Microsoft.App/jobs@2025-01-01' = {
             { name: 'INVOICE_CLIENT_ID', value: identities.invoice.clientId }
             { name: 'PAYMENT_CLIENT_ID', value: identities.payment.clientId }
             { name: 'SERVICE_NAME', value: 'proof' }
-          ], envStorage, envOpenAi, envDocInt, envAcs)
+          ], envStorage, envOpenAi, envDocInt, envSmtp)
         }
       ]
     }

@@ -117,16 +117,16 @@ Everyone uses a Claude Project with one thread per person and this file as share
 
 | Area | Decision | Why / alternative rejected |
 |---|---|---|
-| Region | Resource group `Interns_Lab_2026` (Central US) given by Parkar; every service in **South India**, except Document Intelligence (**Central India**, no capacity in South India) and global ACS | Given |
+| Region | Resource group `Interns_Lab_2026` (Central US) given by Parkar; every service in **South India**, except Document Intelligence (**Central India**, no capacity in South India) | Given |
 | Hosting | **Azure Container Apps**; apps scale to zero; agents are **Container Apps Jobs** | App Service (always-on cost); Functions (awkward for long runs) |
-| Trigger | Blob → **Event Grid** → Storage Queue `new-documents` (+ poison) → KEDA starts the Invoice job. Until Event Grid is registered, **ap-api sends the queue message itself** (0.5.0) | Polling |
+| Trigger | **ap-api** saves the file, then puts one message on Storage Queue `new-documents` (+ poison) → KEDA starts the Invoice job; the follow-up job re-sends any lost message. **No Event Grid** (20 Dec) | Event Grid (one more service, provider never registered, nothing it adds) |
 | Document reading | **Azure AI Document Intelligence only**: cheap Read pass, LLM classifies/splits, then prebuilt-invoice / receipt / layout per segment; results cached by file hash in `di-cache/` | PyMuPDF + vision model (confidence only self-reported) |
-| Models | **gpt-5-mini** (worker, 2025-08-07, 925K TPM) + **gpt-5.4-mini** (independent checker, 2026-03-17, 1M TPM), GlobalStandard, Foundry `accpayableproj`, Responses API | gpt-5.4 deleted (over budget); one model (no independent check) |
+| Models | **One model: gpt-5-mini** (2025-08-07, 925K TPM, GlobalStandard, Foundry `accpayableproj`, Responses API). The independent check is **Python validator code** plus an accountant confirming each supplier's terms reading once; no fallback model, retries with back-off instead (20 Dec) | gpt-5.4-mini as a second checker (cost, and code checks arithmetic better) |
 | Agent framework | **LangGraph**, state checkpointed in `agent.agent_runs.checkpoint_json` | Foundry Agent Service (not needed) |
-| Agent tools | **In-process Python tools**, no MCP server | MCP adds a server, an auth surface and cost; only our two agents use the tools |
+| Agent tools | **In-process function calling** (Responses API tools → Python functions), no MCP server (20 Dec) | MCP adds a server, an auth surface and cost; only our two agents use the tools |
 | Database | **Azure SQL Basic** (5 DTU), Entra-only login, admin Shrey | Serverless (cold starts), PostgreSQL (cost) |
 | Login | **Own login**: bcrypt, own JWT, roles enforced on the server, lockout after 5 failures | Entra sign-in (needs tenant admin) |
-| Email | **Azure Communication Services Email** (Azure-managed sender), allow-listed recipients, links only | Gmail SMTP |
+| Email | **SMTP through a dedicated team Gmail account** (`smtp.gmail.com:587`, STARTTLS, app password as a secret), allow-listed recipients, links only (20 Dec) | Azure Communication Services (sender domain and roles; removed) |
 | Images | **Azure Container Registry Basic** (approved), built with `az acr build` | GitHub Container Registry |
 | Deployment | **Bicep + bash scripts in Cloud Shell**, by the lead | GitHub Actions deploy (needs an app registration and role assignments we cannot create) |
 | Logging | Application Insights + SQL (`agent_calls`, `audit_events`) | Logs only |
@@ -170,14 +170,14 @@ Everyone uses a Claude Project with one thread per person and this file as share
 | Follow-up | Job `uc3ap-job-followup` | `…/uc3jobs/followup/` | Every 15 min: housekeeping, reminders, close-out after mark-paid. Today: placeholder |
 | Proof | Job `uc3ap-job-proof` | `…/uc3jobs/proof.py` | Manual: tests every connection (`status.sh --prove`) |
 | Environment | `uc3ap-cae` | | Consumption plan; scale to zero |
-| Storage | `uc3apstpzhlfs` | | Containers `documents`, `outputs`, `archive`, `di-cache`; queues `new-documents`, `new-documents-poison` |
+| Storage | `uc3apstpzhlfs` | | Containers `documents`, `outputs`, `archive`, `di-cache`; queues `new-documents`, `payment-runs` (+ `-poison`), laptops: `new-documents-local`, `payment-runs-local` |
 | SQL | `uc3ap-sql-pzhlfs` / db `uc3ap` | `db/` | 20 tables; Entra-only; admin Shrey |
 | Key Vault | `uc3ap-kv-pzhlfs` | | Used only in identity mode (JWT key); unused in keys mode |
 | Registry | `uc3apacrpzhlfs.azurecr.io` | | Images `uc3/web`, `uc3/api`, `uc3/mock`, `uc3/worker`; tag = Git commit (8 chars) |
-| Email | `uc3ap-acs-pzhlfs` + `uc3ap-email-pzhlfs` | `uc3jobs/email.py` | Sender `DoNotReply@ed632158-5e4a-44b2-9f40-f3295a5e5c03.azurecomm.net`; allow-list in `infra/config.env` |
+| Email | team Gmail account (SMTP) | `uc3jobs/email.py` | `UC3_SMTP_USER` and allow-list in `infra/config.env`; app password only as the `smtp-password` secret of the payment, follow-up and proof jobs (and in `.env.local` during Stage A). The old ACS resources can be deleted by P1 |
 | Logs | `uc3ap-law`, `uc3ap-appi` | `uc3common/telemetry.py` | 30 days, 0.5 GB/day cap |
 | Identities | `uc3ap-id-{web,api,mocks,invoice,payment,followup}` | | One per part; used for SQL in both modes |
-| Models | Foundry `accpayableproj` (`https://accpayableproj.services.ai.azure.com/openai/v1/`) | `uc3jobs/ai.py` | gpt-5-mini, gpt-5.4-mini |
+| Models | Foundry `accpayableproj` (`https://accpayableproj.services.ai.azure.com/openai/v1/`) | `uc3jobs/ai.py` | gpt-5-mini only |
 | Document Intelligence | `acc-pay-proj-doc-int-777` (Central India), API 2024-11-30 | `uc3jobs/ai.py` | prebuilt-read / invoice / receipt / layout |
 | URLs | web `https://uc3ap-web.ashycoast-2bb6cf0c.southindia.azurecontainerapps.io`; API same host with `uc3ap-api` | | |
 
@@ -249,7 +249,7 @@ control of that service.
 
 **Teammates and Azure:** teammates need **no Azure access** to build and test their parts (they work
 with fakes and recorded data locally); only the lead deploys. Optional asks to Ananya that would help:
-register `Microsoft.EventGrid`; give teammates **Reader** on the resource group (to see logs) and
+give teammates **Reader** on the resource group (to see logs) and
 **Cognitive Services OpenAI User** on Foundry (to try prompts with their own `az login`, no keys).
 
 ---
@@ -264,7 +264,7 @@ register `Microsoft.EventGrid`; give teammates **Reader** on the resource group 
 | Admin account | ✅ `admin@uc3-demo.test` active (password set with `set-admin-password.sh`) |
 | Phase 3 proof | ✅ PROOF PASSED (email skipped) |
 | Phases 4 + 5 live | ✅ sign-in, users, upload page; files land in Blob and `intake.files` (status "Waiting for the Invoice Agent" until Phase 6) |
-| Event Grid | ⏳ provider not registered (Ananya); ap-api sends queue messages meanwhile |
+| Event Grid | ✖ dropped (20 Dec): ap-api sends the queue message, always |
 | Email allow-list | ⏳ empty: needs 3 team inboxes |
 | Role assignments | optional now (keys mode) |
 
@@ -345,10 +345,12 @@ days; never twice a day (`dedupe_key`). Interface: `docs/CONTRACT.md` §4.
 
 1. The **worker model** (gpt-5-mini) computes using generic tools (`calc`, `add_days`, `end_of_month`,
    `days_between`, `round_money`) and records its working.
-2. **Validator code** recomputes arithmetic and only compares; the **second model** (gpt-5.4-mini)
-   independently re-derives judgement figures (due dates, selections); sanity limits apply.
+2. **Validator code** recomputes every figure independently and only compares (VAT, totals, due dates
+   from the terms rule, cash limit, bank file); an accountant confirms each supplier's terms reading
+   once (TERMS_CONFIRM), after which code applies it. Sanity limits apply. (One model since 20 Dec.)
 3. Disagreement → one retry → review item or exclusion. **Code never auto-corrects.**
-Open point: confirm with Uttam that the validator counts as allowed validation.
+Open point: confirm with Uttam that validator code plus the accountant's one-time confirmation counts
+as the independent check.
 
 ## 14. Security
 
@@ -365,7 +367,7 @@ App Insights (requests, dependencies, exceptions) + SQL: `agent.agent_runs` (one
 `agent.agent_calls` (every model and tool call: tokens, cost, latency), `audit.audit_events` (every human
 action and email). Helpers: `services/worker/uc3jobs/audit.py`. Cost per call = fresh input × price +
 cached × cached price + output × price, × ₹95 (`uc3common/pricing.py`). Prices per 1M tokens: gpt-5-mini
-$0.25 / $0.025 / $2.00; gpt-5.4-mini $0.75 / $0.075 / $4.50. Guards: daily spend cap (setting),
+$0.25 / $0.025 / $2.00 (the only model). Guards: daily spend cap (setting),
 per-document call limit, DI cache.
 
 ## 16. Data
@@ -415,10 +417,10 @@ the live URLs after a reset, plus extras (Arabic supplier, bad file, ambiguous t
 
 - Lead: email allow-list (3 inboxes); add teammates as GitHub collaborators and in `CODEOWNERS`;
   `books/base.py` is in; DI fixtures for P2 (WORK_PLAN §6, P1 step 2).
-- Ananya (optional): Event Grid registration; Reader + OpenAI User for teammates; the 27-role file.
+- Ananya (optional): Reader + OpenAI User for teammates; the role file from `roles.sh --emit`.
 - Uttam: validator counts as validation?; weekly vs monthly demo batch (weekly + setting assumed);
   agent-assigned category instead of wrong-folder detection OK; own bank file format OK; petty cash never
-  paid by bank OK; MCP not used OK.
+  paid by bank OK; MCP not used OK; one model + validator code OK (20 Dec).
 - Improvement: batch files in their own `payments` container (Phase 11).
 
 ## 21. Lessons from deployments (all fixed)
@@ -432,7 +434,7 @@ non-JSON value was not saved (details are now always text); first push needs `gi
 ## 22. Glossary
 
 AP accounts payable · GRN goods-received note · SOA statement of account · TRN UAE tax number · DI
-Document Intelligence · ACS Communication Services · ACR Container Registry · RBAC role-based access ·
+Document Intelligence · SMTP mail-sending protocol (Gmail) · ACR Container Registry · RBAC role-based access ·
 managed identity Azure identity for an app, no password · Contributor manages resources, cannot use their
 data or grant roles · keys mode our alternative to role assignments · LangGraph agent framework with
 checkpoints · KEDA starts jobs from the queue · Bicep infrastructure as code · what-if deployment preview ·

@@ -2,7 +2,10 @@
 # Keys mode only: renews every service key the apps use, then redeploys so the apps get the new
 # ones. Use it after the demo, or at once if a key may have leaked. Apps fail for a few minutes
 # between the renewal and the redeploy.
-#   ./scripts/rotate-keys.sh           storage, models, Document Intelligence, email, registry
+#   ./scripts/rotate-keys.sh           storage, model, Document Intelligence, registry
+# The Gmail app password is not an Azure key: revoke it at myaccount.google.com → App passwords, create
+# a new one, then run: UC3_SMTP_PASSWORD= ./scripts/deploy.sh infra  (it asks for the new one, hidden).
+# Do it after Stage A too (teammates had it in .env.local).
 #   ./scripts/rotate-keys.sh --jwt     the same, plus a new login signing key (everyone signs in again)
 # New key values are never printed: every renew command's output is discarded.
 source "$(dirname "$0")/lib.sh"
@@ -19,9 +22,6 @@ az cognitiveservices account keys regenerate -g "$UC3_RG" -n "$UC3_FOUNDRY_NAME"
   && ok "models $UC3_FOUNDRY_NAME" || die "Could not renew the Foundry key."
 az cognitiveservices account keys regenerate -g "$UC3_RG" -n "$UC3_DOCINT_NAME" --key-name Key1 -o none --only-show-errors \
   && ok "Document Intelligence $UC3_DOCINT_NAME" || die "Could not renew the Document Intelligence key."
-az extension add --name communication --only-show-errors >/dev/null 2>&1 || true
-az communication regenerate-key -g "$UC3_RG" -n "$(out acsName)" --key-type Primary -o none --only-show-errors \
-  && ok "email $(out acsName)" || die "Could not renew the Communication Services key."
 az acr credential renew -n "$(out acrName)" --password-name password -o none --only-show-errors \
   && ok "registry $(out acrName)" || die "Could not renew the registry password."
 
@@ -34,3 +34,4 @@ else
   "$REPO_ROOT/scripts/deploy.sh" infra
 fi
 ok "Keys rotated. Old keys no longer work anywhere."
+warn "Gmail app password: rotate it yourself (see the top of this script)."

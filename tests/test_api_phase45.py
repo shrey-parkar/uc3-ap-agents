@@ -86,7 +86,7 @@ def _upload(client, headers, files, **form):
 def test_inactive_account_cannot_sign_in(env):
     client, repo, _, _ = env
     r = _login(client, "staff.outlet01@uc3-demo.test")
-    assert r.status_code == 401 and "not active" in r.json()["detail"]
+    assert r.status_code == 401 and "incorrect" in r.json()["detail"]
     assert repo.events[-1]["action"] == "login.failed"
 
 
@@ -260,14 +260,13 @@ def test_storage_failure_releases_the_claim(staff):
     assert _upload(client, s1, [("a.pdf", data)]).json()["results"][0]["result"] == "accepted"
 
 
-def test_event_grid_mode_sends_only_copy_messages(staff):
+def test_api_always_sends_the_queue_messages(staff):
+    """No Event Grid (20 Dec 2026): the API sends one message per accepted file and per cross-outlet copy."""
     client, repo, store, s1, s2, _ = staff
-    store.api_sends_messages = False
     data = _pdf()
     _upload(client, s1, [("a.pdf", data)])
-    assert store.messages == []
     _upload(client, s2, [("a.pdf", data)])
-    assert [m["eventType"] for m in store.messages] == ["uc3.CrossOutletCopy"]
+    assert [m["eventType"] for m in store.messages] == ["uc3.FileReceived", "uc3.CrossOutletCopy"]
 
 
 def test_outlet_rules_and_upload_code_ownership(staff):

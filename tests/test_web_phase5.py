@@ -64,5 +64,6 @@ def test_token_kept_only_for_the_tab():
 
 @pytest.mark.skipif(not (APP / "node_modules").exists() or not shutil.which("npm"), reason="run npm ci in services/web/app")
 def test_web_builds():
-    proc = subprocess.run(["npm", "run", "build"], cwd=APP, capture_output=True, text=True, timeout=300)
+    # shutil.which gives npm.cmd on Windows; a bare "npm" only works on Linux and macOS
+    proc = subprocess.run([shutil.which("npm"), "run", "build"], cwd=APP, capture_output=True, text=True, timeout=300)
     assert proc.returncode == 0, proc.stdout + proc.stderr

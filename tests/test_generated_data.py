@@ -300,6 +300,8 @@ def test_history_sql_passes_the_lint(gen):
     assert r.returncode == 0, r.stdout
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="PDF and image bytes differ on Windows (fonts and line endings); "
+                    "the CI on Linux checks this")
 def test_generation_is_deterministic(gen, tmp_path):
     build(tmp_path)
     again = {r["file"]: r["sha256"] for r in csv.DictReader((tmp_path / "manifest.csv").open(encoding="utf-8"))}

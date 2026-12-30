@@ -48,3 +48,36 @@ export async function api(path, { method = "GET", json, form, signal } = {}) {
   }
   return data;
 }
+
+// A protected file (document image, approval pack, bank file) as a Blob, with the sign-in header.
+export async function apiBlob(path) {
+  const headers = {};
+  const token = tokenStore.get();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  let res;
+  try {
+    res = await fetch(`/api${path}`, { headers });
+  } catch {
+    throw new ApiError(0, "Cannot reach the server. Check the connection and try again.");
+  }
+  if (!res.ok) {
+    if (res.status === 401) onUnauthorized();
+    let detail = `Something went wrong (${res.status}).`;
+    try { const d = await res.json(); if (typeof d.detail === "string") detail = d.detail; } catch { /* not JSON */ }
+    throw new ApiError(res.status, detail);
+  }
+  const name = /filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") || "")?.[1] || "download";
+  return { blob: await res.blob(), name, sha256: res.headers.get("X-Bank-File-SHA256") };
+}
+
+// Save a Blob with the browser's normal download.
+export function saveBlob({ blob, name }) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}

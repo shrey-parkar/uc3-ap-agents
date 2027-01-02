@@ -29,8 +29,11 @@ export function AuthProvider({ children }) {
     return res.user;
   };
 
+  // After the first-sign-in password change, or a profile change.
+  const refresh = (u) => setUser(u);
+
   return (
-    <AuthContext.Provider value={{ user, ready, login, logout }}>
+    <AuthContext.Provider value={{ user, ready, login, logout, refresh }}>
       {children}
     </AuthContext.Provider>
   );

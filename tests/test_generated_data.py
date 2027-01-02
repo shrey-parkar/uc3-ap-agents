@@ -310,9 +310,9 @@ def test_generation_is_deterministic(gen, tmp_path):
     assert [r["file"] for r in rows_again] == [r["file"] for r in gen["manifest"]]
     assert [{k: v for k, v in r.items() if k not in ("bytes", "sha256")} for r in rows_again] == \
         [{k: v for k, v in r.items() if k not in ("bytes", "sha256")} for r in gen["manifest"]]
-    for lp in (tmp_path / "labels").rglob("*.json"):
-        lab = json.loads(lp.read_text(encoding="utf-8"))
-        assert lab == gen["labels"][lab["file_name"]], lab["file_name"]
+    for lp in (tmp_path / "labels").rglob("*.json"):  # a label also carries its file's sha256: checked below
+        lab = {k: v for k, v in json.loads(lp.read_text(encoding="utf-8")).items() if k != "sha256"}
+        assert lab == {k: v for k, v in gen["labels"][lab["file_name"]].items() if k != "sha256"}, lab["file_name"]
     # Byte-identical, except scanned PDFs: their rotate/blur steps in OpenCV can round one grey level
     # differently run to run on some machines (seen on the GitHub runner), so those are compared by
     # what they show: same pages, and near-identical pixels.

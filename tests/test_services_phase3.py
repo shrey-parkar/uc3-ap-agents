@@ -25,8 +25,7 @@ from uc3jobs.events import parse_blob_created  # noqa: E402
 
 EVENT = {
     "id": "e-1",
-    "eventType": "Microsoft.Storage.BlobCreated",
-    "subject": "/blobServices/default/containers/documents/blobs/MAR/2026-12/UPL-000041/D-000312.pdf",
+    "eventType": "uc3.FileReceived",  # sent by ap-api (no Event Grid since 20 Dec 2026)
     "data": {"url": "https://uc3apstabc123.blob.core.windows.net/documents/MAR/2026-12/UPL-000041/D-000312.pdf"},
 }
 
@@ -49,7 +48,8 @@ def test_event_url_encoded_name():
 
 
 @pytest.mark.parametrize("bad", ["not json", json.dumps({"eventType": "Microsoft.Storage.BlobDeleted"}),
-                                 json.dumps({"eventType": "Microsoft.Storage.BlobCreated", "data": {}})])
+                                 json.dumps({"eventType": "Microsoft.Storage.BlobCreated", "data": {"url": "https://x/documents/a.pdf"}}),
+                                 json.dumps({"eventType": "uc3.FileReceived", "data": {}})])
 def test_event_rejects_bad_messages(bad):
     with pytest.raises(ValueError):
         parse_blob_created(bad)
@@ -60,8 +60,9 @@ def test_pricing_worker_and_cached_tokens():
     assert call_cost_inr("gpt-5-mini", 1_000_000, 0, 0) == Decimal("23.7500")
     # cached tokens cost a tenth
     assert call_cost_inr("gpt-5-mini", 1_000_000, 1_000_000, 0) == Decimal("2.3750")
-    # 1M output on the reasoner at $4.50 = ₹427.50
-    assert call_cost_inr("gpt-5.4-mini", 0, 0, 1_000_000) == Decimal("427.5000")
+    # one model only since 20 Dec 2026
+    with pytest.raises(KeyError):
+        call_cost_inr("gpt-5.4-mini", 0, 0, 1_000_000)
 
 
 def test_pricing_unknown_deployment():

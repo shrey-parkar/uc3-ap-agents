@@ -57,14 +57,13 @@ def test_every_planned_resource_type_is_present(arm):
         "Microsoft.ManagedIdentity/userAssignedIdentities", "Microsoft.OperationalInsights/workspaces",
         "Microsoft.Insights/components", "Microsoft.Storage/storageAccounts",
         "Microsoft.Storage/storageAccounts/blobServices/containers",
-        "Microsoft.Storage/storageAccounts/queueServices/queues", "Microsoft.EventGrid/systemTopics",
-        "Microsoft.EventGrid/systemTopics/eventSubscriptions", "Microsoft.Sql/servers",
+        "Microsoft.Storage/storageAccounts/queueServices/queues", "Microsoft.Sql/servers",
         "Microsoft.Sql/servers/databases", "Microsoft.KeyVault/vaults", "Microsoft.ContainerRegistry/registries",
-        "Microsoft.Communication/emailServices", "Microsoft.Communication/emailServices/domains",
-        "Microsoft.Communication/communicationServices", "Microsoft.App/managedEnvironments",
-        "Microsoft.App/containerApps", "Microsoft.App/jobs",
+        "Microsoft.App/managedEnvironments", "Microsoft.App/containerApps", "Microsoft.App/jobs",
     ]:
         assert t in types, f"missing {t}"
+    # 20 Dec 2026: no Event Grid (the API sends the queue message) and no ACS (email is SMTP).
+    assert not any(t.startswith(("Microsoft.EventGrid/", "Microsoft.Communication/")) for t in types)
 
 
 def test_no_role_assignments_in_bicep(arm):
@@ -79,11 +78,15 @@ def test_security_settings_in_source():
     assert "enableRbacAuthorization: true" in text["keyvault.bicep"]
     assert "allowBlobPublicAccess: false" in text["storage.bicep"]
     assert "minimumTlsVersion: 'TLS1_2'" in text["storage.bicep"]
-    assert "subjectBeginsWith: '/blobServices/default/containers/documents/'" in text["eventgrid.bicep"]
-    assert "includedEventTypes: [ 'Microsoft.Storage.BlobCreated' ]" in text["eventgrid.bicep"]
+    assert "eventgrid.bicep" not in text and "acs.bicep" not in text
+    for q in ("'new-documents'", "'payment-runs'", "'new-documents-local'", "'payment-runs-local'"):
+        assert q in text["storage.bicep"], q
     apps = text["containerapps.bicep"]
     assert apps.count("external: false") == 2, "both mock systems must be internal-only"
-    assert "maxExecutions: 4" in apps and "cronExpression: '0 5 * * 1'" in apps
+    assert "maxExecutions: 4" in apps and "cronExpression: '*/15 * * * *'" in apps
+    # the payment job starts from the payment-runs queue, one run at a time
+    pay = apps[apps.index("resource jobPayment"):apps.index("resource jobFollowup")]
+    assert "triggerType: 'Event'" in pay and "queueName: paymentQueueName" in pay and "maxExecutions: 1" in pay
 
 
 def test_roles_script_covers_the_access_plan():
@@ -92,13 +95,14 @@ def test_roles_script_covers_the_access_plan():
         ("api", "Storage Queue Data Message Sender"), ("api", "Key Vault Secrets User"),
         ("invoice", "Storage Blob Data Reader"), ("invoice", "Storage Queue Data Message Processor"),
         ("invoice", "Cognitive Services OpenAI User"), ("invoice", "Cognitive Services User"),
-        ("payment", "Communication and Email Service Owner"), ("followup", "Communication and Email Service Owner"),
+        ("payment", "Storage Queue Data Message Processor"), ("followup", "Storage Queue Data Message Sender"),
+        ("followup", "Storage Blob Data Contributor"),
     ]
     for who, role in expected:
         assert re.search(rf'sp {who}\s+"{re.escape(role)}"', roles), f"{who} lacks {role}"
     # The invoice agent must never write originals or send email.
     assert not re.search(r'sp invoice\s+"Storage Blob Data Contributor"\s+"\$\(blob_scope documents\)"', roles)
-    assert not re.search(r'sp invoice\s+"Communication', roles)
+    assert "Communication" not in roles and "acsName" not in roles
 
 
 SECRET_PATTERNS = [

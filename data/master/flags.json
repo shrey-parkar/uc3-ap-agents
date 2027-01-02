@@ -122,9 +122,8 @@
       "stage": "match_supplier",
       "severity": "medium",
       "blocks_payment": true,
-      "meaning": "No creditor in the accounting system matches this supplier.",
+      "meaning": "No supplier on file has this TRN or a similar name. Ask the admin to register the supplier, or reject the document.",
       "actions": [
-        "map_supplier",
         "request_new_supplier",
         "reject_document"
       ]
@@ -137,7 +136,8 @@
       "blocks_payment": true,
       "meaning": "Two or more creditors are equally likely matches.",
       "actions": [
-        "map_supplier"
+        "map_supplier",
+        "reject_document"
       ]
     },
     {
@@ -149,8 +149,8 @@
       "meaning": "Supplier name matches a creditor but the TRN on the document differs.",
       "actions": [
         "fix_fields",
-        "map_supplier",
-        "hold"
+        "hold",
+        "reject_document"
       ]
     },
     {
@@ -308,6 +308,42 @@
       "meaning": "The Payment Agent's due dates or reconciliation for a supplier failed the validator checks twice; nothing is paid to that supplier until a person looks.",
       "actions": [
         "accept"
+      ]
+    },
+    {
+      "code": "SUPPLIER_NAME_MISMATCH",
+      "raised_by": "invoice_agent",
+      "stage": "match_supplier",
+      "severity": "high",
+      "blocks_payment": true,
+      "meaning": "The TRN belongs to a supplier on file, but the printed name is a different business. Possible fake invoice.",
+      "actions": [
+        "accept",
+        "hold",
+        "reject_document"
+      ]
+    },
+    {
+      "code": "NOT_ADDRESSED_TO_COMPANY",
+      "raised_by": "invoice_agent",
+      "stage": "match_supplier",
+      "severity": "high",
+      "blocks_payment": true,
+      "meaning": "The document is addressed to another company, not to Al Bahar or one of its outlets.",
+      "actions": [
+        "accept",
+        "reject_document"
+      ]
+    },
+    {
+      "code": "SUPPLIER_REQUESTED",
+      "raised_by": "user",
+      "stage": "match_supplier",
+      "severity": "medium",
+      "blocks_payment": true,
+      "meaning": "The admin has been asked to register this supplier. The document continues automatically once the supplier is added.",
+      "actions": [
+        "reject_document"
       ]
     }
   ],

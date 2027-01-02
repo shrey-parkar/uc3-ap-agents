@@ -1,8 +1,10 @@
-"""Blob and queue access for ap-api (storage key in keys mode, managed identity otherwise)."""
+"""Blob and queue access for ap-api (storage key in keys mode, managed identity otherwise).
+
+The API puts the intake queue message itself after saving each original (no Event Grid), reads stored
+files to stream them to signed-in users (no public blob links), and asks for payment runs (Run now)."""
 from __future__ import annotations
 
 import json
-import os
 import uuid
 from functools import lru_cache
 from urllib.parse import quote
@@ -25,9 +27,8 @@ class AzureStore:
         self.account = s.storage_account
         self.blobs = BlobServiceClient(s.blob_url, credential=cred).get_container_client(DOCUMENTS)
         self.queue = QueueClient(s.queue_url, s.queue_name, credential=cred)
-        # With Event Grid on, the BlobCreated event reaches the queue by itself; without it (not
-        # registered yet), the API sends the message. Cross-outlet copies always need the API.
-        self.api_sends_messages = os.environ.get("API_SENDS_QUEUE_MESSAGE", "true").lower() == "true"
+        self.payment_queue = QueueClient(s.queue_url, s.payment_queue_name, credential=cred)
+        self.svc = BlobServiceClient(s.blob_url, credential=cred)
 
     def blob_url(self, path: str) -> str:
         return f"https://{self.account}.blob.core.windows.net/{DOCUMENTS}/{quote(path)}"
@@ -42,9 +43,35 @@ class AzureStore:
     def send(self, message: dict) -> None:
         self.queue.send_message(json.dumps(message))
 
+    def send_payment_run(self, message: dict) -> None:
+        self.payment_queue.send_message(json.dumps(message))
+
+    def list_outputs(self) -> list[dict]:
+        """Excel exports in the outputs container: [{name, size, last_modified}]."""
+        return _list_outputs(self.svc)
+
+    def read(self, container: str, path: str) -> bytes | None:
+        """A stored file (documents/… or outputs/…), or None if it does not exist."""
+        from azure.core.exceptions import ResourceNotFoundError
+
+        try:
+            return self.svc.get_container_client(container).download_blob(path).readall()
+        except ResourceNotFoundError:
+            return None
+
+
+def _list_outputs(svc) -> list[dict]:
+    out = []
+    cc = svc.get_container_client("outputs")
+    for b in cc.list_blobs():
+        if b.name.endswith(".xlsx") and ("AP_IMPORT_" in b.name or "PETTY_CASH_" in b.name):
+            out.append({"name": b.name, "size": b.size,
+                        "last_modified": b.last_modified.isoformat() if b.last_modified else None})
+    return out
+
 
 def file_message(event_type: str, blob_url: str, file: dict) -> dict:
-    """Same shape as an Event Grid event, so the Invoice Agent reads both the same way."""
+    """One intake queue message (uc3jobs.events.parse_blob_created reads it)."""
     return {
         "id": str(uuid.uuid4()),
         "eventType": event_type,  # uc3.FileReceived | uc3.CrossOutletCopy

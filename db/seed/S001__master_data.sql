@@ -12,16 +12,16 @@ INSERT INTO core.outlets (outlet_id, outlet_code, name_en, name_ar, emirate, are
 (N'outlet-06', N'SHJ', N'Al Bahar – Sharjah Al Majaz', N'البحر – الشارقة المجاز', N'Sharjah', N'Al Majaz', 2000.00);
 
 INSERT INTO core.users (email, full_name, role, outlet_id, is_active) VALUES
-(N'staff.outlet01@uc3-demo.test', N'Outlet 1 Staff', N'staff', N'outlet-01', 0),
-(N'staff.outlet02@uc3-demo.test', N'Outlet 2 Staff', N'staff', N'outlet-02', 0),
-(N'staff.outlet03@uc3-demo.test', N'Outlet 3 Staff', N'staff', N'outlet-03', 0),
-(N'staff.outlet04@uc3-demo.test', N'Outlet 4 Staff', N'staff', N'outlet-04', 0),
-(N'staff.outlet05@uc3-demo.test', N'Outlet 5 Staff', N'staff', N'outlet-05', 0),
-(N'staff.outlet06@uc3-demo.test', N'Outlet 6 Staff', N'staff', N'outlet-06', 0),
-(N'accountant.a@uc3-demo.test', N'Accountant A', N'accountant', NULL, 0),
-(N'accountant.b@uc3-demo.test', N'Accountant B', N'accountant', NULL, 0),
-(N'owner@uc3-demo.test', N'Owner', N'owner', NULL, 0),
-(N'admin@uc3-demo.test', N'Admin', N'admin', NULL, 0);
+(N'staff.outlet01@uc3-demo.test', N'Omar Al Mansoori', N'staff', N'outlet-01', 0),
+(N'staff.outlet02@uc3-demo.test', N'Fatima Al Zaabi', N'staff', N'outlet-02', 0),
+(N'staff.outlet03@uc3-demo.test', N'Khalid Al Hashimi', N'staff', N'outlet-03', 0),
+(N'staff.outlet04@uc3-demo.test', N'Mariam Al Suwaidi', N'staff', N'outlet-04', 0),
+(N'staff.outlet05@uc3-demo.test', N'Yousef Al Nuaimi', N'staff', N'outlet-05', 0),
+(N'staff.outlet06@uc3-demo.test', N'Aisha Al Ketbi', N'staff', N'outlet-06', 0),
+(N'accountant.a@uc3-demo.test', N'Layla Al Marzouqi', N'accountant', NULL, 0),
+(N'accountant.b@uc3-demo.test', N'Hamad Al Shamsi', N'accountant', NULL, 0),
+(N'owner@uc3-demo.test', N'Rashid Al Bahar', N'owner', NULL, 0),
+(N'admin@uc3-demo.test', N'Saeed Al Falasi', N'admin', NULL, 0);
 
 INSERT INTO core.settings (setting_key, value, value_type, description) VALUES
 (N'company_id', N'CO-001', N'string', N'Company id used in the bank file'),

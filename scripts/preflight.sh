@@ -19,23 +19,17 @@ else
 fi
 
 step "3/7 Resource providers"
-for p in Microsoft.App Microsoft.ContainerRegistry Microsoft.Communication Microsoft.Sql Microsoft.KeyVault \
+for p in Microsoft.App Microsoft.ContainerRegistry Microsoft.Sql Microsoft.KeyVault \
          Microsoft.Storage Microsoft.ManagedIdentity Microsoft.OperationalInsights Microsoft.Insights; do
   if provider_registered "$p"; then ok "$p"; else block "$p is not registered: ask the subscription admin to run: az provider register -n $p"; fi
 done
-if provider_registered Microsoft.EventGrid; then
-  ok "Microsoft.EventGrid"
-else
-  warn "Microsoft.EventGrid is not registered: everything else deploys; the upload trigger is added on a later run once it is."
-fi
 
 step "4/7 Resources created by hand"
 if az cognitiveservices account show -g "$UC3_RG" -n "$UC3_FOUNDRY_NAME" -o none --only-show-errors 2>/dev/null; then
   ok "Foundry resource $UC3_FOUNDRY_NAME found"
   DEPLOYS="$(az cognitiveservices account deployment list -g "$UC3_RG" -n "$UC3_FOUNDRY_NAME" --query "[].name" -o tsv --only-show-errors)"
-  for d in "$UC3_WORKER_DEPLOYMENT" "$UC3_REASONER_DEPLOYMENT"; do
-    if grep -qx "$d" <<<"$DEPLOYS"; then ok "  model deployment $d"; else block "  model deployment $d not found in $UC3_FOUNDRY_NAME"; fi
-  done
+  d="$UC3_MODEL_DEPLOYMENT"
+  if grep -qx "$d" <<<"$DEPLOYS"; then ok "  model deployment $d"; else block "  model deployment $d not found in $UC3_FOUNDRY_NAME"; fi
 else
   block "Foundry resource $UC3_FOUNDRY_NAME not found in $UC3_RG"
 fi

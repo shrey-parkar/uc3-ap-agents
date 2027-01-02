@@ -1,5 +1,11 @@
 # Deploying UC3 from Azure Cloud Shell
 
+> **Changed in 0.7.0 (20 Dec 2026):** no Event Grid (ap-api always sends the queue message), no Azure
+> Communication Services (email is SMTP through the team Gmail account; the app password is asked once by
+> `deploy.sh` and kept only as a job secret), one model (gpt-5-mini), and a `payment-runs` queue that starts
+> the Payment Agent. Lines below that mention Event Grid or ACS describe 0.3.0–0.6.0.
+
+
 This guide deploys the whole system into one resource group. It is written for someone who has
 never used Cloud Shell. Another team can follow it to redeploy into a fresh resource group: change
 the names in `infra/config.env` first.
@@ -14,7 +20,7 @@ the names in `infra/config.env` first.
 |---|---|
 | Contributor (or higher) on the resource group | Resource group → Access control (IAM) → View my access |
 | Someone with *Role Based Access Control Administrator*, *User Access Administrator* or *Owner* on the resource group, for step 5 | Your Azure admin |
-| These providers registered on the subscription: Microsoft.App, ContainerRegistry, Communication, Sql, KeyVault, Storage, ManagedIdentity, OperationalInsights, Insights (+ EventGrid for the upload trigger) | `preflight.sh` checks them |
+| These providers registered on the subscription: Microsoft.App, ContainerRegistry, Sql, KeyVault, Storage, ManagedIdentity, OperationalInsights, Insights | `preflight.sh` checks them |
 | A Foundry resource with two model deployments, and a Document Intelligence resource, in the resource group | names go in `infra/config.env` |
 | The repository on GitHub | `docs/UPDATING.md` |
 
@@ -154,7 +160,7 @@ Type it twice (nothing shows while typing). Login: `admin@uc3-demo.test`.
 ```
 Runs a job that uses the agents' real identities to: connect to SQL and write a run, write and read
 a blob, peek at the queue, ask **both** models "Reply with OK", read a sample PDF with Document
-Intelligence, and send one test email through ACS to the first allow-listed address. Every line ✅
+Intelligence, and send one test email by SMTP to the first allow-listed address. Every line ✅
 (email may be ⏭️ skipped if the allow-list is empty) means Phase 3 is done.
 
 `./scripts/status.sh` (no option) shows the addresses, health and each job's last run at any time.
@@ -196,7 +202,7 @@ errors in between).
 | Infrastructure change in a release | `./scripts/deploy.sh infra --what-if`, then `./scripts/deploy.sh infra` |
 | New migration in a release | `./scripts/migrate.sh` |
 | Release that replaces the database design (0.4.0) | `./scripts/reset-db.sh`, `./scripts/migrate.sh`, then rebuild images |
-| Event Grid provider registered later | `./scripts/deploy.sh infra` (adds the trigger) |
+| New Gmail app password | `UC3_SMTP_PASSWORD= ./scripts/deploy.sh infra` (asks for it, hidden) |
 
 ## When something fails
 
@@ -211,6 +217,5 @@ errors in between).
 | `TasksOperationsNotAllowed` (images) | the subscription blocks registry builds | tell the project team: images get built another way |
 | `Login failed` in migrate.sh | you are not the SQL admin | the person who ran `deploy.sh infra` runs it |
 | Cloud Shell disconnected | 20 minutes idle | reopen, `cd ~/uc3-ap-agents`, re-run the same command |
-| a data-location error for Communication Services | `India` not accepted | set `UC3_ACS_DATA_LOCATION` to another value Azure suggests in the error, re-run |
 
 All scripts are safe to re-run. Bicep runs in incremental mode: it never deletes a resource.

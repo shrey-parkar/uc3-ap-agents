@@ -12,7 +12,7 @@ from functools import lru_cache
 
 import bcrypt
 import jwt
-from fastapi import Depends, Header, HTTPException, status
+from fastapi import Depends, Header, HTTPException, Request, status
 
 from .db import Repo, get_repo
 
@@ -69,10 +69,26 @@ class CurrentUser:
     full_name: str
     role: str
     outlet_id: str | None
+    outlet_name: str | None = None
+    must_change_password: bool = False
 
     def public(self) -> dict:
         return {"user_id": self.user_id, "email": self.email, "full_name": self.full_name, "role": self.role,
-                "outlet_id": self.outlet_id}
+                "outlet_id": self.outlet_id, "outlet_name": self.outlet_name,
+                "must_change_password": self.must_change_password}
+
+
+def user_from_row(u: dict) -> CurrentUser:
+    # password_changed_at is empty while the password is one the admin gave out
+    return CurrentUser(u["user_id"], u["email"], u["full_name"], u["role"], u["outlet_id"], u.get("outlet_name"),
+                       u.get("password_hash") is not None and u.get("password_changed_at") is None
+                       and "password_changed_at" in u)
+
+
+# While a user still has the admin's password, only these routes answer; everything else asks them to set
+# their own password first.
+FIRST_LOGIN_PATHS = ("/auth/me", "/auth/password", "/auth/logout", "/api/auth/me", "/api/auth/password",
+                     "/api/auth/logout")
 
 
 def issue_token(user: dict, hours: float) -> tuple[str, int]:
@@ -86,7 +102,8 @@ def _unauthorized(detail: str = "Please sign in again.") -> HTTPException:
     return HTTPException(status.HTTP_401_UNAUTHORIZED, detail, headers={"WWW-Authenticate": "Bearer"})
 
 
-def current_user(authorization: str = Header(default=""), repo: Repo = Depends(get_repo)) -> CurrentUser:
+def current_user(request: Request, authorization: str = Header(default=""),
+                 repo: Repo = Depends(get_repo)) -> CurrentUser:
     """Every protected route depends on this. The user is re-read each time, so deactivation and
     role changes take effect at once, not when the token expires."""
     scheme, _, token = authorization.partition(" ")
@@ -100,7 +117,10 @@ def current_user(authorization: str = Header(default=""), repo: Repo = Depends(g
     user = repo.user_by_id(int(claims["sub"]))
     if not user or not user["is_active"] or user["role"] != claims.get("role"):
         raise _unauthorized()
-    return CurrentUser(user["user_id"], user["email"], user["full_name"], user["role"], user["outlet_id"])
+    me = user_from_row(user)
+    if me.must_change_password and request.url.path not in FIRST_LOGIN_PATHS:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Please set your own password to continue.")
+    return me
 
 
 def require(*roles: str):

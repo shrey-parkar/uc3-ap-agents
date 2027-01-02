@@ -1,5 +1,11 @@
 # Phase 3: Azure infrastructure and the deployment proof
 
+> **Changed in 0.7.0 (20 Dec 2026):** no Event Grid (ap-api always sends the queue message), no Azure
+> Communication Services (email is SMTP through the team Gmail account; the app password is asked once by
+> `deploy.sh` and kept only as a job secret), one model (gpt-5-mini), and a `payment-runs` queue that starts
+> the Payment Agent. Lines below that mention Event Grid or ACS describe 0.3.0–0.6.0.
+
+
 Phase 3 puts every Azure resource in place with code, connects them with managed identities, and
 proves each connection the agents will need with a real job. No agent logic yet: the apps and jobs
 are small placeholders (`services/`) that Phases 4–6 replace, keeping the same names and images.

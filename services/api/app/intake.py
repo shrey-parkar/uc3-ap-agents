@@ -132,8 +132,8 @@ def _accept(repo, store, common: dict, checked: gate.GateResult, name: str, mont
             return _result(name, "failed", message="Could not store the file. Please upload it again.",
                            file_code=row["file_code"])
         repo.mark_received(row["file_id"], path, "queued")
-        if store.api_sends_messages:
-            _notify(store, "uc3.FileReceived", path, {**common, **row}, repo)
+        # The API itself tells the Invoice Agent (no Event Grid since 20 Dec 2026).
+        _notify(store, "uc3.FileReceived", path, {**common, **row}, repo)
         return _result(name, "accepted", file_code=row["file_code"], pages=checked.page_count,
                        converted_from=checked.converted_from)
     return _result(name, "retry", message="The file was being claimed by another upload; retrying.")
@@ -145,7 +145,7 @@ def _notify(store, event_type: str, blob_path: str, file: dict, repo) -> None:
     try:
         store.send(file_message(event_type, store.blob_url(blob_path), file))
     except Exception as exc:
-        # The file is stored and recorded; housekeeping (Phase 6) re-sends for files the agent never saw.
+        # The file is stored and recorded; the follow-up job's housekeeping re-sends it within the hour.
         log.warning("queue message failed for %s: %s", file.get("file_code"), type(exc).__name__)
         repo.audit("system", "ap-api", "intake.queue_failed", "error", "file", file.get("file_code"),
                    new={"event_type": event_type})

@@ -23,9 +23,9 @@ ST_ID="$(out storageId)"
 QUEUE="$(out queueName)"
 blob_scope()  { echo "$ST_ID/blobServices/default/containers/$1"; }
 QUEUE_SCOPE="$ST_ID/queueServices/default/queues/$QUEUE"
+PAY_QUEUE_SCOPE="$ST_ID/queueServices/default/queues/$(out paymentQueueName)"
 ACR_ID="$(resource_id "$(out acrName)" Microsoft.ContainerRegistry/registries)"
 KV_ID="$(resource_id "$(out keyVaultName)" Microsoft.KeyVault/vaults)"
-ACS_ID="$(resource_id "$(out acsName)" Microsoft.Communication/communicationServices)"
 FOUNDRY_ID="$(resource_id "$UC3_FOUNDRY_NAME" Microsoft.CognitiveServices/accounts)"
 DOCINT_ID="$(resource_id "$UC3_DOCINT_NAME" Microsoft.CognitiveServices/accounts)"
 
@@ -33,7 +33,7 @@ declare -A PID
 for part in web api mocks invoice payment followup; do
   PID[$part]="$(identity_field "$(out "identityNames.$part")" principalId)"
 done
-ok "Found 6 identities and 7 resources"
+ok "Found 6 identities and 6 resources"
 
 PLAN=() # "label|principalId|principalType|role|scope"
 add() { PLAN+=("$1|$2|$3|$4|$5"); }
@@ -46,6 +46,7 @@ sp api      "Storage Blob Data Contributor"       "$(blob_scope documents)"
 sp api      "Storage Blob Data Contributor"       "$(blob_scope outputs)"
 sp api      "Storage Blob Data Reader"            "$(blob_scope archive)"
 sp api      "Storage Queue Data Message Sender"   "$QUEUE_SCOPE"
+sp api      "Storage Queue Data Message Sender"   "$PAY_QUEUE_SCOPE"
 sp api      "Key Vault Secrets User"              "$KV_ID"
 # --- invoice-agent
 sp invoice  "Storage Blob Data Reader"            "$(blob_scope documents)"
@@ -57,11 +58,13 @@ sp invoice  "Cognitive Services User"             "$DOCINT_ID"
 # --- payment-agent
 sp payment  "Storage Blob Data Contributor"       "$(blob_scope outputs)"
 sp payment  "Cognitive Services OpenAI User"      "$FOUNDRY_ID"
-sp payment  "Communication and Email Service Owner" "$ACS_ID"
+sp payment  "Storage Queue Data Message Processor" "$PAY_QUEUE_SCOPE"
+sp payment  "Storage Blob Data Reader"            "$(blob_scope documents)"
 # --- followup
-sp followup "Storage Blob Data Reader"            "$(blob_scope outputs)"
 sp followup "Storage Blob Data Contributor"       "$(blob_scope archive)"
-sp followup "Communication and Email Service Owner" "$ACS_ID"
+sp followup "Storage Blob Data Contributor"       "$(blob_scope outputs)"
+sp followup "Storage Queue Data Message Sender"   "$QUEUE_SCOPE"
+sp followup "Storage Queue Data Message Sender"   "$PAY_QUEUE_SCOPE"
 
 # --- developers (testing from Cloud Shell, setting the JWT key, reading proof results)
 for upn in ${UC3_DEVELOPERS//;/ }; do

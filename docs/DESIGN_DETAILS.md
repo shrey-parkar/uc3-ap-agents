@@ -832,11 +832,9 @@ How to deploy: [`DEPLOYMENT.md`](DEPLOYMENT.md).
 | Managed identities | `uc3ap-id-{web,api,mocks,invoice,payment,followup}` | one per part |
 | Log Analytics / App Insights | `uc3ap-law`, `uc3ap-appi` | 30 days, 0.5 GB/day cap |
 | Storage | `uc3apst<suffix>` | containers `documents`, `outputs`, `archive`, `di-cache`; queues `new-documents`, `new-documents-poison` |
-| Event Grid | `uc3ap-egt-storage` → `documents-to-queue` | BlobCreated in `documents/` only |
 | Azure SQL | `uc3ap-sql-<suffix>` / `uc3ap` | Basic 5 DTU, Entra-only login, local backup redundancy |
 | Key Vault | `uc3ap-kv-<suffix>` | RBAC mode; one secret `jwt-signing-key` |
 | Container registry | `uc3apacr<suffix>` | Basic, admin user off |
-| Communication Services | `uc3ap-acs-<suffix>` + `uc3ap-email-<suffix>` | Azure-managed sender domain |
 | Container Apps | env `uc3ap-cae`; apps `uc3ap-web`, `uc3ap-api`, `uc3ap-mock-acc`, `uc3ap-mock-stock` (internal); jobs `uc3ap-job-invoice` (queue, max 4), `-payment` (Mon 05:00 UTC), `-followup` (every 15 min), `-proof` (manual) | scale to zero |
 
 ### Access plan (`scripts/roles.sh`)
@@ -855,7 +853,8 @@ How to deploy: [`DEPLOYMENT.md`](DEPLOYMENT.md).
 | invoice | Document Intelligence | Cognitive Services User |
 | payment | `outputs` | Storage Blob Data Contributor |
 | payment | Foundry | Cognitive Services OpenAI User |
-| payment, followup | Communication Services | Communication and Email Service Owner |
+| payment | queue `payment-runs` | Storage Queue Data Message Processor |
+| api, followup | queues `new-documents`, `payment-runs` | Storage Queue Data Message Sender |
 | followup | `outputs` | Storage Blob Data Reader |
 | followup | `archive` | Storage Blob Data Contributor |
 | each developer in `UC3_DEVELOPERS` | storage account, Foundry, Document Intelligence, Key Vault | Blob Data Contributor, OpenAI User, Cognitive Services User, Key Vault Secrets Officer |
@@ -871,9 +870,8 @@ Database access is not an Azure role: `migrate.sh` creates a contained user per 
   so infrastructure does not depend on roles or our images; `deploy.sh apps` switches them over.
 - **One worker image** for all jobs and **one mock image** for both mock systems: fewer builds.
 - **Image tag = Git commit**, so the running code always matches the repository.
-- **Shared-key access on storage stays on** for now: Event Grid's queue delivery uses it. Our apps
-  never use keys. Turning it off needs a role for Event Grid's own identity (later phase).
-- **Event Grid is optional per run**: deployed only when the provider is registered.
+- **Shared-key access on storage stays on**: keys mode needs it. (Event Grid and ACS were removed on
+  20 Dec 2026: ap-api sends the queue message; email is SMTP.)
 
 ### Moved to later phases
 

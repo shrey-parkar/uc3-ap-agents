@@ -16,12 +16,13 @@
 | Who | Track | Owns | Phases | Effort |
 |---|---|---|---|---|
 | **P1 Shrey** (lead) | Platform | API core, database, infrastructure, scripts, `books/base.py`, housekeeping, DI fixtures, every merge and every deploy, hardening, demo | 6 (support), 10 (runs), 11 | ≈ 45 h |
-| **P2** | Invoice Agent | `uc3jobs/invoice/`, `books/documents.py`, `books/invoices.py`, `books/reviews.py`, invoice scoring | 6, 7 (data rules), 10 | ≈ 50 h |
-| **P3** | Payment Agent | `uc3jobs/payment/`, follow-up close-out and reminders, `books/batches.py`, `books/approvals.py`, `books/payments.py`, payment scoring | 8, 9 (backend), 10 | ≈ 50 h |
-| **P4** | Screens | website (`services/web/app/`), `routes_review.py`, `routes_batches.py`, evaluation export + report | 7, 9 (routes + pages), 10 | ≈ 48 h |
-
-Write the real names next to P2/P3/P4 in this table (first pull request of each person).
-Everyone: tests for their own code, one demo scenario each in Phase 11.
+| **P2 Dhanshree** | Invoice Agent | `uc3jobs/invoice/`, `books/documents.py`, `books/invoices.py`, `books/reviews.py`, invoice scoring | 6, 7 (data rules), 10 | ≈ 50 h |
+| **P3 Ananya** | Payment Agent | `uc3jobs/payment/`, follow-up close-out and reminders, `books/batches.py`, `books/approvals.py`, `books/payments.py`, payment scoring | 8, 9 (backend), 10 | ≈ 50 h |
+| **P4 Ritesh** | Screens | website (`services/web/app/`), `routes_review.py`, `routes_batches.py`, evaluation export + report | 7, 9 (routes + pages), 10 | ≈ 48 h |
+| **P5 Sanika** | Tests and QA | `tests/` (the test suite, fakes and CI checks), end-to-end test runs and the test checklist | 10, 11 | as agreed |
+ 
+GitHub: P1 `shrey-parkar`, P2 `DhanshreeOG`, P3 `ananyaladda-parkar`, P4 `ritesh-parkar`, P5 `sanikaghogare185`.
+Everyone writes tests for their own code; P5 owns the `tests/` folder, reviews every test change and runs the end-to-end checklist. One demo scenario each in Phase 11.
 
 ---
 
@@ -45,7 +46,7 @@ Everyone: tests for their own code, one demo scenario each in Phase 11.
 | `docs/CONTRACT.md` | P1 (with the affected owner) | propose changes first |
 | `docs/phase6/` | P2 · `docs/phase8/` P3 · `docs/phase7_9/` P4 · `docs/phase11/` P1 | |
 | `tools/eval/score_invoice.py` | P2 · `score_payment.py` P3 · `export.py`, `report.py`, `run_all.py` P4 | |
-| `tests/test_invoice_*.py` P2 · `test_payment_*.py` P3 · `test_routes_*.py`, `test_web_*.py` P4 · others P1 | | |
+| `tests/` P5 (reviews every change) · `test_invoice_*.py` written with P2 · `test_payment_*.py` with P3 · `test_routes_*.py`, `test_web_*.py` with P4 | | |
 | `requirements*.txt`, `services/*/requirements.txt`, `services/web/app/package.json` | P1 (P4 for package.json) | ask for a new library in your PR description |
 | `changes/unreleased/<your-branch>.md` | you | never edit `CHANGES.md` (the lead does at release) |
 
@@ -83,12 +84,13 @@ uc3-ap-agents/
 │   └── seed/S001 master data, S002 history ✅ generated, never edited by hand
 │
 ├── docs/
+│   ├── START_HERE.md                      ✅ first page for every teammate
 │   ├── PROJECT_CONTEXT.md                 ✅ everything about the project (P1 keeps it current)
+│   ├── LOCAL_PLAN.md, LOCAL_RUN.md        ✅ Stage A: run on laptops against live Azure (python dev.py …)
+│   ├── DESIGN_DETAILS.md                  ✅ agent flows, nodes, edge cases
 │   ├── WORK_PLAN.md                       ✅ this file
 │   ├── CONTRACT.md                        ✅ interfaces between tracks
 │   ├── DB_CONTEXT.md                      ✅ the 20 tables
-│   ├── TEAM.md                            ✅ short pointer to this file
-│   ├── UPDATING.md                        ✅ old zip method (history only)
 │   ├── phase1/ 01…09 + README             ✅ master data, terms, database, status machines, flags,
 │   │                                         extraction schema, file formats, mock APIs, labels
 │   ├── phase2/README.md                   ✅ how the data was generated
@@ -108,7 +110,7 @@ uc3-ap-agents/
 ├── infra/                                 ✅ P1 only
 │   ├── config.env                         ✅ names + UC3_AUTH_MODE="keys" + email allow-list
 │   ├── main.bicep, main.bicepparam
-│   └── modules/ acr, acs, containerapps, eventgrid, identities, keyvault, monitoring, sql, storage (.bicep)
+│   └── modules/ acr, containerapps, identities, keyvault, monitoring, sql, storage (.bicep)
 │
 ├── scripts/                               ✅ P1 only, run in Cloud Shell
 │   ├── lib.sh  preflight.sh  deploy.sh (infra|images|apps|all)  migrate.sh  reset-db.sh
@@ -296,7 +298,7 @@ Something broken? P1 redeploys the previous commit: `git checkout <old-commit> &
 8. **Evaluation run (day 8).** Reset data, upload the 53 test files once, let the agents run, export
    results (`tools/eval/export.py`), hand to P2/P3/P4. *Done when:* the report exists.
 9. **Hardening and demo (day 8-9).** Narrower database permissions per identity (V011), rotate keys after
-   the demo, `scripts/stop-all.sh`, `docs/phase11/DEMO.md` and `LIMITATIONS.md` (keys mode, Event Grid),
+   the demo, `scripts/stop-all.sh`, `docs/phase11/DEMO.md` and `LIMITATIONS.md` (keys mode, SMTP through Gmail),
    rehearsal of the 4 scenarios.
 
 ### P2: Invoice Agent

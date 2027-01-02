@@ -9,12 +9,17 @@ from pydantic import BaseModel, Field
 from . import intake
 from .db import Repo, get_repo, iso
 from .security import (CurrentUser, current_user, hash_password, issue_token, password_ok, password_problem,
-                       require)
+                       require, signing_key, user_from_row)
 from .storage import get_store
 
 router = APIRouter()
 MAX_FILES_PER_REQUEST = 20
-GENERIC_LOGIN_ERROR = "Email or password is wrong, or the account is locked or not active yet."
+GENERIC_LOGIN_ERROR = "The email or password is incorrect."
+LOCKED_ERROR = "Too many unsuccessful attempts. Please try again in a few minutes."
+DEACTIVATED_ERROR = "This account has been deactivated. Please contact your administrator."
+CODE_MINUTES = 10           # a sign-in code is valid for 10 minutes
+CODE_TRIES = 5              # wrong codes allowed per code
+CODES_PER_HOUR = 3          # codes that can be requested per hour
 
 
 def _setting(settings: dict, key: str, default: float) -> float:
@@ -49,21 +54,25 @@ def login(body: LoginIn, request: Request, repo: Repo = Depends(get_repo)) -> di
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     if user["locked_until"] and user["locked_until"] > now:
         repo.audit("user", user["user_id"], "login.locked", "denied", "user", user["user_id"], new={"ip": client})
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, GENERIC_LOGIN_ERROR)
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, LOCKED_ERROR)
 
-    if not user["is_active"] or not password_ok(body.password, user["password_hash"]):
+    good = password_ok(body.password, user["password_hash"])
+    if good and not user["is_active"]:
+        # Only after the right password: the account is told it is deactivated (no forgot-password offer).
+        repo.audit("user", user["user_id"], "login.failed", "denied", "user", user["user_id"],
+                   new={"reason": "inactive", "ip": client})
+        raise HTTPException(status.HTTP_403_FORBIDDEN, DEACTIVATED_ERROR)
+    if not good:
         state = repo.record_failed_login(user["user_id"], max_failed, lock_minutes)
         locked = bool(state.get("locked_until")) and state["failed_attempts"] >= max_failed
         repo.audit("user", user["user_id"], "login.failed", "denied", "user", user["user_id"],
-                   new={"reason": "inactive" if not user["is_active"] else "bad_password",
-                        "attempts": state.get("failed_attempts"), "locked": locked, "ip": client})
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, GENERIC_LOGIN_ERROR)
+                   new={"reason": "bad_password", "attempts": state.get("failed_attempts"), "locked": locked, "ip": client})
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, LOCKED_ERROR if locked else GENERIC_LOGIN_ERROR)
 
     repo.record_login_ok(user["user_id"])
     repo.audit("user", user["user_id"], "login.ok", "ok", "user", user["user_id"], new={"ip": client})
     token, exp = issue_token(user, hours)
-    me = CurrentUser(user["user_id"], user["email"], user["full_name"], user["role"], user["outlet_id"])
-    return {"token": token, "expires_at": exp, "user": me.public()}
+    return {"token": token, "expires_at": exp, "user": user_from_row(user).public()}
 
 
 @router.get("/auth/me")
@@ -92,8 +101,97 @@ def change_password(body: PasswordChangeIn, user: CurrentUser = Depends(current_
     problem = password_problem(body.new_password)
     if problem:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, problem)
+    if body.new_password == body.current_password:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Choose a password different from the current one.")
     repo.set_password(user.user_id, hash_password(body.new_password))
-    repo.audit("user", user.user_id, "password.change", "ok", "user", user.user_id)
+    repo.audit("user", user.user_id, "password.change", "ok", "user", user.user_id,
+               new={"first_sign_in": user.must_change_password})
+    return {"ok": True, "user": {**user.public(), "must_change_password": False}}
+
+
+# ---------------------------------------------------------------- forgot password (one-time code by email)
+
+class ForgotIn(BaseModel):
+    email: str = Field(min_length=3, max_length=254)
+
+
+class ResetIn(BaseModel):
+    email: str = Field(min_length=3, max_length=254)
+    code: str = Field(min_length=6, max_length=6)
+    new_password: str = Field(min_length=1, max_length=256)
+
+
+SENT_REPLY = "If this email belongs to an active account, a 6-digit code has been sent to it."
+
+
+def _code_hash(user_id: int, code: str) -> str:
+    import hashlib
+    import hmac
+
+    return hmac.new(signing_key().encode(), f"{user_id}:{code}".encode(), hashlib.sha256).hexdigest()
+
+
+@router.post("/auth/forgot")
+def forgot_password(body: ForgotIn, repo: Repo = Depends(get_repo)) -> dict:
+    """Sends a 6-digit code (valid 10 minutes). The code is stored only as a keyed hash in the audit trail."""
+    import secrets
+
+    from uc3common.settings import get_settings
+
+    email = body.email.strip().lower()
+    user = repo.user_by_email(email)
+    if user is not None and user["password_hash"] and not user["is_active"]:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, DEACTIVATED_ERROR)
+    if user is None or not user["is_active"]:
+        return {"message": SENT_REPLY}
+    if len(repo.user_events(user["user_id"], ("password.reset_code",), 60)) >= CODES_PER_HOUR:
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many codes requested. Please try again later.")
+    code = f"{secrets.randbelow(1_000_000):06d}"
+    settings = get_settings()
+    try:
+        from uc3common import mail, mailfmt
+
+        html, text = mailfmt.render("Your password reset code", [
+            mailfmt.para(f"Hello {user['full_name']},"),
+            mailfmt.para("Use this code to set a new password. It is valid for 10 minutes."),
+            mailfmt.code(code),
+            mailfmt.para("If you did not ask for this, ignore this email; your password stays the same.", muted=True)])
+        mail.send(settings, [email], "Your password reset code", text, html=html)
+    except Exception as exc:  # noqa: BLE001 - not on the allow-list, or SMTP not set up
+        repo.audit("user", user["user_id"], "password.reset_code", "error", "user", user["user_id"],
+                   new={"error": type(exc).__name__})
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
+                            "The code could not be sent. Please contact your administrator.") from None
+    repo.audit("user", user["user_id"], "password.reset_code", "ok", "user", user["user_id"],
+               new={"hash": _code_hash(user["user_id"], code)})
+    return {"message": SENT_REPLY}
+
+
+@router.post("/auth/reset")
+def reset_password(body: ResetIn, repo: Repo = Depends(get_repo)) -> dict:
+    email = body.email.strip().lower()
+    user = repo.user_by_email(email)
+    wrong = HTTPException(status.HTTP_400_BAD_REQUEST, "The code is incorrect or has expired.")
+    if user is None or not user["is_active"]:
+        raise wrong
+    events = repo.user_events(user["user_id"], ("password.reset_code", "password.reset_failed", "password.reset"),
+                              CODE_MINUTES)
+    latest = next((e for e in events if e["action"] == "password.reset_code" and e["new"].get("hash")), None)
+    if latest is None or any(e["action"] == "password.reset" and e["event_id"] > latest["event_id"] for e in events):
+        raise wrong
+    tries = sum(1 for e in events if e["action"] == "password.reset_failed" and e["event_id"] > latest["event_id"])
+    if tries >= CODE_TRIES:
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many wrong codes. Please request a new code.")
+    import hmac
+
+    if not hmac.compare_digest(latest["new"]["hash"], _code_hash(user["user_id"], body.code.strip())):
+        repo.audit("user", user["user_id"], "password.reset_failed", "denied", "user", user["user_id"])
+        raise wrong
+    problem = password_problem(body.new_password)
+    if problem:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, problem)
+    repo.set_password(user["user_id"], hash_password(body.new_password))
+    repo.audit("user", user["user_id"], "password.reset", "ok", "user", user["user_id"])
     return {"ok": True}
 
 
@@ -109,7 +207,9 @@ def outlets(user: CurrentUser = Depends(current_user), repo: Repo = Depends(get_
 
 def _user_out(u: dict) -> dict:
     return {"user_id": u["user_id"], "email": u["email"], "full_name": u["full_name"], "role": u["role"],
-            "outlet_id": u["outlet_id"], "is_active": bool(u["is_active"]), "has_password": bool(u.get("has_password")),
+            "outlet_id": u["outlet_id"], "outlet_name": u.get("outlet_name"), "is_active": bool(u["is_active"]),
+            "has_password": bool(u.get("has_password")),
+            "must_change_password": bool(u.get("has_password")) and u.get("password_changed_at") is None,
             "failed_attempts": u["failed_attempts"], "locked_until": iso(u["locked_until"]),
             "last_login_at": iso(u["last_login_at"])}
 
@@ -137,9 +237,70 @@ def admin_set_password(user_id: int, body: SetPasswordIn, admin: CurrentUser = D
     problem = password_problem(body.password)
     if problem:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, problem)
-    repo.set_password(user_id, hash_password(body.password))
+    repo.set_password(user_id, hash_password(body.password), by_admin=True)
     repo.audit("user", admin.user_id, "user.password_set", "ok", "user", user_id)
     return {"ok": True}
+
+
+class NewUserIn(BaseModel):
+    full_name: str = Field(min_length=2, max_length=120)
+    email: str = Field(min_length=5, max_length=254)
+    outlet_id: str = Field(min_length=3, max_length=20)
+    password: str = Field(min_length=1, max_length=256)
+
+
+class EditUserIn(BaseModel):
+    full_name: str | None = Field(default=None, min_length=2, max_length=120)
+    email: str | None = Field(default=None, min_length=5, max_length=254)
+
+
+def _email_ok(email: str) -> str:
+    import re
+
+    e = email.strip().lower()
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]{2,}", e):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Enter a valid email address.")
+    return e
+
+
+@router.post("/admin/users", status_code=201)
+def admin_create_user(body: NewUserIn, admin: CurrentUser = Depends(require("admin")),
+                      repo: Repo = Depends(get_repo)) -> dict:
+    """New outlet staff only (accountants, the owner and the admin are fixed accounts). The user must set
+    their own password at the first sign-in."""
+    from .db import Conflict
+
+    email = _email_ok(body.email)
+    if not any(o["outlet_id"] == body.outlet_id for o in repo.outlets()):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Choose an existing outlet.")
+    problem = password_problem(body.password)
+    if problem:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, problem)
+    try:
+        uid = repo.create_user(email, body.full_name.strip(), "staff", body.outlet_id, hash_password(body.password))
+    except Conflict:
+        raise HTTPException(status.HTTP_409_CONFLICT, "A user with this email already exists.") from None
+    repo.audit("user", admin.user_id, "user.created", "ok", "user", uid,
+               new={"email": email, "role": "staff", "outlet_id": body.outlet_id})
+    return _user_out(next(u for u in repo.list_users() if u["user_id"] == uid))
+
+
+@router.put("/admin/users/{user_id}")
+def admin_edit_user(user_id: int, body: EditUserIn, admin: CurrentUser = Depends(require("admin")),
+                    repo: Repo = Depends(get_repo)) -> dict:
+    from .db import Conflict
+
+    target = _target(repo, user_id)
+    email = _email_ok(body.email) if body.email else None
+    name = body.full_name.strip() if body.full_name else None
+    try:
+        repo.update_user(user_id, name, email if email != target["email"] else None)
+    except Conflict:
+        raise HTTPException(status.HTTP_409_CONFLICT, "A user with this email already exists.") from None
+    repo.audit("user", admin.user_id, "user.changed", "ok", "user", user_id,
+               old={"full_name": target["full_name"], "email": target["email"]},
+               new={"full_name": name or target["full_name"], "email": email or target["email"]})
+    return _user_out(next(u for u in repo.list_users() if u["user_id"] == user_id))
 
 
 class ActiveIn(BaseModel):
@@ -212,7 +373,8 @@ def _file_out(r: dict) -> dict:
     return {"file_code": r["file_code"], "upload_code": r["upload_code"], "outlet_id": r["outlet_id"],
             "original_name": r["original_name"], "size_bytes": r["size_bytes"], "gate_status": r["gate_status"],
             "reject_reason": r["reject_reason"], "processing_status": r["processing_status"],
-            "page_count": r["page_count"], "converted_from": r["converted_from"], "created_at": iso(r["created_at"])}
+            "page_count": r["page_count"], "converted_from": r["converted_from"], "created_at": iso(r["created_at"]),
+            "open_items": int(r.get("open_items") or 0), "reviewed_by": r.get("reviewed_by")}
 
 
 @router.get("/uploads/files")

@@ -14,6 +14,7 @@ from pathlib import Path
 
 import cv2
 import jsonschema
+import numpy as np
 import pikepdf
 import pymupdf
 import pytest
@@ -304,6 +305,27 @@ def test_history_sql_passes_the_lint(gen):
                     "the CI on Linux checks this")
 def test_generation_is_deterministic(gen, tmp_path):
     build(tmp_path)
-    again = {r["file"]: r["sha256"] for r in csv.DictReader((tmp_path / "manifest.csv").open(encoding="utf-8"))}
-    first = {r["file"]: r["sha256"] for r in gen["manifest"]}
-    assert again == first
+    rows_again = list(csv.DictReader((tmp_path / "manifest.csv").open(encoding="utf-8")))
+    # Same files, same labels, same story: everything except the pixels of the scanned PDFs.
+    assert [r["file"] for r in rows_again] == [r["file"] for r in gen["manifest"]]
+    assert [{k: v for k, v in r.items() if k not in ("bytes", "sha256")} for r in rows_again] == \
+        [{k: v for k, v in r.items() if k not in ("bytes", "sha256")} for r in gen["manifest"]]
+    for lp in (tmp_path / "labels").rglob("*.json"):
+        lab = json.loads(lp.read_text(encoding="utf-8"))
+        assert lab == gen["labels"][lab["file_name"]], lab["file_name"]
+    # Byte-identical, except scanned PDFs: their rotate/blur steps in OpenCV can round one grey level
+    # differently run to run on some machines (seen on the GitHub runner), so those are compared by
+    # what they show: same pages, and near-identical pixels.
+    first = {r["file"]: r for r in gen["manifest"]}
+    for r in rows_again:
+        if r["render"] != "scan_pdf":
+            assert r["sha256"] == first[r["file"]]["sha256"], r["file"]
+            continue
+        a = pymupdf.open(tmp_path / "uploads" / r["file"])
+        b = pymupdf.open(gen["out"] / "uploads" / r["file"])
+        assert a.page_count == b.page_count, r["file"]
+        for pa, pb in zip(a, b):
+            ia = np.frombuffer(pa.get_pixmap(dpi=50, colorspace=pymupdf.csGRAY).samples, dtype=np.uint8)
+            ib = np.frombuffer(pb.get_pixmap(dpi=50, colorspace=pymupdf.csGRAY).samples, dtype=np.uint8)
+            assert ia.shape == ib.shape, r["file"]
+            assert np.abs(ia.astype(np.int16) - ib.astype(np.int16)).mean() < 2, r["file"]

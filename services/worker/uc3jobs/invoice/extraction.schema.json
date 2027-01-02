@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uc3-ap-agents/schemas/extraction.schema.json",
+  "title": "Invoice Agent extraction (one segment)",
+  "description": "The fixed structure every document segment is mapped into. Money values are strings with exactly 2 decimals to avoid float errors. Credit notes carry negative amounts. Every extracted field has a confidence in field_confidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "category",
+    "supplier",
+    "document",
+    "amounts",
+    "lines",
+    "field_confidence"
+  ],
+  "$defs": {
+    "money": {
+      "type": "string",
+      "pattern": "^-?[0-9]{1,13}\\.[0-9]{2}$"
+    },
+    "rate": {
+      "type": "string",
+      "pattern": "^0\\.[0-9]{2,4}$|^1\\.0{2,4}$"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "category": {
+      "enum": [
+        "supplier_invoice",
+        "credit_note",
+        "petty_cash_receipt",
+        "petty_cash_credit",
+        "supplier_statement"
+      ]
+    },
+    "supplier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name_as_printed",
+        "trn",
+        "bank_iban_on_document"
+      ],
+      "properties": {
+        "name_as_printed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_ar_as_printed": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Digits only. null if not printed."
+        },
+        "address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bank_iban_on_document": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Only to compare with master data; never used for payment."
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "date",
+        "currency"
+      ],
+      "properties": {
+        "number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "As printed. Petty-cash receipts may have none."
+        },
+        "number_normalised": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Upper case, no spaces or separators, e.g. FF20260457."
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "addressed_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Customer / outlet name printed on the document."
+        },
+        "references_invoice_no": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Credit notes: the invoice they relate to."
+        },
+        "payment_terms_as_printed": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statement_period": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/date"
+            },
+            "to": {
+              "$ref": "#/$defs/date"
+            }
+          }
+        }
+      }
+    },
+    "amounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subtotal",
+        "vat",
+        "total"
+      ],
+      "properties": {
+        "subtotal": {
+          "$ref": "#/$defs/money"
+        },
+        "vat": {
+          "$ref": "#/$defs/money"
+        },
+        "total": {
+          "$ref": "#/$defs/money"
+        },
+        "opening_balance": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "closing_balance": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line_no",
+          "description",
+          "quantity",
+          "unit_price",
+          "amount",
+          "vat_rate"
+        ],
+        "properties": {
+          "line_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]{1,3})?$"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit_price": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]{1,4})?$"
+          },
+          "amount": {
+            "$ref": "#/$defs/money"
+          },
+          "vat_rate": {
+            "$ref": "#/$defs/rate"
+          }
+        }
+      }
+    },
+    "statement_lines": {
+      "type": "array",
+      "description": "Supplier statements only.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "type",
+          "reference",
+          "debit",
+          "credit"
+        ],
+        "properties": {
+          "date": {
+            "$ref": "#/$defs/date"
+          },
+          "type": {
+            "enum": [
+              "invoice",
+              "credit_note",
+              "payment",
+              "opening",
+              "other"
+            ]
+          },
+          "reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "debit": {
+            "$ref": "#/$defs/money"
+          },
+          "credit": {
+            "$ref": "#/$defs/money"
+          },
+          "running_balance": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "field_confidence": {
+      "type": "object",
+      "description": "Confidence per field, keyed by field path (e.g. 'document.number', 'amounts.total', 'lines[2].amount'). Starts from Document Intelligence; lowered by checks. The agent's guardrail (Phase 6) requires entries for supplier.name_as_printed, document.date and amounts.total; labels leave this empty.",
+      "additionalProperties": {
+        "$ref": "#/$defs/confidence"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "description": "For each field, the exact text it was taken from and its page, so a reviewer can see the source.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

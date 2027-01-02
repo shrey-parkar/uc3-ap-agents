@@ -15,6 +15,24 @@ IMAGES=(web api mock worker)
 usage() { sed -n '2,7p' "$0"; exit 2; }
 [[ "$MODE" =~ ^(infra|images|apps|all)$ ]] || usage
 
+# The Gmail app password for SMTP: reused from the running payment job (a redeploy keeps it), else taken
+# from UC3_SMTP_PASSWORD if you exported it in this shell, else asked once without echo. It only ever
+# lives in this process and in the jobs' Container Apps secrets; never in a file or in the repository.
+prepare_smtp_password() {
+  if [ -z "${UC3_SMTP_PASSWORD:-}" ]; then
+    UC3_SMTP_PASSWORD="$(az containerapp job secret show -n "${UC3_PREFIX}-job-payment" -g "$UC3_RG" \
+      --secret-name smtp-password --query value -o tsv --only-show-errors 2>/dev/null || true)"
+  fi
+  if [ -z "${UC3_SMTP_PASSWORD:-}" ] && [ -n "${UC3_SMTP_USER:-}" ] && [ "$WHAT_IF" != "true" ] && [ -t 0 ]; then
+    read -r -s -p "   Gmail app password for $UC3_SMTP_USER (16 letters; Enter = no email for now): " UC3_SMTP_PASSWORD
+    echo
+  fi
+  if [ -z "${UC3_SMTP_PASSWORD:-}" ]; then
+    warn "No SMTP password: everything deploys, emails are skipped (set UC3_SMTP_USER in infra/config.env, then re-run)."
+  fi
+  export UC3_SMTP_PASSWORD="${UC3_SMTP_PASSWORD:-}"
+}
+
 prepare_parameters() {
   local me
   me="$(signed_in_user)" || die "Could not read your Entra user."
@@ -28,10 +46,7 @@ prepare_parameters() {
     UC3_SQL_ADMIN_OBJECT_ID="$(az sql server list -g "$UC3_RG" --query "[?starts_with(name, '${UC3_PREFIX}-sql-')].administrators.sid | [0]" -o tsv)"
     export UC3_SQL_ADMIN_LOGIN UC3_SQL_ADMIN_OBJECT_ID
   fi
-  if provider_registered Microsoft.EventGrid; then export UC3_ENABLE_EVENTGRID=true; else
-    export UC3_ENABLE_EVENTGRID=false
-    warn "Microsoft.EventGrid not registered: skipping the upload trigger this time."
-  fi
+  prepare_smtp_password
   UC3_AUTH_MODE="$(auth_mode)"; export UC3_AUTH_MODE
   if keys_mode; then
     check_key_access
@@ -62,7 +77,7 @@ deploy_infra() {
   [ "$WHAT_IF" = "true" ] && verb="what-if"
   step "Infrastructure ($verb) → $UC3_RG"
   info "Sign-in mode: $UC3_AUTH_MODE$(keys_mode && echo " (service keys as Container Apps secrets; SQL still uses identities)")"
-  info "SQL admin: $UC3_SQL_ADMIN_LOGIN · Event Grid: $UC3_ENABLE_EVENTGRID · images: $([ "$UC3_USE_ACR_IMAGES" = true ] && echo "ours ($UC3_IMAGE_TAG)" || echo placeholder)"
+  info "SQL admin: $UC3_SQL_ADMIN_LOGIN · email: ${UC3_SMTP_USER:-off} · images: $([ "$UC3_USE_ACR_IMAGES" = true ] && echo "ours ($UC3_IMAGE_TAG)" || echo placeholder)"
   if [ "$verb" = "what-if" ]; then
     az deployment group what-if -g "$UC3_RG" -n "$UC3_DEPLOYMENT_NAME" \
       --parameters infra/main.bicepparam --mode Incremental --only-show-errors

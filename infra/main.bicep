@@ -2,7 +2,7 @@
 // (those are in scripts/roles.sh, so whoever holds the permission can run them separately).
 //
 // Already created by hand and only referenced here by name/endpoint:
-//   - Foundry resource (models gpt-5-mini + gpt-5.4-mini)
+//   - Foundry resource (model gpt-5-mini)
 //   - Document Intelligence resource (Central India)
 
 targetScope = 'resourceGroup'
@@ -12,20 +12,17 @@ targetScope = 'resourceGroup'
 @maxLength(8)
 param prefix string = 'uc3ap'
 
-@description('Region for everything we create (Document Intelligence and ACS are elsewhere).')
+@description('Region for everything we create (Document Intelligence is elsewhere).')
 param location string = 'southindia'
 
 param foundryName string
-param workerDeployment string
-param reasonerDeployment string
+@description('The one model deployment both agents use (decision of 20 Dec 2026).')
+param modelDeployment string = 'gpt-5-mini'
 param docIntelName string
 
 @description('Signed-in user who becomes the SQL server Entra admin (set by deploy.sh).')
 param sqlAdminLogin string
 param sqlAdminObjectId string
-
-@description('false until Microsoft.EventGrid is registered on the subscription (deploy.sh checks).')
-param enableEventGrid bool = true
 
 @description('false = public quickstart images; true = our images from ACR (deploy.sh apps).')
 param useAcrImages bool = false
@@ -42,8 +39,15 @@ param jwtSigningKey string = ''
 @description('Semicolon-separated addresses that may receive email.')
 param emailAllowList string = ''
 
-@description('Where Communication Services keeps its data.')
-param acsDataLocation string = 'India'
+@description('SMTP (team Gmail account): host, port, user and the From address. No Event Grid, no ACS.')
+param smtpHost string = 'smtp.gmail.com'
+param smtpPort string = '587'
+param smtpUser string = ''
+param emailSender string = ''
+
+@description('The Gmail app password. Set by deploy.sh in its own process; never written to a file.')
+@secure()
+param smtpPassword string = ''
 
 var tags = {
   project: 'uc3-ap-agents'
@@ -65,17 +69,6 @@ module mon 'modules/monitoring.bicep' = {
 module st 'modules/storage.bicep' = {
   name: 'storage'
   params: { prefix: prefix, suffix: suffix, location: location, tags: tags }
-}
-
-module eg 'modules/eventgrid.bicep' = if (enableEventGrid) {
-  name: 'eventgrid'
-  params: {
-    prefix: prefix
-    location: location
-    tags: tags
-    storageName: st.outputs.name
-    queueName: st.outputs.queueName
-  }
 }
 
 module sql 'modules/sql.bicep' = {
@@ -100,11 +93,6 @@ module acr 'modules/acr.bicep' = {
   params: { prefix: prefix, suffix: suffix, location: location, tags: tags, adminUserEnabled: authMode == 'keys' }
 }
 
-module acs 'modules/acs.bicep' = {
-  name: 'acs'
-  params: { prefix: prefix, suffix: suffix, tags: tags, dataLocation: acsDataLocation }
-}
-
 module apps 'modules/containerapps.bicep' = {
   name: 'containerapps'
   params: {
@@ -120,7 +108,6 @@ module apps 'modules/containerapps.bicep' = {
     jwtSigningKey: jwtSigningKey
     foundryName: foundryName
     docIntelName: docIntelName
-    acsName: acs.outputs.name
     imageTag: imageTag
     identities: {
       web: ids.outputs.web
@@ -134,15 +121,17 @@ module apps 'modules/containerapps.bicep' = {
     sqlDatabase: sql.outputs.databaseName
     storageName: st.outputs.name
     queueName: st.outputs.queueName
+    paymentQueueName: st.outputs.paymentQueueName
     keyVaultUri: kv.outputs.uri
     openAiBaseUrl: 'https://${foundryName}.services.ai.azure.com/openai/v1/'
-    workerDeployment: workerDeployment
-    reasonerDeployment: reasonerDeployment
+    modelDeployment: modelDeployment
     docIntelEndpoint: 'https://${docIntelName}.cognitiveservices.azure.com/'
-    acsEndpoint: acs.outputs.endpoint
-    emailSender: acs.outputs.senderAddress
+    smtpHost: smtpHost
+    smtpPort: smtpPort
+    smtpUser: smtpUser
+    smtpPassword: smtpPassword
+    emailSender: empty(emailSender) ? smtpUser : emailSender
     emailAllowList: emailAllowList
-    enableEventGrid: enableEventGrid
   }
 }
 
@@ -156,8 +145,8 @@ output sqlDatabase string = sql.outputs.databaseName
 output keyVaultName string = kv.outputs.name
 output acrName string = acr.outputs.name
 output acrLoginServer string = acr.outputs.loginServer
-output acsName string = acs.outputs.name
-output emailSender string = acs.outputs.senderAddress
+output paymentQueueName string = st.outputs.paymentQueueName
+output emailSender string = empty(emailSender) ? smtpUser : emailSender
 output workspaceCustomerId string = mon.outputs.workspaceCustomerId
 output webUrl string = apps.outputs.webUrl
 output apiUrl string = apps.outputs.apiUrl
@@ -171,7 +160,6 @@ output identityNames object = {
   payment: ids.outputs.payment.name
   followup: ids.outputs.followup.name
 }
-output eventGridEnabled bool = enableEventGrid
 output authMode string = authMode
 output useAcrImages bool = useAcrImages
 output imageTag string = imageTag

@@ -1,1 +1,6 @@
 -r ../common/requirements.txt
+# Agents (Invoice, Payment): graph, schema checks, output files
+langgraph>=1.0,<2
+jsonschema>=4.21,<5
+openpyxl>=3.1,<4
+reportlab>=4.2,<6

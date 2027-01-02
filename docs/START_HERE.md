@@ -63,9 +63,11 @@ git clone https://github.com/shrey-parkar/uc3-ap-agents.git
 cd uc3-ap-agents
 python -m venv .venv; .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt -r requirements-gen.txt
+python dev.py setup                          # packages, website, your .env.local (git-ignored)
 python tools/gen/build.py                    # creates the 265 test documents locally (never commit them)
-python -m pytest -q                          # all green before you start
+python dev.py test                           # all green before you start
 ```
+Then follow `docs/LOCAL_RUN.md`: keys in person, `python dev.py check`, `python dev.py start`.
 
 **What keeps four people's work apart:**
 1. **Own folders.** Every file has one owner (`WORK_PLAN.md` §2): P2 works in `uc3jobs/invoice/` and the

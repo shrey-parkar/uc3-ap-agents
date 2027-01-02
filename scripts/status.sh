@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # What is deployed and is it healthy?
 #   ./scripts/status.sh           URLs, health checks, last run of each job
-#   ./scripts/status.sh --prove   run the Phase 3 proof job and show its result
+#   ./scripts/status.sh --prove   run the proof job (SQL, storage, model, Document Intelligence, SMTP email) and show its result
 source "$(dirname "$0")/lib.sh"
 
 require_login
@@ -12,7 +12,6 @@ show_status() {
   printf '   %-16s %s\n' "Web" "$(out webUrl)" "API" "$(out apiUrl)" \
     "Images" "$( [[ "$(out useAcrImages)" =~ ^[Tt]rue$ ]] && echo "ours ($(out imageTag))" || echo "placeholder (run deploy.sh images, then apps)")" \
     "Sign-in mode" "$(out authMode)" \
-    "Event Grid" "$( [[ "$(out eventGridEnabled)" =~ ^[Tt]rue$ ]] && echo on || echo "off (provider not registered yet)")" \
     "Email sender" "$(out emailSender)"
 
   step "Health"

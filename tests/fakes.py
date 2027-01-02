@@ -24,6 +24,7 @@ class FakeRepo:
         from app.db import Conflict
 
         self.Conflict = Conflict
+        self.conn = type("NullConn", (), {"commit": lambda self: None, "rollback": lambda self: None})()
         self.users = {}
         for i, (email, name, role, outlet) in enumerate(SEED_USERS, 1):
             self.users[i] = {"user_id": i, "email": email, "full_name": name, "role": role, "outlet_id": outlet,
@@ -64,8 +65,33 @@ class FakeRepo:
         u = self.users[user_id]
         u.update(failed_attempts=0, locked_until=None, last_login_at=datetime.now(timezone.utc).replace(tzinfo=None))
 
-    def set_password(self, user_id, password_hash):
-        self.users[user_id].update(password_hash=password_hash, is_active=True, failed_attempts=0, locked_until=None)
+    def set_password(self, user_id, password_hash, by_admin=False):
+        from datetime import datetime
+        self.users[user_id].update(password_hash=password_hash, is_active=True, failed_attempts=0, locked_until=None,
+                                   password_changed_at=None if by_admin else datetime(2026, 12, 1))
+
+    def create_user(self, email, full_name, role, outlet_id, password_hash):
+        if any(u["email"] == email for u in self.users.values()):
+            raise self.Conflict("email already used")
+        i = max(self.users) + 1
+        self.users[i] = {"user_id": i, "email": email, "full_name": full_name, "role": role, "outlet_id": outlet_id,
+                         "password_hash": password_hash, "is_active": True, "failed_attempts": 0, "locked_until": None,
+                         "last_login_at": None, "password_changed_at": None}
+        return i
+
+    def update_user(self, user_id, full_name, email):
+        if email and any(u["email"] == email and u["user_id"] != user_id for u in self.users.values()):
+            raise self.Conflict("email already used")
+        if full_name:
+            self.users[user_id]["full_name"] = full_name
+        if email:
+            self.users[user_id]["email"] = email
+
+    def user_events(self, user_id, actions, minutes):
+        out = [{"event_id": n, "action": e["action"], "new": e.get("new") or {}}
+               for n, e in enumerate(self.events) if e["entity"] == "user" and str(e["entity_id"]) == str(user_id)
+               and e["action"] in actions]
+        return list(reversed(out))
 
     def set_active(self, user_id, active):
         u = self.users[user_id]
@@ -132,10 +158,11 @@ class FakeRepo:
 
 
 class FakeStore:
-    def __init__(self, api_sends_messages: bool = True, fail_blob: bool = False) -> None:
+    def __init__(self, fail_blob: bool = False) -> None:
         self.blobs: dict[str, tuple[bytes, str, dict]] = {}
         self.messages: list[dict] = []
-        self.api_sends_messages = api_sends_messages
+        self.payment_messages: list[dict] = []
+        self.outputs: dict[str, bytes] = {}
         self.fail_blob = fail_blob
 
     def blob_url(self, path):
@@ -150,3 +177,14 @@ class FakeStore:
 
     def send(self, message):
         self.messages.append(message)
+
+    def send_payment_run(self, message):
+        self.payment_messages.append(message)
+
+    def list_outputs(self):
+        return [{"name": k, "size": len(v), "last_modified": "2026-12-21T06:00:00+00:00"} for k, v in self.outputs.items()]
+
+    def read(self, container, path):
+        if container == "documents":
+            return self.blobs.get(path, (None,))[0]
+        return self.outputs.get(path)

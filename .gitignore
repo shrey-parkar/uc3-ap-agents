@@ -4,6 +4,12 @@ __pycache__/
 .pytest_cache/
 .env
 *.env
+# Laptop settings and keys (Stage A): never committed
+.env.local
+.env.*.local
+!.env.local.example
+/local/
+.venv*/
 local.settings.json
 .DS_Store
 Thumbs.db

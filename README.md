@@ -1,5 +1,7 @@
 # UC3 – Accounts-Payable Agents (Invoice + Payment)
 
+> Where is everything? See **[STRUCTURE.md](STRUCTURE.md)** (folder map and owners).
+
 Parkar AI Engineering, Wave 2, Use Case 3. Two cooperating agents on Azure:
 the **Invoice Agent** books every supplier invoice, petty-cash receipt and credit
 note; the **Payment Agent** prepares a weekly payment run and its approval pack.
@@ -37,7 +39,17 @@ Design: see the Phase 0 architecture doc (shared separately) and `docs/`.
 | 3 – Azure foundation | **Delivered** (0.3.0–0.4.2): proof passed in Azure (keys mode) |
 | 4 – Backend: API, sign-in, users, mock systems | **Delivered** (0.5.0) |
 | 5 – Upload page and intake gate | **Delivered** (0.5.0) |
-| 6–11 – Agents, review, approvals, evaluation, hardening | In progress by 4 tracks: `docs/WORK_PLAN.md` |
+| 6–10 – Invoice Agent, Payment Agent, follow-up job, review and payment screens, evaluation tools | **Built** (0.7.0), being tested on laptops against live Azure (Stage A): `docs/LOCAL_RUN.md` |
+| 11 – Deploy (Stage B), hardening, demo | After the Stage A gate (`docs/LOCAL_PLAN.md` §8) |
+
+## Run it on a laptop
+
+```
+python dev.py setup     # once
+python dev.py check     # keys in .env.local, local queues, proof
+python dev.py start     # website http://localhost:5173, API :8000, mock systems :8101
+```
+Agents: `python dev.py start invoice | payment | followup` (each only by its owner). Details: `docs/LOCAL_RUN.md`.
 
 ## Quick start
 

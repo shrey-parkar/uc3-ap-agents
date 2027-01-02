@@ -1,11 +1,12 @@
-"""How apps sign in to Storage, the models, Document Intelligence and email.
+"""How apps sign in to Storage, the models and Document Intelligence, and the email password.
 
-UC3_AUTH_MODE (set by Bicep from infra/config.env):
-  identity  managed identity + Entra token (needs role assignments)
-  keys      service key from a Container Apps secret, injected as an environment variable
-            (STORAGE_ACCOUNT_KEY, OPENAI_API_KEY, DOCINT_KEY, ACS_KEY)
+UC3_AUTH_MODE (set by Bicep from infra/config.env, or in `.env.local` on a laptop):
+  identity  managed identity (Azure) or `az login` (laptop) + Entra token (needs role assignments)
+  keys      service key from a Container Apps secret (Azure) or `.env.local` (laptop), as an
+            environment variable (STORAGE_ACCOUNT_KEY, OPENAI_API_KEY, DOCINT_KEY)
 
-SQL always uses the managed identity (uc3common.sql), in both modes.
+Email (SMTP, Gmail) always signs in with SMTP_USER + the app password SMTP_PASSWORD, in both modes.
+SQL always uses Entra (managed identity in Azure, `az login` on a laptop), in both modes.
 
 Key values are read from the environment only when a request is made. They are never stored in
 Settings, returned by any function other than as an HTTP header or SDK credential, logged, or put
@@ -13,14 +14,9 @@ in an error message.
 """
 from __future__ import annotations
 
-import base64
-import hashlib
-import hmac
 import os
-from email.utils import formatdate
-from urllib.parse import urlsplit
 
-from .identity import SCOPE_COGNITIVE, SCOPE_COMMUNICATION, bearer, credential
+from .identity import SCOPE_COGNITIVE, bearer, credential
 
 MODES = ("identity", "keys")
 
@@ -43,7 +39,8 @@ def keys_mode() -> bool:
 def _key(env_name: str) -> str:
     value = os.environ.get(env_name, "").strip()
     if not value:
-        raise MissingKey(f"{env_name} is not set for this app (keys mode). Redeploy with ./scripts/deploy.sh apps.")
+        raise MissingKey(f"{env_name} is not set for this app. Azure: redeploy with ./scripts/deploy.sh apps. "
+                         f"Laptop: add it to your .env.local (docs/LOCAL_RUN.md).")
     return value
 
 
@@ -74,31 +71,8 @@ def docint_headers(client_id: str | None = None) -> dict[str, str]:
     return {"Authorization": f"Bearer {bearer(SCOPE_COGNITIVE, client_id)}"}
 
 
-# ---------------------------------------------------------------- Communication Services (email)
+# ---------------------------------------------------------------- Email (SMTP)
 
-def acs_hmac_headers(method: str, url: str, body: bytes, access_key: str, date: str | None = None) -> dict[str, str]:
-    """HMAC-SHA256 request signing for Azure Communication Services.
-
-    string-to-sign = METHOD \\n path?query \\n date;host;content-hash
-    The body sent must be exactly `body` (the content hash covers it).
-    """
-    parts = urlsplit(url)
-    path_and_query = parts.path + (f"?{parts.query}" if parts.query else "")
-    date = date or formatdate(usegmt=True)
-    content_hash = base64.b64encode(hashlib.sha256(body).digest()).decode()
-    string_to_sign = f"{method.upper()}\n{path_and_query}\n{date};{parts.netloc};{content_hash}"
-    signature = base64.b64encode(
-        hmac.new(base64.b64decode(access_key), string_to_sign.encode("utf-8"), hashlib.sha256).digest()
-    ).decode()
-    return {
-        "x-ms-date": date,
-        "x-ms-content-sha256": content_hash,
-        "Authorization": f"HMAC-SHA256 SignedHeaders=x-ms-date;host;x-ms-content-sha256&Signature={signature}",
-    }
-
-
-def acs_headers(method: str, url: str, body: bytes, client_id: str | None = None) -> dict[str, str]:
-    """Headers for one ACS request: signed with the access key, or an Entra token."""
-    if keys_mode():
-        return acs_hmac_headers(method, url, body, _key("ACS_KEY"))
-    return {"Authorization": f"Bearer {bearer(SCOPE_COMMUNICATION, client_id)}"}
+def smtp_password() -> str:
+    """The Gmail app password (Container Apps secret in Azure, `.env.local` on a laptop)."""
+    return _key("SMTP_PASSWORD")

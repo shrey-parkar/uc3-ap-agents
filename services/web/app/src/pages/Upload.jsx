@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api.js";
 import { useAuth } from "../auth.jsx";
 import { REASONS, RESULTS, formatBytes } from "../labels.js";
+import { PageHead, greeting, today } from "../ui/charts.jsx";
+import { FileList } from "./Files.jsx";
+import Icon from "../ui/icons.jsx";
 
 const MAX_FILES_PER_REQUEST = 10;
 const MAX_BYTES_PER_REQUEST = 40 * 1024 * 1024;
@@ -41,7 +44,16 @@ export default function Upload() {
   const fileInput = useRef(null);
   const folderInput = useRef(null);
 
-  useEffect(() => { api("/outlets").then(setOutlets).catch((e) => setError(e.message)); }, []);
+  const [recent, setRecent] = useState([]);
+  const loadRecent = () => api("/uploads/files?limit=30").then(setRecent).catch(() => {});
+  useEffect(() => { api("/outlets").then(setOutlets).catch((e) => setError(e.message)); loadRecent(); }, []);
+  // While files are being read, refresh the list every 10 s.
+  useEffect(() => {
+    const busy = recent.some((r) => ["queued", "processing", "receiving"].includes(r.processing_status) && r.gate_status !== "rejected");
+    if (!busy) return undefined;
+    const t = setInterval(loadRecent, 10000);
+    return () => clearInterval(t);
+  }, [recent]);
 
   const add = (fileList) => {
     const files = Array.from(fileList || []);
@@ -96,6 +108,7 @@ export default function Upload() {
       setItems((prev) => prev.map((it) => (it.status === "sending" ? { ...it, status: "waiting" } : it)));
     } finally {
       setRunning(false);
+      loadRecent();
     }
   };
 
@@ -117,9 +130,14 @@ export default function Upload() {
 
   return (
     <section>
-      <h2>Upload documents</h2>
-      <p className="muted">Supplier invoices, credit notes, statements, petty-cash receipts: PDF, JPG, PNG, TIFF or iPhone photos (HEIC), up to 10 MB each.
-        You can drop a whole folder. Duplicates are recognised automatically.</p>
+      <PageHead kicker={today()} title={`${greeting()}, ${user.full_name.split(" ")[0]}`} wave
+        sub="Supplier invoices, credit notes, statements and petty-cash receipts are accepted.">
+        {items.length > 0 && <div className="summary">
+          {(counts.accepted || 0) > 0 && <span className="badge good">{counts.accepted} uploaded</span>}
+          {(counts.rejected || 0) + (counts.failed || 0) + (counts.not_sent || 0) > 0 &&
+            <span className="badge bad">{(counts.rejected || 0) + (counts.failed || 0) + (counts.not_sent || 0)} not accepted</span>}
+        </div>}
+      </PageHead>
 
       {user.role !== "staff" && (
         <label className="inline">Outlet
@@ -132,10 +150,11 @@ export default function Upload() {
 
       <div className={`drop ${drag ? "over" : ""}`} onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
            onDragLeave={() => setDrag(false)} onDrop={onDrop}>
-        <p><strong>Drop files or a folder here</strong></p>
+        <div className="drop-icon"><Icon name="upload" size={30} /></div>
+        <p><strong>Drag and drop files or a folder here</strong><br /><span className="muted small">PDF, JPG, JPEG, PNG, TIFF or iPhone photos (HEIC), up to 10 MB each.</span></p>
         <div className="row">
-          <button type="button" className="secondary" disabled={running} onClick={() => fileInput.current.click()}>Choose files</button>
-          <button type="button" className="secondary" disabled={running} onClick={() => folderInput.current.click()}>Choose a folder</button>
+          <button type="button" disabled={running} onClick={() => fileInput.current.click()}><Icon name="upload" size={17} />Choose files</button>
+          <button type="button" className="secondary" disabled={running} onClick={() => folderInput.current.click()}><Icon name="folder" size={17} />Choose folder</button>
         </div>
         <input ref={fileInput} type="file" multiple hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
         <input ref={folderInput} type="file" multiple hidden webkitdirectory="" directory=""
@@ -145,8 +164,8 @@ export default function Upload() {
       {error && <p className="error" role="alert">{error}</p>}
 
       {items.length > 0 && (
-        <>
-          <div className="row spread">
+        <div className="panel">
+          <div className="row spread" style={{ marginTop: 0 }}>
             <div className="summary">
               {items.length} file{items.length === 1 ? "" : "s"}
               {Object.entries(counts).map(([k, n]) => <span key={k} className={`badge ${RESULTS[k]?.tone || ""}`}>{RESULTS[k]?.text || k}: {n}</span>)}
@@ -154,12 +173,12 @@ export default function Upload() {
             </div>
             <div className="row">
               <button onClick={start} disabled={running || waiting === 0 || needOutlet}>
-                {running ? "Uploading…" : waiting ? `Upload ${waiting} file${waiting === 1 ? "" : "s"}` : "All sent"}
+                {running ? "Uploading…" : waiting ? `Upload ${waiting} file${waiting === 1 ? "" : "s"}` : "All files uploaded"}
               </button>
               <button className="secondary" onClick={reset} disabled={running}>Clear</button>
             </div>
           </div>
-          {needOutlet && <p className="muted">Choose the outlet these documents belong to.</p>}
+          {needOutlet && <p className="muted">Select the outlet these documents belong to.</p>}
           <table>
             <thead><tr><th>File</th><th>Size</th><th>Result</th><th>Details</th></tr></thead>
             <tbody>
@@ -173,16 +192,22 @@ export default function Upload() {
                   <td className="small">
                     {it.reason && (REASONS[it.reason] || it.reason)}
                     {it.status === "accepted" && <>{it.fileCode}{it.pages ? ` · ${it.pages} page${it.pages > 1 ? "s" : ""}` : ""}{it.convertedFrom ? " · converted from HEIC" : ""}</>}
-                    {it.status === "already_uploaded" && <>Same file as {it.duplicateOf}</>}
-                    {it.status === "cross_outlet_copy" && <>Same file as {it.duplicateOf} from {it.originalOutlet}; the accountants will check it</>}
+                    {it.status === "already_uploaded" && <>Already uploaded as {it.duplicateOf}</>}
+                    {it.status === "cross_outlet_copy" && <>Same file as {it.duplicateOf} from {it.originalOutlet}. It will be checked by the accounts team.</>}
                     {(it.status === "failed" || it.status === "waiting") && it.message}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </>
+        </div>
       )}
+
+      <div className="panel">
+        <div className="panel-head"><div><h3>Recent uploads</h3><p>Status of your latest files.</p></div>
+          <button className="ghost" onClick={loadRecent}><Icon name="refresh" size={15} />Refresh</button></div>
+        {recent.length ? <FileList rows={recent} compact /> : <p className="muted">No uploads yet.</p>}
+      </div>
     </section>
   );
 }

@@ -8,8 +8,11 @@ from fastapi import FastAPI
 from uc3common.settings import get_settings
 from uc3common.telemetry import setup
 
+from .dashboard import router as dashboard_router
 from .routes import router
 from .routes_batches import router as batches_router
+from .routes_master import router as master_router
+from .routes_more import router as more_router
 from .routes_review import router as review_router
 
 settings = get_settings()
@@ -18,7 +21,10 @@ app = FastAPI(title="UC3 ap-api", version=settings.image_tag)
 # No CORS: the browser reaches the API through the website's own address (nginx /api/ proxy).
 app.include_router(router)          # Phases 4-5 (lead)
 app.include_router(review_router)   # Phase 7 (P4)
+app.include_router(more_router)     # notifications, payment history, request changes, audit (0.9)
 app.include_router(batches_router)  # Phase 9 (P4)
+app.include_router(dashboard_router)  # Overview page (0.7.1)
+app.include_router(master_router)   # suppliers, payment settings, exports (0.8.0)
 
 
 def _check(name: str, fn) -> dict:

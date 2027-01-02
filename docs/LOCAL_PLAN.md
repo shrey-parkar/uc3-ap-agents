@@ -3,7 +3,8 @@
 > Shared by all four Claude threads. **This file overrides `docs/WORK_PLAN.md` §5 (deploying) and §7
 > (timeline) until Stage A is finished.** Everything else in WORK_PLAN (who owns which folder, the step
 > lists per person, GitHub rules, PR checklist) stays valid. Read together with `docs/PROJECT_CONTEXT.md`,
-> `docs/CONTRACT.md` and `docs/DB_CONTEXT.md`. Decided 16 Dec 2026, release 0.6.0 + CI.
+> `docs/CONTRACT.md` and `docs/DB_CONTEXT.md`. Decided 16 Dec 2026, release 0.6.0 + CI; updated for 0.7.0
+> (20 Dec: no Event Grid, SMTP email, one model, `python dev.py` to run everything; steps in `docs/LOCAL_RUN.md`).
 
 ---
 
@@ -29,23 +30,23 @@
 
 | Part | Stage A (laptop) | Stage B (Azure) |
 |---|---|---|
-| Website (React) | `npm run dev` → http://localhost:5173 (Vite sends `/api` to the local API) | Container App `uc3ap-web` |
-| API (FastAPI) | `uvicorn` → http://localhost:8000 (docs at `/docs`) | Container App `uc3ap-api` |
-| Mock accounting / mock stock | `uvicorn` → http://localhost:8101 and :8102 | `uc3ap-mock-acc` / `uc3ap-mock-stock` (internal) |
-| Invoice Agent | `python -m uc3jobs invoice-agent --watch` (polls the queue every 10 s) | Job, queue-triggered (KEDA) |
-| Payment Agent | `python -m uc3jobs payment-agent` (by hand, or the owner's **Run now**) | Job, cron Monday 05:00 UTC |
-| Follow-up | `python -m uc3jobs followup --every <minutes>` (15 normally, 1 when testing) | Job, every 15 min |
+| Website (React) | `python dev.py start` → http://localhost:5173 (Vite sends `/api` to the local API) | Container App `uc3ap-web` |
+| API (FastAPI) | same command → http://localhost:8000 (docs at `/docs`) | Container App `uc3ap-api` |
+| Mock accounting / mock stock | same command → both on http://localhost:8101 | `uc3ap-mock-acc` / `uc3ap-mock-stock` (internal) |
+| Invoice Agent | `python dev.py start invoice` (polls `new-documents-local` every 10 s) | Job, queue-triggered (KEDA) |
+| Payment Agent | `python dev.py start payment` (polls `payment-runs-local`; the owner's **Run now** puts a message there) or `python dev.py run-payment` | Job, started by a message on `payment-runs` (KEDA) |
+| Follow-up | `python dev.py start followup` (every 15 min; also sends the scheduled payment-run message on the owner's payment day) | Job, every 15 min |
 | Azure SQL | **`uc3ap`, shared by all four**, signed in with your own `az login` (Entra) | `uc3ap` via managed identities |
-| Blob + Queue | **real storage `uc3apstpzhlfs`**, queue `new-documents-local` | `uc3apstpzhlfs`, queue `new-documents` |
+| Blob + Queue | **real storage `uc3apstpzhlfs`**, queues `new-documents-local`, `payment-runs-local` | `uc3apstpzhlfs`, queues `new-documents`, `payment-runs` |
 | Document Intelligence | **live** | live |
-| Foundry models | **live** | live |
-| Email | **live**, only to addresses on the allow-list | live |
+| Model (gpt-5-mini) | **live** | live |
+| Email (SMTP, team Gmail) | **live**, only to addresses on the allow-list | live |
 
 ## 2. Access: how each laptop reaches the Azure services
 
 Every laptop has its own `.env.local` (copied from `.env.local.example`, **git-ignored, never
 committed**). It holds the same setting names the Azure apps use (`SQL_SERVER`, `STORAGE_ACCOUNT`,
-`OPENAI_BASE_URL`, `DOCINT_ENDPOINT`, `ACS_ENDPOINT`, `EMAIL_SENDER`, `EMAIL_ALLOW_LIST` …),
+`OPENAI_BASE_URL`, `DOCINT_ENDPOINT`, `SMTP_USER`, `EMAIL_SENDER`, `EMAIL_ALLOW_LIST` …),
 so no code changes between laptop and Azure.
 
 - **SQL:** everyone signs in with their own Parkar account (`az login`). P1 adds each teammate as a
@@ -56,16 +57,18 @@ so no code changes between laptop and Azure.
   - **`identity` (optional later):** Ananya gives the three teammates' accounts the data roles on our four
     resources (*Storage Blob Data Contributor* + *Storage Queue Data Contributor* on `uc3apstpzhlfs`,
     *Cognitive Services User* on `acc-pay-proj-doc-int-777`, *Cognitive Services OpenAI User* on
-    `accpayableproj`, *Communication and Email Service Owner* or *Contributor* on `uc3ap-acs-pzhlfs`).
+    `accpayableproj`). Email needs no Azure role: it is SMTP with the team Gmail app password.
     Then `az login` is enough; no keys on any laptop.
-  - **`keys` (now):** P1 gives each teammate the four keys **once, in person**
+  - **`keys` (now):** P1 gives each teammate the four secrets (storage key, model key, Document
+    Intelligence key, Gmail app password) **once, in person**
     (typed or copied on their laptop, never through chat, WhatsApp or email); they go only into that
     person's `.env.local`. After Stage A, P1 runs `./scripts/rotate-keys.sh`, which makes every copied
-    key useless.
+    key useless, and replaces the Gmail app password by hand (see the top of that script).
 - Rules for keys mode: never in a file other than `.env.local`, never in a screenshot, a terminal
   recording, a commit or a Claude thread; a lost laptop or a leaked key → tell P1 at once → rotate.
-- **Cost guard:** live calls cost money for every run by every person. The daily spend cap
-  (`core.settings`) stops the agents when reached; P1 checks `agent.agent_calls` cost each evening.
+- **Cost guard:** live calls cost money for every run by every person. There is no automatic daily cap
+  (removed in 0.8.0): every run's cost is in `agent.agent_runs.cost_inr` and on the admin Overview; P1 checks it
+  each evening; Cost Management in the Azure portal shows the real bill.
   Test on a few files at a time; the full 53-file evaluation run is done once, by P1 (L6).
 - **Email:** only the allow-list addresses (`infra/config.env`), so test emails can only reach the team.
 
